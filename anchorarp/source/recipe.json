@@ -1,7 +1,7 @@
 {
   "about": "Anchor Arp: an anchor-and-movement arpeggiator in the synth's list of sequencers, ported from the OP-XY player. Hold a chord: a sparse anchor pattern keeps the pulse on the low notes, a movement arpeggio fills the free steps, and seeded ratchets, mutes and octave jumps vary it the same way every loop. Its page stands in for the sequencer's screen: four knobs on two pages and a shift row, 33 presets, the swamp reeds in colour or the anchor and movement lanes, help on shift + the lowest F or the help key, text in Inter (SIL Open Font Licence). It keeps its settings in anchorarp.bin, in a folder the computer does not see. It changes no place of the firmware and needs the base.",
   "name": "anchorarp",
-  "version": 7,
+  "version": 8,
   "interface": 1,
   "build": "build_anchorarp",
   "sources": [

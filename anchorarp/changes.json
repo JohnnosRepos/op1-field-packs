@@ -1,8 +1,21 @@
-{"changes": [
-  {"version": 7, "date": "2026-12-10", "items": [
-    "First release: Anchor Arp, the anchor and movement arpeggiator from the OP-XY, in the synth's list of sequencers.",
-    "47 presets: EDM, synth-pop, electronic pioneers, classic synth and modern electronic.",
-    "The swamp reeds page with a firefly playhead, or the lanes: shift and the last key.",
-    "Help on shift and the lowest F, or the help key."
-  ]}
-]}
+{
+  "changes": [
+    {
+      "version": 8,
+      "date": "2026-12-10",
+      "items": [
+        "Beta channel opened: this build is the same as version 7. Later test builds arrive here first."
+      ]
+    },
+    {
+      "version": 7,
+      "date": "2026-12-10",
+      "items": [
+        "First release: Anchor Arp, the anchor and movement arpeggiator from the OP-XY, in the synth's list of sequencers.",
+        "47 presets: EDM, synth-pop, electronic pioneers, classic synth and modern electronic.",
+        "The swamp reeds page with a firefly playhead, or the lanes: shift and the last key.",
+        "Help on shift and the lowest F, or the help key."
+      ]
+    }
+  ]
+}
