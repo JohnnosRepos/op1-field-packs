@@ -11,7 +11,7 @@ cs dream	0	-7
 stringer	6	2
 hollow fifth	0	17
 two six zap	6	-11
-sample hold	127	-12
+sample hold	1	-3
 ring modular	19	-22
 patch cord bass	14	-2
 jove sweep	1	-1
@@ -21,8 +21,8 @@ jove eight sync	0	12
 ms twenty	1	0
 sem swell	4	-3
 pro bass	0	-10
-autobahnish	127	-27
-radio waves	44	-17
+autobahnish	16	8
+radio waves	3	-3
 pocket calc	127	-17
 oxygenic	2	0
 equinox arp	127	-7
@@ -33,11 +33,11 @@ lemon magic	127	-34
 blade brass	1	-3
 trans europe	61	-29
 kosmische	0	11
-home computer	127	-26
+home computer	29	-19
 sweet dreamer	9	-4
 supersaw	31	-17
-euphoria pluck	127	-63
-future pluck	127	-43
+euphoria pluck	1	0
+future pluck	41	-14
 synthwave	4	-3
 night drive	4	1
 deep stab	23	-31
@@ -52,7 +52,7 @@ sync lead	0	2
 dark minimal	58	-6
 afterglow	25	-4
 serene growl	0	0
-serene pluck	127	1
+serene pluck	20	12
 table scan	0	0
 reese drift	2	0
 future bell	0	0
@@ -60,16 +60,16 @@ pigment bloom	6	-6
 harmonic drift	7	-10
 morph keys	8	0
 crystal shimmer	1	11
-rising zip	32	-12
+rising zip	2	-3
 pump saw	2	0
 fold bass	0	0
-digital rain	127	-13
+digital rain	-9	-4
 nineties organ	2	-2
 trap bell	3	-9
 acid fold	0	0
 vapor arp	2	1
-hyper pluck	127	-27
-metal stab	74	-28
+hyper pluck	13	-7
+metal stab	12	-14
 wave two	9	15
 vowel arp	7	-25
 glass scan	29	0
@@ -88,20 +88,20 @@ sine lead	9	-1
 screamer	0	0
 wave lead	8	-2
 hoover	1	-1
-harp pluck	11	-2
-pizzicato	127	-31
+harp pluck	3	1
+pizzicato	127	-10
 string pluck	34	-40
-kalimba	20	-5
-pop square	127	-31
-silk pluck	53	-41
+kalimba	5	-11
+pop square	31	-15
+silk pluck	0	-3
 retro arp	13	-40
-tick arp	127	-29
+tick arp	17	-11
 italo arp	13	-23
 pulse arp	127	-6
 trance arp	127	-44
-bubble arp	28	-10
-gate arp	52	-40
-wave seq	20	-8
+bubble arp	7	-12
+gate arp	8	-17
+wave seq	2	-2
 warm pad	26	-12
 string machine	0	-9
 sweep pad	2	-9
@@ -112,7 +112,7 @@ dark drone	23	-7
 tine piano	2	-8
 clav	28	-12
 wurly	1	-1
-harpsichord	127	-45
+harpsichord	1	-21
 farfisa	-4	-10
 vibes	1	-8
 pipe organ	2	-6
@@ -121,8 +121,8 @@ tubular	1	-1
 music box	3	-3
 gamelan	1	-9
 chime table	19	2
-laser zap	38	-12
-bubbles	24	-16
+laser zap	2	0
+bubbles	1	-13
 alien	1	9
 noise sweep	3	-1
 riser	12	2

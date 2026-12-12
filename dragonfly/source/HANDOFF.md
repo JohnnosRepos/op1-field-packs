@@ -102,6 +102,15 @@
 - Cost: about +7,000 cycles a block for a layered preset (more than the 3,000..4,000 guessed). Peak 33,816 still
   serene growl's; wurly 31,177 and lemon magic 30,848 are the heaviest layered ones. Unheard on the unit.
 
+## Short plucks spread out (2026-12-12) [Sonnet]
+- Measured every preset on one note (C4): 38 fell 20 dB in under 200 ms and about 20 of them in 10..25 ms, clicks with a pitch;
+  several pairs matched within 0.5..3 dB across the spectrum (autobahnish ~ gate arp ~ tick arp, hyper pluck ~ pop square ~
+  rising zip, future pluck ~ serene pluck, metal stab ~ harpsichord).
+- TUNE in tools/gen_presets.py gives 23 of them new decays (tick arp 20 ms to silk pluck 165 ms at -20 dB) and, where they
+  shared a wave and cutoff, a different character (pw, sub, a second oscillator, key follow). Levels re-matched by loudness;
+  morph trims retuned for those only; hand morphs for hyper pluck, future pluck and harpsichord (the generic pluck morph had
+  become weak). The closest pair now (euphoria vs future pluck) is clearly apart. CPU peak unchanged (33,816).
+
 ## The longer plan (agreed 2026-12-11)
 The model to use is marked on each step: switch this chat's model (model picker) to it; stay in this chat, as its
 workspace holds the Blackfin compiler and simulator built for the CPU measurements.

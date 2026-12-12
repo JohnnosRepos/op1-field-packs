@@ -73,7 +73,7 @@ p("hollow fifth", w1="sqr", w2="sqr", semi2=7, mix2=40, pw=35, cut=74, res=35, e
 p("two six zap", w1="saw", penv=24, cut=64, res=60, env=44, fdec=46, adec=40, asus=10, drive=20, accent=60,
   colour="drive", level=41)
 p("sample hold", w1="sqr", sh=70, cut=82, res=65, env=10, fdec=35, adec=35, asus=0, key=80, colour="width",
-  split=30, level=50)
+  split=30, level=46)
 p("ring modular", mode="ring", w1="saw", w2="sqr", semi2=7, det2=12, mix2=70, cut=100, res=20, env=20, adec=55,
   asus=0, poles=2, colour="detune", level=63)
 p("patch cord bass", w1="saw", w2="sqr", semi2=-12, mix2=40, sub=40, cut=58, res=45, env=46, fdec=38, drive=30,
@@ -96,9 +96,9 @@ p("pro bass", w1="sqr", w2="saw", mix2=50, sub=50, pw=40, cut=56, res=30, env=50
 
 # ---- pioneers: the electronic pioneers' arps, by hint only
 p("autobahnish", group="pioneers", w1="sqr", pw=50, cut=84, res=10, env=24, fdec=30, key=100, adec=30, asus=0,
-  colour="width", split=30, accent=20, level=61)
+  colour="width", split=30, accent=20, level=54)
 p("radio waves", group="pioneers", w1="tri", w2="sine", semi2=12, mix2=30, cut=112, res=0, env=0, adec=35, asus=0,
-  key=100, poles=2, colour="detune", level=58)
+  key=100, poles=2, colour="detune", level=37)
 p("pocket calc", group="pioneers", w1="sqr", pw=20, cut=100, res=0, env=10, adec=42, asus=10, key=100,
   colour="width", split=20, level=65)
 p("oxygenic", group="pioneers", w1="saw", w2="sqr", det2=18, mix2=40, pwm=40, cut=74, res=35, env=30, fdec=60,
@@ -121,16 +121,16 @@ p("trans europe", group="pioneers", w1="sqr", w2="sqr", semi2=-12, mix2=35, pw=5
 p("kosmische", group="pioneers", mode="ring", w1="tri", w2="sine", semi2=5, mix2=50, sh=40, cut=88, res=45,
   env=16, fdec=50, adec=60, asus=20, sweep=70, colour="detune", level=43)
 p("home computer", group="pioneers", w1="sqr", w2="sine", semi2=12, mix2=40, pw=50, penv=5, cut=104, res=5, env=8,
-  adec=34, asus=0, key=100, poles=2, colour="width", level=59)
+  adec=34, asus=0, key=100, poles=2, colour="width", level=50)
 p("sweet dreamer", group="pioneers", w1="saw", w2="sqr", semi2=12, mix2=30, sub=30, cut=70, res=40, env=36,
   fdec=40, adec=50, asus=30, split=60, level=26)
 # ---- modern: trance, house, techno, synthwave and the rest
 p("supersaw", group="modern", mode="super", det2=40, sub=20, cut=86, res=15, env=30, fdec=42, adec=50, asus=40,
   colour="spread", split=30, sweep=40, level=41)
 p("euphoria pluck", group="modern", mode="super", det2=30, cut=70, res=20, env=50, fdec=34, adec=38, asus=0,
-  colour="spread", split=30, level=87)
+  colour="spread", split=30, level=44)
 p("future pluck", group="modern", w1="saw", w2="sqr", semi2=12, mix2=40, cut=68, res=10, env=56, fdec=30, adec=34,
-  asus=0, drive=20, level=66)
+  asus=0, drive=20, level=42)
 p("synthwave", group="modern", w2="saw", det2=14, mix2=50, pwm=20, cut=72, res=30, env=36, fdec=50, adec=60, asus=50,
   drive=15, sweep=30, level=31)
 p("night drive", group="modern", w1="saw", sub=50, cut=60, res=30, env=44, fdec=36, adec=50, asus=40, split=60,
@@ -163,7 +163,7 @@ p("afterglow", group="modern", mode="super", det2=20, cut=66, res=10, env=20, fd
 p("serene growl", group="modern", w2="saw", semi2=-12, mix2=50, fold=60, wob=50, wrate=5, drive=40, cut=70, res=40,
   env=20, adec=100, asus=100, colour="fold", split=20, level=11)
 p("serene pluck", group="modern", mode="super", det2=25, fold=30, penv=12, cut=72, res=15, env=50, fdec=30,
-  adec=36, asus=0, colour="fold", level=28)
+  adec=36, asus=0, colour="fold", level=23)
 p("table scan", group="modern", w2="sine", semi2=12, mix2=40, fold=40, wob=30, wrate=1, cut=96, res=10, env=10,
   adec=70, asus=50, colour="fold", level=16)
 p("reese drift", group="modern", w2="saw", det2=35, mix2=50, sub=40, drive=50, cut=58, res=30, env=20, fdec=50,
@@ -179,13 +179,13 @@ p("morph keys", group="modern", mode="fm", fmr=1, fmi=50, fold=15, cut=104, res=
 p("crystal shimmer", group="modern", w1="tri", w2="sine", semi2=24, mix2=40, fold=50, cut=130, res=0, env=0,
   adec=55, asus=10, poles=2, colour="fold", level=21)
 p("rising zip", group="modern", w1="saw", penv=-24, cut=76, res=35, env=30, fdec=44, adec=34, asus=0, drive=20,
-  level=32)
+  level=23)
 p("pump saw", group="modern", mode="super", det2=30, sub=30, wob=60, wrate=2, cut=70, res=10, env=10, adec=100,
   asus=100, colour="wobble", level=18)
 p("fold bass", group="modern", w1="tri", sub=40, fold=70, cut=64, res=20, env=30, fdec=40, adec=60, asus=50,
   colour="fold", split=50, level=26)
 p("digital rain", group="modern", w1="sqr", pw=20, sh=60, fold=30, cut=90, res=40, env=20, fdec=30, adec=30,
-  asus=0, colour="fold", accent=60, level=26)
+  asus=0, colour="fold", accent=60, level=19)
 
 p("nineties organ", group="modern", mode="fm", fmr=2, fmi=35, cut=100, res=0, env=6, fdec=40, adec=100, asus=100,
   poles=2, colour="fm", split=20, level=14)
@@ -196,9 +196,9 @@ p("acid fold", group="modern", w1="saw", fold=35, cut=54, res=80, env=52, fdec=3
 p("vapor arp", group="modern", mode="super", det2=18, sh=25, cut=74, res=25, env=30, fdec=45, adec=55, asus=30,
   sweep=50, colour="spread", level=42)
 p("hyper pluck", group="modern", mode="super", det2=35, penv=12, drive=50, cut=80, res=20, env=44, fdec=30,
-  adec=32, asus=0, colour="drive", level=57)
+  adec=32, asus=0, colour="drive", level=32)
 p("metal stab", group="modern", mode="ring", w1="saw", w2="sine", semi2=13, mix2=60, cut=96, res=30, env=30,
-  fdec=34, adec=38, asus=0, colour="detune", level=74)
+  fdec=34, adec=38, asus=0, colour="detune", level=59)
 
 # ---- wave mode: a wavetable oscillator (and a second on the same bank) scanned by the envelope, a slow wander or the
 # wobble. pw is the place in the bank (0..100), fmi how far the filter envelope pushes it on, pwm its wander.
@@ -228,21 +228,21 @@ p("sub pulse", cat="bass", group="modern", w1="sqr", pw=28, sub=70, cut=54, res=
 p("grind bass", cat="bass", group="modern", mode="super", det2=22, sub=40, drive=60, poles=2, cut=60, res=35, env=30, fdec=38, adec=70, asus=60, colour="drive", split=40, level=19)
 p("fm bass", cat="bass", group="modern", mode="fm", fmr=0, fmi=45, sub=30, cut=76, res=10, env=14, fdec=40, adec=60, asus=40, poles=2, colour="fm", split=50, level=26)
 # pluck
-p("harp pluck", cat="pluck", w1="tri", w2="sine", semi2=12, mix2=35, cut=92, res=5, env=22, fdec=40, adec=48, asus=0, poles=2, level=55)
-p("pizzicato", cat="pluck", w1="sqr", pw=24, cut=84, res=15, env=34, fdec=30, adec=36, asus=0, colour="width", level=71)
+p("harp pluck", cat="pluck", w1="tri", w2="sine", semi2=12, mix2=35, cut=92, res=5, env=22, fdec=40, adec=48, asus=0, poles=2, level=45)
+p("pizzicato", cat="pluck", w1="sqr", pw=24, cut=84, res=15, env=34, fdec=30, adec=36, asus=0, colour="width", level=78)
 p("string pluck", cat="pluck", w2="saw", det2=14, mix2=50, cut=74, res=18, env=40, fdec=36, adec=44, asus=6, drive=10, level=74)
-p("kalimba", cat="pluck", group="modern", mode="fm", fmr=4, fmi=22, cut=112, res=0, env=0, adec=44, asus=0, poles=2, colour="fm", level=44)
-p("pop square", cat="pluck", group="modern", w1="sqr", pw=18, penv=7, cut=88, res=20, env=30, fdec=28, adec=32, asus=0, colour="width", level=94)
-p("silk pluck", cat="pluck", group="modern", mode="super", det2=16, w2="sine", semi2=12, mix2=25, cut=78, res=10, env=34, fdec=32, adec=40, asus=0, colour="spread", level=68)
+p("kalimba", cat="pluck", group="modern", mode="fm", fmr=4, fmi=22, cut=112, res=0, env=0, adec=44, asus=0, poles=2, colour="fm", level=36)
+p("pop square", cat="pluck", group="modern", w1="sqr", pw=18, penv=7, cut=88, res=20, env=30, fdec=28, adec=32, asus=0, colour="width", level=77)
+p("silk pluck", cat="pluck", group="modern", mode="super", det2=16, w2="sine", semi2=12, mix2=25, cut=78, res=10, env=34, fdec=32, adec=40, asus=0, colour="spread", level=44)
 # arp
 p("trance arp", cat="arp", group="modern", mode="super", det2=26, cut=72, res=25, env=40, fdec=34, adec=42, asus=10, sweep=60, colour="spread", accent=60, level=72)
 p("italo arp", cat="arp", group="pioneers", w2="sqr", semi2=-12, mix2=40, pw=40, pwm=30, cut=76, res=22, env=34, fdec=36, adec=48, asus=14, colour="width", level=56)
 p("pulse arp", cat="arp", group="pioneers", w1="sqr", pw=30, pwm=50, cut=82, res=30, env=30, fdec=34, adec=40, asus=8, colour="width", level=65)
-p("bubble arp", cat="arp", group="modern", mode="fm", fmr=2, fmi=30, sh=45, cut=100, res=10, env=12, fdec=30, adec=36, asus=0, poles=2, colour="fm", level=57)
+p("bubble arp", cat="arp", group="modern", mode="fm", fmr=2, fmi=30, sh=45, cut=100, res=10, env=12, fdec=30, adec=36, asus=0, poles=2, colour="fm", level=37)
 p("retro arp", cat="arp", group="classic", w2="saw", det2=10, mix2=40, sub=20, cut=68, res=35, env=44, fdec=32, adec=40, asus=10, drive=15, level=64)
-p("gate arp", cat="arp", group="modern", w1="sqr", pw=50, sh=20, cut=90, res=20, env=20, fdec=24, adec=30, asus=0, accent=70, colour="drive", level=63)
-p("wave seq", cat="arp", group="modern", mode="wave", w1="digital", pw=30, pwm=40, fmi=40, cut=96, res=15, env=14, fdec=30, adec=36, asus=0, sweep=50, level=107)
-p("tick arp", cat="arp", group="classic", w1="tri", cut=96, res=10, env=26, fdec=24, adec=26, asus=0, poles=2, level=84)
+p("gate arp", cat="arp", group="modern", w1="sqr", pw=50, sh=20, cut=90, res=20, env=20, fdec=24, adec=30, asus=0, accent=70, colour="drive", level=47)
+p("wave seq", cat="arp", group="modern", mode="wave", w1="digital", pw=30, pwm=40, fmi=40, cut=96, res=15, env=14, fdec=30, adec=36, asus=0, sweep=50, level=58)
+p("tick arp", cat="arp", group="classic", w1="tri", cut=96, res=10, env=26, fdec=24, adec=26, asus=0, poles=2, level=55)
 # lead
 p("mono lead", cat="lead", group="classic", w1="saw", w2="sqr", mix2=40, det2=6, pw=40, cut=80, res=25, env=22, fdec=50, adec=100, asus=100, drive=20, colour="detune", level=24)
 p("screamer", cat="lead", group="modern", mode="sync", semi2=7, det2=30, cut=110, res=15, env=14, fdec=55, adec=100, asus=100, drive=30, colour="sync", level=17)
@@ -262,7 +262,7 @@ p("tine piano", cat="keys", group="classic", mode="fm", fmr=3, fmi=24, cut=104, 
 p("clav", cat="keys", group="classic", w1="sqr", pw=18, cut=86, res=25, env=36, fdec=30, adec=44, asus=12, colour="width", level=70)
 p("wurly", cat="keys", group="classic", mode="fm", fmr=1, fmi=20, drive=30, cut=96, res=0, env=0, adec=70, asus=10, poles=2, colour="fm", level=24)
 p("pipe organ", cat="keys", group="modern", mode="wave", w1="organ", pw=70, pwm=10, det2=4, mix2=30, semi2=12, cut=122, res=0, env=0, adec=100, asus=100, poles=2, split=20, level=31)
-p("harpsichord", cat="keys", group="classic", w1="saw", w2="sqr", mix2=50, semi2=12, pw=30, cut=90, res=12, env=34, fdec=24, adec=38, asus=0, level=85)
+p("harpsichord", cat="keys", group="classic", w1="saw", w2="sqr", mix2=50, semi2=12, pw=30, cut=90, res=12, env=34, fdec=24, adec=38, asus=0, level=55)
 p("farfisa", cat="keys", group="classic", w1="sqr", w2="sqr", semi2=12, mix2=40, pw=50, pwm=20, cut=96, res=8, env=0, poles=2, adec=100, asus=100, colour="width", level=28)
 p("synth piano", cat="keys", group="modern", w1="saw", w2="tri", semi2=12, det2=6, mix2=30, cut=84, res=8, env=44, fdec=46, adec=68, asus=10, poles=2, level=43)
 p("vibes", cat="keys", group="classic", mode="fm", fmr=4, fmi=14, cut=118, res=0, env=0, adec=72, asus=0, poles=2, wob=20, wrate=2, colour="fm", level=28)
@@ -272,9 +272,9 @@ p("music box", cat="bell", group="classic", w1="sine", w2="tri", semi2=24, mix2=
 p("gamelan", cat="bell", group="modern", mode="fm", fmr=7, fmi=32, cut=116, res=0, env=0, adec=70, asus=0, poles=2, colour="fm", level=30)
 p("chime table", cat="bell", group="modern", mode="wave", w1="glass", pw=45, fmi=25, semi2=12, mix2=30, cut=124, res=0, env=0, adec=62, asus=0, poles=2, level=57)
 # fx
-p("laser zap", cat="fx", group="classic", w1="saw", penv=-36, cut=100, res=40, env=30, fdec=30, adec=34, asus=0, drive=20, level=38)
+p("laser zap", cat="fx", group="classic", w1="saw", penv=-36, cut=100, res=40, env=30, fdec=30, adec=34, asus=0, drive=20, level=25)
 p("riser", cat="fx", group="modern", mode="super", det2=30, noise=10, cut=50, res=50, env=60, fdec=90, adec=90, asus=80, sweep=95, colour="spread", level=25)
-p("bubbles", cat="fx", group="classic", mode="fm", fmr=0, fmi=36, penv=12, sh=40, cut=100, res=10, env=0, adec=36, asus=0, poles=2, colour="fm", level=55)
+p("bubbles", cat="fx", group="classic", mode="fm", fmr=0, fmi=36, penv=12, sh=40, cut=100, res=10, env=0, adec=36, asus=0, poles=2, colour="fm", level=37)
 p("alien", cat="fx", group="classic", mode="ring", w1="saw", w2="sine", semi2=17, mix2=70, sh=60, cut=100, res=30, env=20, fdec=40, adec=50, asus=0, level=66)
 p("noise sweep", cat="fx", group="classic", w1="saw", noise=60, cut=46, res=70, env=60, fdec=70, adec=75, asus=20, drive=15, level=29)
 p("robot voice", cat="fx", group="modern", mode="wave", w1="vowel", pw=70, pwm=70, wob=50, wrate=4, cut=116, res=0, env=0, adec=70, asus=40, poles=2, level=51)
@@ -320,6 +320,9 @@ HAND = {
     "italo arp": dict(pw=30, det=30, fold=25, drive=20, cut=4, adec=14),
     "synth piano": dict(fold=30, drive=25, det=35, env=10, fdec=16, adec=18, cut=4),
     "farfisa": dict(pw=35, det=30, drive=30, fold=20, cut=4),
+    "hyper pluck": dict(det=45, fold=50, drive=30, adec=26, fdec=20, env=14, cut=6, sub=20),
+    "future pluck": dict(det=30, fold=45, drive=35, adec=24, fdec=22, env=12, cut=6),
+    "harpsichord": dict(fold=40, drive=25, adec=20, fdec=18, env=10, cut=5, pw=25),
     "sine lead": dict(fold=45, drive=25, det=30, cut=4),
     "pizzicato": dict(pw=15, adec=20, fdec=14, cut=3, fold=25, drive=20),
     "pop square": dict(pw=12, adec=18, fold=30, drive=20, fdec=12),
@@ -359,6 +362,43 @@ for _n, (_b, _m, _pos, _st) in LAYER.items():
     _d = [x for x in P if x["name"] == _n]
     assert len(_d) == 1 and _d[0]["mode"] != "wave", _n
     _d[0].update(lb=_b, lmix=_m, lpos=_pos, lsemi=_st)
+
+# ---- the short plucks, spread out (2026-12-12): about twenty presets fell 20 dB in under 25 ms, clicks with a pitch that
+# sounded alike. Their lengths now climb from a tight tick (pop square, tick arp) to a 150 ms pluck, and the ones that
+# shared a wave and a cutoff got a different character. adec 40 is ~21 ms to -20 dB, 50 ~45 ms, 55 ~65, 60 ~95, 65 ~140.
+TUNE = {
+    # the ticks: still the shortest, now different from each other
+    "tick arp": dict(adec=36, fdec=22, cut=88, res=30),
+    "pop square": dict(adec=40, fdec=28, pw=18),
+    "gate arp": dict(adec=42, fdec=24, sub=40, cut=100, res=25, drive=15),
+    "home computer": dict(adec=44, fdec=36),
+    "pizzicato": dict(adec=47, fdec=34, pw=14, cut=80, res=18),
+    "digital rain": dict(adec=46, fdec=38),
+    # short plucks, a step longer, each its own
+    "metal stab": dict(adec=50, fdec=38),
+    "hyper pluck": dict(adec=60, fdec=38),
+    "serene pluck": dict(adec=52, fdec=40, w2="sine", semi2=12, mix2=20),
+    "autobahnish": dict(adec=50, fdec=38, pw=38, w2="tri", semi2=12, mix2=25),
+    "sample hold": dict(adec=52, fdec=42, w2="saw", semi2=7, mix2=25),
+    "bubbles": dict(adec=52, fdec=46),
+    "bubble arp": dict(adec=54, fdec=44),
+    "euphoria pluck": dict(adec=66, fdec=46),
+    "kalimba": dict(adec=56, fdec=50),
+    "wave seq": dict(adec=56, fdec=40),
+    "harpsichord": dict(adec=56, fdec=36, res=25, key=80, pw=30),
+    "laser zap": dict(adec=56, fdec=50),
+    "rising zip": dict(adec=58, fdec=52),
+    "radio waves": dict(adec=60, fdec=50),
+    # the longer plucks
+    "future pluck": dict(adec=58, fdec=44),
+    "harp pluck": dict(adec=62, fdec=50),
+    "silk pluck": dict(adec=66, fdec=52),
+}
+for _n, _kw in TUNE.items():
+    _d = [x for x in P if x["name"] == _n]
+    assert len(_d) == 1, _n
+    for _k in _kw: assert _k in _d[0], _k
+    _d[0].update(_kw)
 
 CAT = {
     "bass": "june bass,one o one,acid line,fat mini,patch cord bass,pro bass,night drive,techno rumble,tempo wobble,dark minimal,reese drift,fold bass,acid fold,fold scan bass,jove sweep,wobble table,pump saw",
