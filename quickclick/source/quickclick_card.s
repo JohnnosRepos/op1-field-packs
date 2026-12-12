@@ -19,7 +19,7 @@ op1f_card_quickclick_level:
 .global op1f_card_quickclick
 .type op1f_card_quickclick, STT_OBJECT
 op1f_card_quickclick:
-    .long 0x44524143, 64, 4, 1
+    .long 0x44524143, 64, 4, 2
     .ascii "quickclick"
     .fill 6, 1, 0
     .long quickclick_frame

@@ -23,9 +23,11 @@
 //   object+0x68  the metronome level setting: +0x0c the step (1), +0x10 the value, +0x14 least (0), +0x18 most (64),
 //                byte +0x1c not 0 when the knob's direction is turned round
 //
-// The frame function paints a short notice and writes the log; the input function writes neither.
+// The frame function paints a short notice (text in Inter, SIL Open Font Licence, font.h) and writes the log; the input
+// function writes neither.
 
 #include "build_r1_card.h"
+#include "font.h"
 
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -132,6 +134,44 @@ extern "C" int quickclick_input(const Op1fInput* e) {
     return 0;
 }
 
+
+// ---- the notice: a rounded box with a thin rim in the state's colour, the text in Inter 24 in the middle.
+static const aa::Glyph& glyph(char ch) {
+    const u32 c = (u32)(unsigned char)ch;
+    return aa::kInter24.glyphs[c >= 32u && c < 127u ? c - 32u : '?' - 32u];
+}
+static int text_width(const char* t) {
+    int w16 = 0;
+    for (; *t; ++t) w16 += glyph(*t).adv16;
+    return (w16 + 8) >> 4;
+}
+static void text(void* canvas, int x, int y, const char* t, unsigned colour) {   // y: the baseline
+    int at16 = x << 4;
+    for (; *t; ++t) {
+        const aa::Glyph& g = glyph(*t);
+        if (g.w && g.h) op1f_paint_mask(canvas, ((at16 + 8) >> 4) + g.x, y + g.y, g.w, g.h, aa::kInter24.data + g.at, g.w, colour);
+        at16 += g.adv16;
+    }
+}
+// How far in each of a corner's top rows starts, for a radius of 8.
+static const u8 CORNER[8] = {5, 3, 2, 1, 1, 0, 0, 0};
+static void rounded(void* canvas, int x, int y, int w, int h, unsigned colour) {
+    for (int r = 0; r < h; ++r) {
+        int in = 0;
+        if (r < 8) in = CORNER[r];
+        else if (r >= h - 8) in = CORNER[h - 1 - r];
+        op1f_paint_box(canvas, x + in, y + r, w - 2 * in, 1, colour);
+    }
+}
+static void notice(void* canvas, const char* t, unsigned colour) {
+    const int w = text_width(t) + 40, h = 40;
+    const int x = (480 - w) >> 1, y = 12;
+    rounded(canvas, x, y, w, h, colour);
+    rounded(canvas, x + 2, y + 2, w - 4, h - 4, DARK);
+    op1f_paint_box(canvas, x + 14, y + (h >> 1) - 3, 6, 6, colour);   // a small square in the state's colour
+    text(canvas, x + 26, y + 28, t, colour);
+}
+
 static struct {
     u32 seen, refusals_seen, said_start;
     u32 until;                                             // the notice shows until this time, in ms
@@ -161,14 +201,5 @@ extern "C" void quickclick_frame(const Op1fFrame* now) {
     if (now->canvas == 0 || now->screen == (u32)SCREEN_TEMPO) return;
     if ((int)(state.until - now->ms) <= 0) return;
     const u32 on = last_on;
-    const char* text = text_for(on);
-    const int scale = 2;
-    int chars = 0;
-    while (text[chars]) ++chars;
-    const int w = (6 * chars - 1) * scale;                 // the built-in font's width
-    const int bw = w + 24, bh = 7 * scale + 16;
-    const int x = (480 - bw) / 2, y = 10;
-    op1f_paint_box(now->canvas, x, y, bw, bh, on ? ORANGE : LIGHT_GREY);
-    op1f_paint_box(now->canvas, x + 2, y + 2, bw - 4, bh - 4, DARK);
-    op1f_paint_text(now->canvas, x + 12, y + 8, text, on ? ORANGE : LIGHT_GREY, scale);
+    notice(now->canvas, text_for(on), on ? ORANGE : LIGHT_GREY);
 }

@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 2,
+      "date": "2026-12-12",
+      "items": [
+        "The notice is now set in Inter in a rounded box, the OP-1 packs' own look."
+      ]
+    },
+    {
       "version": 1,
       "date": "2026-12-12",
       "items": [

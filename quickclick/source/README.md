@@ -3,6 +3,7 @@
 | File | What it is |
 | --- | --- |
 | `quickclick.cpp` | The pack: the two shortcuts, the switch through the unit's tempo settings, the notice. |
+| `font.h`, `Inter-OFL.txt` | Inter at 24 pixels for the notice (SIL Open Font Licence). |
 | `recipe.json`, `quickclick_card.s` | The pack's recipe and the card `pack_build.py card` writes from it. |
 
 ## Build

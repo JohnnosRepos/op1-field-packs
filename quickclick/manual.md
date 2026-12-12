@@ -29,4 +29,6 @@ The level is set the same way the `orange` knob sets it, so the unit keeps it as
 - If the unit's tempo settings are not where OS 1.7.3 keeps them, the keys do what they always did and the log says so.
 - Firmware 1.7.3+0 and 1.7.3+1.
 
+The notice's text is Inter, under the SIL Open Font Licence.
+
 > **At your own risk.** open-field changes your unit's firmware. Not made, endorsed or supported by Teenage Engineering.
