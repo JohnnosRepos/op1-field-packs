@@ -69,6 +69,19 @@
   morph needs it. They add together, so they never fight.
 - Reeds now have brown bulrush heads on two stalks in three (done, in dragonfly.cpp).
 
+## Step 3 done (2026-12-12): wave mode (wavetables) [Opus]
+- tools/gen_wavetables.py writes wavetables.h: 8 banks (basic, vowel, reso, organ, digital, sync, fold, glass) x 8
+  frames x 256 points (+1 guard), at three band widths (96, 32, 8 harmonics; levels switch at 687 Hz and 2062 Hz, so
+  every harmonic folds back above 22 kHz at 88.2 kHz). Each frame set to the same RMS, under full scale. ~100 KB of
+  the pack (151 KB now; the loader allows 16 MB).
+- synth.h: mode MWave. w1 = bank, pw = place (0..100; MORPH's pw moves it), fmi = the filter envelope's push along the
+  bank (100: the whole bank), pwm = slow wander (+-30%), wob also scans it (+-50%) as well as the cutoff. Osc 2 reads
+  the same bank at semi2/det2, mixed by mix2. wt_loop: 4 reads, blend frames then points, one pass an oscillator.
+- 8 presets (72..79, appended so saved sounds keep their numbers): wave two (pioneers), vowel arp, glass scan,
+  sync table, fold scan bass, organ table, wobble table, basic scan. Levels from the test, morph trims converged.
+- Simulator: wave presets 21,700..28,400 a block; the peak (33,758) is still hyper pluck's, unchanged.
+- Not heard on the unit yet. Weak morph: wave two (0.72); adjust its HAND entry if it sounds too subtle.
+
 ## The longer plan (agreed 2026-12-11)
 The model to use is marked on each step: switch this chat's model (model picker) to it; stay in this chat, as its
 workspace holds the Blackfin compiler and simulator built for the CPU measurements.

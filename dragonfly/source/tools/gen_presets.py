@@ -19,8 +19,10 @@ DEFAULT = dict(group="classic", mode="analog", w1="saw", w2="saw", semi2=0, det2
                fmr=1, fmi=0, colour="detune", split=40, sweep=20, accent=40, level=60, penv=0, sh=0, fold=0)
 ENUMS = {
     "group": {"classic": "GClassic", "pioneers": "GPioneer", "modern": "GModern"},
-    "mode": {"analog": "MAnalog", "super": "MSuper", "fm": "MFm", "sync": "MSync", "ring": "MRing"},
-    "w1": {"saw": "WSaw", "sqr": "WSqr", "tri": "WTri", "sine": "WSine"},
+    "mode": {"analog": "MAnalog", "super": "MSuper", "fm": "MFm", "sync": "MSync", "ring": "MRing", "wave": "MWave"},
+    # wave mode: w1 names a bank of the wavetables (tools/gen_wavetables.py)
+    "w1": {"saw": "WSaw", "sqr": "WSqr", "tri": "WTri", "sine": "WSine", "basic": "BBasic", "vowel": "BVowel",
+           "reso": "BReso", "organ": "BOrgan", "digital": "BDigital", "sync": "BSync", "fold": "BFold", "glass": "BGlass"},
     "w2": {"saw": "WSaw", "sqr": "WSqr", "tri": "WTri", "sine": "WSine"},
 }
 
@@ -194,6 +196,25 @@ p("hyper pluck", group="modern", mode="super", det2=35, penv=12, drive=50, cut=8
 p("metal stab", group="modern", mode="ring", w1="saw", w2="sine", semi2=13, mix2=60, cut=96, res=30, env=30,
   fdec=34, adec=38, asus=0, colour="detune", level=74)
 
+# ---- wave mode: a wavetable oscillator (and a second on the same bank) scanned by the envelope, a slow wander or the
+# wobble. pw is the place in the bank (0..100), fmi how far the filter envelope pushes it on, pwm its wander.
+p("wave two", group="pioneers", mode="wave", w1="reso", pw=8, fmi=55, cut=100, res=20, env=16, fdec=42, adec=50,
+  asus=30, level=53)
+p("vowel arp", group="modern", mode="wave", w1="vowel", pw=20, pwm=45, det2=8, mix2=40, cut=104, res=10, env=10,
+  fdec=45, adec=55, asus=30, poles=2, level=78)
+p("glass scan", group="modern", mode="wave", w1="glass", pw=15, fmi=50, semi2=12, mix2=30, cut=122, res=0, env=0,
+  adec=50, asus=10, poles=2, level=60)
+p("sync table", group="modern", mode="wave", w1="sync", pw=15, fmi=70, cut=100, res=20, env=20, fdec=38, drive=20,
+  adec=45, asus=20, level=53)
+p("fold scan bass", group="modern", mode="wave", w1="fold", pw=12, fmi=45, sub=40, cut=66, res=30, env=30, fdec=40,
+  adec=60, asus=50, split=50, level=26)
+p("organ table", group="modern", mode="wave", w1="organ", pw=45, det2=6, mix2=35, semi2=12, cut=118, res=0, env=0,
+  adec=100, asus=100, poles=2, split=20, level=34)
+p("wobble table", group="modern", mode="wave", w1="digital", pw=25, wob=60, wrate=4, sub=40, drive=40, cut=82,
+  res=30, env=10, adec=100, asus=100, level=18)
+p("basic scan", group="modern", mode="wave", w1="basic", pw=45, fmi=35, det2=10, mix2=50, cut=80, res=25, env=36,
+  fdec=40, adec=45, asus=20, level=73)
+
 # ---- MORPH: one knob moving several settings together, set for each preset (a Yamaha Super Knob). MORPH_FIELDS are the
 # changes at the knob's far right (the far left is the mirror image: darker, softer, tighter): cutoff and envelope
 # reach in semitones, the filter's and the level's fall (0..100 steps), detune/spread, pulse width, FM depth, sync
@@ -223,6 +244,15 @@ HAND = {
     "pocket calc": dict(pw=35, adec=30, fold=40, drive=25),
     "chip square": dict(pw=35, adec=15),
     "chip twelve": dict(pw=30, adec=15),
+    # wave mode: morph's pw moves the place in the bank, its fmi the envelope's push along it
+    "wave two": dict(pw=70, fmi=40, env=12, fdec=16, drive=20),
+    "vowel arp": dict(pw=60, det=30, cut=4),
+    "glass scan": dict(pw=60, fmi=30, adec=20),
+    "sync table": dict(pw=50, fmi=25, drive=30, env=8),
+    "fold scan bass": dict(pw=55, fmi=30, drive=30, sub=20),
+    "organ table": dict(pw=50, det=30, drive=20),
+    "wobble table": dict(pw=50, wob=40, drive=30),
+    "basic scan": dict(pw=50, fmi=30, adec=20, fdec=14, det=30),
 }
 
 

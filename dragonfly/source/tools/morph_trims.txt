@@ -69,4 +69,12 @@ trap bell	3	-9
 acid fold	0	0
 vapor arp	2	1
 hyper pluck	127	-27
-metal stab	90	-28
+metal stab	74	-28
+wave two	9	15
+vowel arp	7	-25
+glass scan	29	0
+sync table	14	-15
+fold scan bass	4	3
+organ table	-1	-8
+wobble table	2	0
+basic scan	12	5

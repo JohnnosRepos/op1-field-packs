@@ -1,6 +1,6 @@
 // Written by tools/gen_presets.py; do not edit by hand.
 #pragma once
-enum { kPresetCount = 72 };
+enum { kPresetCount = 80 };
 const Preset kPresets[kPresetCount] = {
     {"jove pluck", GClassic, MAnalog, WSaw, WSaw, 0, 12, 45, 20, 0, 50, 0, 70, 25, 48, 38, 50, 4, 10, 45, 20, 0, 4, 1, 0, 40, 20, 30, 54, 0, 0, 0},
     {"june bass", GClassic, MAnalog, WSqr, WSaw, 0, 0, 20, 70, 0, 50, 30, 62, 20, 30, 40, 30, 4, 0, 70, 60, 0, 4, 1, 0, 60, 20, 40, 14, 0, 0, 0},
@@ -74,6 +74,14 @@ const Preset kPresets[kPresetCount] = {
     {"vapor arp", GModern, MSuper, WSaw, WSaw, 0, 18, 0, 0, 0, 50, 0, 74, 25, 30, 45, 50, 4, 0, 55, 30, 0, 4, 1, 0, 40, 50, 40, 42, 0, 25, 0},
     {"hyper pluck", GModern, MSuper, WSaw, WSaw, 0, 35, 0, 0, 0, 50, 0, 80, 20, 44, 30, 50, 4, 50, 32, 0, 0, 4, 1, 0, 40, 20, 40, 57, 12, 0, 0},
     {"metal stab", GModern, MRing, WSaw, WSine, 13, 0, 60, 0, 0, 50, 0, 96, 30, 30, 34, 50, 4, 0, 38, 0, 0, 4, 1, 0, 40, 20, 40, 74, 0, 0, 0},
+    {"wave two", GPioneer, MWave, BReso, WSaw, 0, 0, 0, 0, 0, 8, 0, 100, 20, 16, 42, 50, 4, 0, 50, 30, 0, 4, 1, 55, 40, 20, 40, 53, 0, 0, 0},
+    {"vowel arp", GModern, MWave, BVowel, WSaw, 0, 8, 40, 0, 0, 20, 45, 104, 10, 10, 45, 50, 2, 0, 55, 30, 0, 4, 1, 0, 40, 20, 40, 78, 0, 0, 0},
+    {"glass scan", GModern, MWave, BGlass, WSaw, 12, 0, 30, 0, 0, 15, 0, 122, 0, 0, 45, 50, 2, 0, 50, 10, 0, 4, 1, 50, 40, 20, 40, 60, 0, 0, 0},
+    {"sync table", GModern, MWave, BSync, WSaw, 0, 0, 0, 0, 0, 15, 0, 100, 20, 20, 38, 50, 4, 20, 45, 20, 0, 4, 1, 70, 40, 20, 40, 53, 0, 0, 0},
+    {"fold scan bass", GModern, MWave, BFold, WSaw, 0, 0, 0, 40, 0, 12, 0, 66, 30, 30, 40, 50, 4, 0, 60, 50, 0, 4, 1, 45, 50, 20, 40, 26, 0, 0, 0},
+    {"organ table", GModern, MWave, BOrgan, WSaw, 12, 6, 35, 0, 0, 45, 0, 118, 0, 0, 45, 50, 2, 0, 100, 100, 0, 4, 1, 0, 20, 20, 40, 34, 0, 0, 0},
+    {"wobble table", GModern, MWave, BDigital, WSaw, 0, 0, 0, 40, 0, 25, 0, 82, 30, 10, 45, 50, 4, 40, 100, 100, 60, 4, 1, 0, 40, 20, 40, 18, 0, 0, 0},
+    {"basic scan", GModern, MWave, BBasic, WSaw, 0, 10, 50, 0, 0, 45, 0, 80, 25, 36, 40, 50, 4, 0, 45, 20, 0, 4, 1, 35, 40, 20, 40, 73, 0, 0, 0},
 };
 const Morph kMorphs[kPresetCount] = {
     {4, 10, 20, 24, 60, 0, 0, 0, 35, 30, 0, 0, -30, 29},   // jove pluck
@@ -147,5 +155,13 @@ const Morph kMorphs[kPresetCount] = {
     {3, 10, 0, 0, 0, 0, 0, 0, 40, 20, 0, 25, 0, 0},   // acid fold
     {3, 8, 0, 0, 45, 0, 0, 0, 0, 10, 0, 0, 1, 2},   // vapor arp
     {4, 10, 20, 24, 0, 0, 0, 0, 35, 60, 0, 0, -27, 127},   // hyper pluck
-    {0, 0, 0, 16, 45, 0, 0, 0, 40, 30, 0, 0, -28, 90},   // metal stab
+    {0, 0, 0, 16, 45, 0, 0, 0, 40, 30, 0, 0, -28, 74},   // metal stab
+    {0, 12, 16, 0, 0, 70, 40, 0, 0, 20, 0, 0, 15, 9},   // wave two
+    {4, 0, 0, 0, 30, 60, 0, 0, 0, 0, 0, 0, -25, 7},   // vowel arp
+    {0, 0, 0, 20, 0, 60, 30, 0, 0, 0, 0, 0, 0, 29},   // glass scan
+    {0, 8, 0, 0, 0, 50, 25, 0, 0, 30, 0, 0, -15, 14},   // sync table
+    {0, 0, 0, 0, 0, 55, 30, 0, 0, 30, 0, 20, 3, 4},   // fold scan bass
+    {0, 0, 0, 0, 30, 50, 0, 0, 0, 20, 0, 0, -8, -1},   // organ table
+    {0, 0, 0, 0, 0, 50, 0, 0, 0, 30, 40, 0, 0, 2},   // wobble table
+    {0, 0, 14, 20, 30, 50, 30, 0, 0, 0, 0, 0, 5, 12},   // basic scan
 };

@@ -7,7 +7,7 @@
 //   T1 shows its page in the OP-1's own style: one header row with the four knobs' names in their colours and their
 //   values large, the preset's name, and a small swamp: anchor notes ripple the water, movement notes send the
 //   dragonfly flitting.
-//   The knobs: blue picks a preset (72, in three groups: classic, pioneers, modern), shown by number in the header and
+//   The knobs: blue picks a preset (80, in three groups: classic, pioneers, modern), shown by number in the header and
 //   by name below it; picking one puts every other knob back in the middle, where it plays the preset as made. Second:
 //   cutoff, third: resonance, red: morph (one knob moving several settings at once, as each preset has it set: from
 //   darker, softer and tighter on the left to brighter, harder and wider on the right). With shift: split, sweep, accent, pan (mono in the middle; right of it ping-pong,

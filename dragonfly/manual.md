@@ -1,6 +1,6 @@
 # dragonfly
 
-A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair or a ring modulator), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 72 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern wavetable-style growls, folds, supersaws and FM bells. The blue knob picks the preset, and the other knobs tweak it from where it was made.
+A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 80 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern growls, folds, supersaws, FM bells and true wavetable sounds. The blue knob picks the preset, and the other knobs tweak it from where it was made.
 
 ![Dragonfly's page: the four knobs drawn in the header (a filter curve, an LED ring), and a swamp where anchor notes ripple the water and movement notes send the dragonfly flitting](manual/page.png)
 
@@ -53,10 +53,27 @@ Without Anchor Arp 9 (or with notes you play yourself), split does nothing, hard
 | Group | Presets |
 | --- | --- |
 | Classic | jove pluck, june bass, one o one, acid line, fat mini, prophecy sync, obie brass, poly glass, chorus pluck, cs dream, stringer, hollow fifth, two six zap, sample hold, ring modular, patch cord bass, jove sweep, jove brass, jove cross mod, jove eight sync, ms twenty, sem swell, pro bass |
-| Pioneers | autobahnish, radio waves, pocket calc, oxygenic, equinox arp, mandarin seq, berlin school, midnight disco, lemon magic, blade brass, trans europe, kosmische, home computer, sweet dreamer |
-| Modern | supersaw, euphoria pluck, future pluck, synthwave, night drive, deep stab, techno rumble, fm bell, glass keys, wood mallet, chip square, chip twelve, tempo wobble, sync lead, dark minimal, afterglow, serene growl, serene pluck, table scan, reese drift, future bell, pigment bloom, harmonic drift, morph keys, crystal shimmer, rising zip, pump saw, fold bass, digital rain, nineties organ, trap bell, acid fold, vapor arp, hyper pluck, metal stab |
+| Pioneers | autobahnish, radio waves, pocket calc, oxygenic, equinox arp, mandarin seq, berlin school, midnight disco, lemon magic, blade brass, trans europe, kosmische, home computer, sweet dreamer, wave two |
+| Modern | supersaw, euphoria pluck, future pluck, synthwave, night drive, deep stab, techno rumble, fm bell, glass keys, wood mallet, chip square, chip twelve, tempo wobble, sync lead, dark minimal, afterglow, serene growl, serene pluck, table scan, reese drift, future bell, pigment bloom, harmonic drift, morph keys, crystal shimmer, rising zip, pump saw, fold bass, digital rain, nineties organ, trap bell, acid fold, vapor arp, hyper pluck, metal stab, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table, basic scan |
 
 The names only hint at the instruments and artists they nod to.
+
+### Wavetable presets
+
+Wave two, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table and basic scan play wavetables. Each one is a row of eight single-cycle waves, and the sound moves smoothly along the row. Each preset reads one of eight rows:
+
+| Row | What it sweeps through |
+| --- | --- |
+| basic | sine, triangle, saw, square, then narrower pulses |
+| vowel | sung vowels: oo, oh, ah, er, ae, eh, ih, ee |
+| reso | a resonant peak climbing through the harmonics, the PPG Wave's sound |
+| organ | drawbar settings, from one pipe to full organ |
+| digital | sparse, gappy harmonic sets: hard-edged digital tones |
+| sync | a hard-synced saw, from plain to screaming |
+| fold | a sine folding over on itself, west-coast style |
+| glass | bright, bell-like harmonic clusters |
+
+MORPH moves where on the row a preset sits. The filter envelope also pushes the sound along the row at each note's start, and some presets wander slowly or scan in time with the tempo wobble. High notes use smoother copies of the waves, so they stay clean.
 
 ## Without the pack
 

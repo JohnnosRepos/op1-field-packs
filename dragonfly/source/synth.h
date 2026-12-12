@@ -13,6 +13,7 @@
 // no calls of the unit, fewer than 1 KiB of stack.
 #pragma once
 #include "tables.h"
+#include "wavetables.h"
 
 namespace df {
 
@@ -24,7 +25,10 @@ typedef unsigned short u16;
 
 enum { FRAMES = 128, SUB = 16, SUBS = FRAMES / SUB };
 enum { PPreset = 0, PCutoff, PRes, PMorph, PSplit, PSweep, PAccent, PPan, PCount };
-enum Mode { MAnalog = 0, MSuper, MFm, MSync, MRing };
+enum Mode { MAnalog = 0, MSuper, MFm, MSync, MRing, MWave };
+// wave mode: w1 names the bank of kWt (see tools/gen_wavetables.py), pw the place in it, fmi the filter envelope's push
+// along it, pwm its slow wander; the tempo wobble scans it too. Osc 2 reads the same bank at semi2 and det2.
+enum Bank { BBasic = 0, BVowel, BReso, BOrgan, BDigital, BSync, BFold, BGlass };
 enum Wave { WSaw = 0, WSqr, WTri, WSine };
 enum Group { GClassic = 0, GPioneer, GModern, GGroups };
 // A note's role, as Anchor Arp tells it (bits of its link), or 0 for a note it did not play.
@@ -208,6 +212,7 @@ struct Shape {
     const Preset* p;
     i32 cut8, env8, fdec, adec, res, sub;
     i32 det2, pw, fmi, sync8, wob, drive, fold;
+    i32 pos;                                 // wave mode: the place in the bank, 0..100
     i32 split, sweep, accent, level, pan;   // pan: -50 random .. 0 mono .. 50 ping-pong (the caller places notes)
 };
 
@@ -232,6 +237,7 @@ inline void shape_of(const i32* values, Shape& s) {
     s.sub = clampi((i32)p.sub + morphed(m.sub, mm), 0, 100);
     s.det2 = clampi((i32)p.det2 + morphed(m.det, mm), 0, 100);
     s.pw = clampi((i32)p.pw + morphed(m.pw, mm), 3, 97);
+    s.pos = clampi((i32)p.pw + morphed(m.pw, mm), 0, 100);
     s.fmi = clampi((i32)p.fmi + morphed(m.fmi, mm), 0, 100);
     s.sync8 = clampi((i32)p.semi2 * 256 + morphed(m.sync * 256, mm), 0, 48 * 256);
     s.wob = clampi((i32)p.wob + morphed(m.wob, mm), 0, 100);
@@ -343,6 +349,37 @@ DF_LOOP void ring_mix(i32* buf, const i32* ring, i32 g1, i32 g2, u32 q, u32 s1, 
         buf[k] = y;
     }
     flip = fl;
+}
+
+// Wave mode: one oscillator reading a bank's frame a (the next frame is a + WT_ROW), blended by m (Q15) and read
+// between its points, at gain g (Q15); SUBOSC: the sub square on its wraps, as wave_loop.
+template <bool ADD, bool SUBOSC>
+DF_LOOP void wt_loop(i32* buf, u32& ph, u32 st, const short* a, i32 m, i32 g, i32& sg_) {
+    const short* b = a + (u32)WT_ROW;
+    u32 p = ph;
+    i32 sg = sg_;
+    for (u32 k = 0; k < (u32)SUB; ++k) {
+        const u32 i = p >> 24;
+        const i32 fr = (i32)((p >> 9) & 32767u);
+        const i32 a0 = a[i], a1 = a[i + 1u];
+        const i32 c0 = a0 + (((b[i] - a0) * m) >> 15), c1 = a1 + (((b[i + 1u] - a1) * m) >> 15);
+        i32 y = ((c0 + (((c1 - c0) * fr) >> 15)) * g) >> 15;
+        const u32 np = p + st;
+        if (SUBOSC) { const i32 ng = -sg; sg = np < p ? ng : sg; y += sg; }
+        p = np;
+        buf[k] = ADD ? buf[k] + y : y;
+    }
+    ph = p; sg_ = sg;
+}
+// The frame of bank bk at position fq (Q15 over the bank: 0 the first frame, 32767 the last) for a step st: the level
+// with as many harmonics as the note allows; m: the blend into the next frame.
+inline const short* wt_frame(u32 bk, i32 fq, u32 st, i32& m) {
+    const u32 lv = st >= kWtTop[1] ? 2u : st >= kWtTop[0] ? 1u : 0u;
+    const i32 x = clampi(fq, 0, 32767) * (WT_FRAMES - 1);
+    u32 f = (u32)x >> 15;
+    m = x & 32767;
+    if (f >= (u32)(WT_FRAMES - 1)) { f = WT_FRAMES - 2; m = 32767; }
+    return &kWt[bk & (u32)(WT_BANKS - 1)][lv][f][0];
 }
 
 // Before the filter, for the presets that have them: the wavefolder, then noise.
@@ -472,13 +509,21 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
     u32 pwv = (u32)s.pw;
     if (p.pwm) pwv = (u32)clampi(s.pw + ((tri(v.pwm) * (i32)p.pwm * 45) >> 22), 3, 97);   // +-~40 at 100
     const u32 pw = pwv * 42949673u;
+    // wave mode's place for the block, Q15 (the envelope's push is added sixteenth by sixteenth): the preset's, its slow
+    // wander (+-30% at 100) and the wobble (+-50% at 100)
+    i32 wq = 0;
+    if (p.mode == MWave) {
+        wq = s.pos * 327;
+        if (p.pwm) wq += (tri(v.pwm) * (i32)p.pwm * 3) >> 10;
+        if (s.wob) wq += (tri(v.lfo + 0x40000000u) * s.wob * 5) >> 10;
+    }
 
     // oscillators' steps
     Osc o;
     o.s1 = p.penv ? shift_step(step, ((i32)p.penv * 256 * (v.fenv >> 1)) >> 14) : step; o.i1 = inv_of(o.s1);
     o.s2 = o.s3 = o.s4 = o.s1; o.i2 = o.i3 = o.i4 = o.i1;
     const i32 det8 = (s.det2 * 655) >> 8;                                    // cents to semitones Q8
-    if (p.mode == MAnalog || p.mode == MRing) { o.s2 = shift_step(o.s1, (i32)p.semi2 * 256 + det8); o.i2 = inv_of(o.s2); }
+    if (p.mode == MAnalog || p.mode == MRing || p.mode == MWave) { o.s2 = shift_step(o.s1, (i32)p.semi2 * 256 + det8); o.i2 = inv_of(o.s2); }
     else if (p.mode == MSuper) {
         o.s3 = shift_step(o.s1, det8); o.s4 = shift_step(o.s1, -det8);
         o.s2 = shift_step(o.s1, (i32)p.semi2 * 256 - (det8 >> 1)); o.i2 = inv_of(o.s2); o.i3 = inv_of(o.s3); o.i4 = inv_of(o.s4);
@@ -539,6 +584,21 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
                 wave_pick<false, false>(p.w1, buf, o.p1, o.s1, o.i1, o.pw, 32767, none);
                 wave_pick<false, false>(p.w2, ring, o.p2, o.s2, o.i2, o.pw, 32767, none);
                 ring_mix(buf, ring, g1, g2, q, o.s1, o.flip, gsub);
+                break;
+            }
+            case MWave: {
+                // the place: the preset's, pushed by the filter envelope, wandering slowly and scanned by the wobble
+                const i32 fq = wq + ((s.fmi * (v.fenv >> 1) * 5) >> 8);   // up to the whole bank at 100
+                i32 m1;
+                const short* f1 = wt_frame(p.w1, fq, o.s1, m1);
+                i32 sg = o.flip ? o.sub : -o.sub;
+                if (o.sub) { wt_loop<false, true>(buf, o.p1, o.s1, f1, m1, o.g1, sg); o.flip = sg > 0; }
+                else wt_loop<false, false>(buf, o.p1, o.s1, f1, m1, o.g1, sg);
+                if (o.g2) {
+                    i32 m2;
+                    const short* f2 = wt_frame(p.w1, fq, o.s2, m2);
+                    wt_loop<true, false>(buf, o.p2, o.s2, f2, m2, o.g2, sg);
+                }
                 break;
             }
             default: osc_pick(p.w1, w2, buf, o); break;
