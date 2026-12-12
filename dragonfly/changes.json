@@ -1,0 +1,11 @@
+{"changes": [
+  {"version": 1, "date": "2026-12-10", "items": [
+    "First release: Dragonfly, a synth engine for arpeggios in the unit's list of engines.",
+    "72 presets in three groups: classic, pioneers and modern, with 2600 and Jupiter-style classics and wavetable-style modern sounds. The blue knob steps through them; the page shows the preset's number and name.",
+    "Tone, snap and colour tweak a preset from the middle; with shift, split, sweep, accent and pan.",
+    "With Anchor Arp 9: split voices anchor and movement notes apart, accent squelches ratchets and jumps, and sweep opens the filter over Anchor Arp's loops.",
+    "A ring modulator, pitch envelope, sample and hold and wavefolder in the voice.",
+    "Stereo: pan plays mono in the middle; to the right a share of notes ping-pong across the field in steps, to the left a share land at random places; how far you turn sets the share (Anchor Arp's anchor notes stay in the middle).",
+    "Four sounds in a dragonfly folder of the sound list."
+  ]}
+]}

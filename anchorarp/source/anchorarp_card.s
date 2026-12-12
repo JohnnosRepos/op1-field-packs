@@ -20,7 +20,7 @@ op1f_card_anchorarp_level:
 .global op1f_card_anchorarp
 .type op1f_card_anchorarp, STT_OBJECT
 op1f_card_anchorarp:
-    .long 0x44524143, 64, 5, 8
+    .long 0x44524143, 64, 5, 9
     .ascii "anchorarp"
     .fill 7, 1, 0
     .long anchorarp_frame

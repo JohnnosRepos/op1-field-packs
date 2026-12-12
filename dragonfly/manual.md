@@ -1,0 +1,71 @@
+# dragonfly
+
+A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair or a ring modulator), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 72 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern wavetable-style growls, folds, supersaws and FM bells. The blue knob picks the preset, and the other knobs tweak it from where it was made.
+
+![Dragonfly's page: the four knobs in the header, the preset's name, and a swamp where anchor notes ripple the water and movement notes send the dragonfly flitting](manual/page.png)
+
+## Turn it on
+
+`shift` + `T1`
+
+1. On a synth sound, hold `shift` and press `T1`: the unit's list of engines.
+2. Pick **dragonfly**. The list is alphabetical, so it sits between the unit's own engines.
+3. Press `T1`: Dragonfly's page.
+4. Play, or start Anchor Arp on the same sound.
+
+After the next restart, the sound list has a **dragonfly** folder with four sounds: jove pluck, acid line, midnight disco and supersaw.
+
+## The knobs
+
+| Knob | | `shift` |
+| --- | --- | --- |
+| `blue` | **PRESET** | **SPLIT** |
+| `green` | **TONE** | **SWEEP** |
+| `white` | **SNAP** | **ACCENT** |
+| `orange` | **COLOUR** | **PAN** |
+
+- **PRESET**: steps through the presets one at a time. The header shows its number, and the page its name and group. Picking a preset puts every other knob back in the middle. In the middle, a knob plays the preset as it was made.
+- **TONE**: the filter's cutoff, up to three octaves either way.
+- **SNAP**: the filter envelope. Turn it right for a bigger, quicker snap, or left for a softer, longer one.
+- **COLOUR**: changes with the preset, and its title shows what it moves:
+  - **DETUNE**: the second oscillator's detune.
+  - **WIDTH**: the pulse width.
+  - **FM**: the FM depth.
+  - **SYNC**: how far the synced oscillator sits above the main one.
+  - **SPREAD**: the supersaw's spread.
+  - **WOBBLE**: the tempo wobble's depth.
+  - **DRIVE**: the drive.
+  - **FOLD**: the wavefolder.
+- **SPLIT**, **SWEEP** and **ACCENT** show 0 to 100: the preset's own amount, moved by the knob.
+- **PAN**: Dragonfly is stereo. In the middle it plays in mono (**mono**). How far you turn from the middle sets how many notes leave the centre, from none to all of them (the number shows the share). Turn right for ping-pong (**pong**): that share of notes, spread evenly, step half right, right, half right, half left, left, half left and round again; the rest stay in the middle. Turn left for random (**rand**): each note has that chance of landing anywhere across the field.
+
+![The shift row](manual/shift.png)
+
+The unit's own envelope, play mode, glide, effects and LFOs all work on Dragonfly as on any engine. An LFO aimed at a knob moves its number on the page as you hear it.
+
+## With Anchor Arp
+
+Anchor Arp 9 tells Dragonfly which of its notes is which and where its loop stands. When it plays, the page says **anchor arp** at the bottom left, with the loop's steps beside it.
+
+- **SPLIT** voices the two layers apart. Anchor notes come out rounder, longer and with more sub. Movement notes come out brighter and shorter. At 0 both play the same.
+- **ACCENT** puts a squelch on ratchets, their repeats and octave jumps: more resonance, a bigger filter snap and a brighter tone.
+- **SWEEP** opens the filter over four passes of Anchor Arp's loop, then closes it over the next four.
+- **PAN** sends only movement notes out across the field; anchor notes stay in the middle.
+
+Without Anchor Arp 9 (or with notes you play yourself), split does nothing, hard notes take half the accent, sweep follows an eight-bar clock of its own at the unit's tempo, and pan places every note.
+
+## Presets
+
+| Group | Presets |
+| --- | --- |
+| Classic | jove pluck, june bass, one o one, acid line, fat mini, prophecy sync, obie brass, poly glass, chorus pluck, cs dream, stringer, hollow fifth, two six zap, sample hold, ring modular, patch cord bass, jove sweep, jove brass, jove cross mod, jove eight sync, ms twenty, sem swell, pro bass |
+| Pioneers | autobahnish, radio waves, pocket calc, oxygenic, equinox arp, mandarin seq, berlin school, midnight disco, lemon magic, blade brass, trans europe, kosmische, home computer, sweet dreamer |
+| Modern | supersaw, euphoria pluck, future pluck, synthwave, night drive, deep stab, techno rumble, fm bell, glass keys, wood mallet, chip square, chip twelve, tempo wobble, sync lead, dark minimal, afterglow, serene growl, serene pluck, table scan, reese drift, future bell, pigment bloom, harmonic drift, morph keys, crystal shimmer, rising zip, pump saw, fold bass, digital rain, nineties organ, trap bell, acid fold, vapor arp, hyper pluck, metal stab |
+
+The names only hint at the instruments and artists they nod to.
+
+## Without the pack
+
+Sounds saved with Dragonfly keep their settings. With open-field but without this pack, they are silent and `T1` says `'dragonfly' is not on this unit`. On the unit's own firmware they play the built-in `dsynth` engine. Put the pack back and they play Dragonfly again.
+
+> **At your own risk.** open-field changes your unit's firmware. Not made, endorsed or supported by Teenage Engineering.

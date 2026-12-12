@@ -1,0 +1,114 @@
+{
+  "about": "Dragonfly: a synth engine made for arpeggios, and for Anchor Arp above all, in the unit's own list of engines (shift and T1 on a synth sound). Two oscillators (or three detuned saws, an FM pair, a synced pair or a ring modulator), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass with its own envelope and a drive, in whole numbers. The blue knob picks one of 72 presets, its number and name on the page; the other knobs tweak it from the middle: tone, snap, colour, and with shift split, sweep, accent, pan (mono in the middle, ping-pong right of it, a random spread left of it). Stereo. With Anchor Arp 9 it reads the role of each of its notes and where its loop stands (anchorarp_link, a weak import). 128 bytes a voice, cleared by its reset. Four sounds of its own in a folder dragonfly. T1 shows its page, the base's blank page, painted in the OP-1's own style with a small swamp; text in Inter (SIL Open Font Licence). It changes no place of the firmware and needs the base.",
+  "name": "dragonfly",
+  "version": 1,
+  "interface": 1,
+  "build": "build_dragonfly",
+  "sources": [
+    "mine/dragonfly/dragonfly.cpp",
+    "mine/dragonfly/dragonfly_card.s"
+  ],
+  "works_with": [
+    {
+      "name": "anchorarp",
+      "interface": 1,
+      "needed": false
+    }
+  ],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "dragonfly_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "dragonfly_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "dragonfly",
+        "stereo": true,
+        "cycles": 32000,
+        "voice_bytes": 128,
+        "voice_align": 32,
+        "render": "dragonfly_render",
+        "reset": "dragonfly_reset",
+        "shown": "dragonfly_shown",
+        "params": [
+          {
+            "name": "preset",
+            "low": 0,
+            "high": 71,
+            "start": 0
+          },
+          {
+            "name": "tone",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "snap",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "colour",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "split",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "sweep",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "accent",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "pan",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          }
+        ],
+        "sounds": [
+          {
+            "name": "jove pluck",
+            "file": "jove_pluck.json"
+          },
+          {
+            "name": "acid line",
+            "file": "acid_line.json"
+          },
+          {
+            "name": "midnight disco",
+            "file": "midnight_disco.json"
+          },
+          {
+            "name": "supersaw",
+            "file": "supersaw.json"
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

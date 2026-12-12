@@ -1,0 +1,112 @@
+# Dragonfly: where the work stands (2026-12-12)
+
+## Measured on the unit (logs of 2026-12-10)
+- Sound: about 30,000 cycles a voice on average, peaks 47,000 to 61,000, 17 to 31% of renders over the 32,000 declared. Not switched off, but too close.
+- Page: 5.4 ms a frame on average, up to 37 ms (Anchor Arp: about 0.01 ms).
+
+## Done since (in this folder, not yet built or tried on the unit)
+- Page: held (op1f_page_hold): the header is painted only when a value changes, the name only when the preset changes, the swamp about 15 times a second; the dragonfly is drawn with plain lines instead of smoothed shapes.
+- Sound, first pass: the filter, drive, fold, noise and level work from locals, one loop for each combination of switches; the input scale is folded into the oscillator gains; level, declick, contour and pan are one gain ramped per 16 samples; one oscillator loop for each wave. Every preset's loudness is within 3% of before; all host tests pass.
+- Measured on a Blackfin simulator (GCC 8 for bf707, the pack's own flags; it reads higher than the unit, so compare runs with each other): 39,047 → 30,930 cycles a render on average across the 72 presets, peak 54,988 → 45,651.
+
+- Sound, second pass (2026-12-12): no division loops left in a block (a table reciprocal, recip31, in place of udiv:
+  about 30 cycles in place of 900; note_of and the wobble's rate use it too); every inner loop is a function of its own
+  (inlined into render they ran about a quarter slower: the Blackfin has eight data registers); one pass per
+  oscillator (two or three in one pass spilled to the stack); the saw's edge smoothing found by one rarely-true test;
+  the sub square carried with its sign; the fold and noise in a pass of their own, only for the presets that use them;
+  the output by the Blackfin's saturating shift (full 32-bit, no clamp); a mono output path when pan is in the middle.
+  Simulator: 22,230 average and 33,426 peak with pan in use (serene growl: fold, drive and 4 poles); 20,993 average with
+  pan in the middle. From the start: 39,047 → 22,230 average (-43%), 54,988 → 33,426 peak (-39%).
+  Same sound: every preset, mono and panned, within 68 dB of the earlier version sample by sample; host tests pass;
+  Blackfin and ARM builds clean with no runtime calls; the Blackfin-only instructions checked against the portable code.
+- The .pack now builds in this workspace (the Blackfin compiler built here is linked as open-field's toolchain), so
+  packs can be built and checked here before going to the Mac.
+
+## Next
+- On the unit: play the heavy presets (serene growl, acid fold, prophecy sync, sync lead, serene pluck, hyper pluck,
+  patch cord bass, future pluck), save the logs from the open-field page in Chrome, and send them. Then set the recipe's
+  `cycles` from them (peak and a tenth, at most 40,000) and check the page's frame time.
+- Left for later if needed: the filter is now most of the cost (about 100 cycles a sample with 4 poles, panned).
+
+## After the speed work: MORPH (agreed 2026-12-10)
+- Colour becomes MORPH, a Yamaha Super Knob-style macro: one knob moving several of the sound's settings together,
+  each with its own amount and direction set by the preset (cutoff, resonance, filter envelope, detune/spread, pulse
+  width, FM depth, fold, drive, wobble, decay...). Middle = the preset as made; right morphs one way, left another
+  (e.g. darker and softer). Worked out once a block, so it costs next to nothing.
+- 72 morphs to design, one for each preset (examples agreed in chat: supersaw tight pluck to big lead; acid line
+  cutoff, resonance and drive climbing together; fm bell soft mallet to glassy bell; serene growl fold, wobble and drive
+  building).
+- With MORPH in, Snap (green, page 1) becomes RESONANCE (agreed 2026-12-10): middle = the preset's resonance, either side
+  less or more. Split, Accent and Sweep stay (they follow Anchor Arp's notes and loop; MORPH can't).
+- Tone is renamed CUTOFF (agreed 2026-12-10): page 1 becomes Preset | Cutoff | Resonance | Morph.
+- Rule for the morphs (agreed): Cutoff and Resonance own the filter; MORPH mostly moves everything else (detune/spread,
+  width, FM, fold, drive, wobble, envelope shape and decay, sub, noise) and touches the cutoff only a little, where a
+  morph needs it. They add together, so they never fight.
+- Reeds now have brown bulrush heads on two stalks in three (done, in dragonfly.cpp).
+
+## The longer plan (agreed 2026-12-11)
+The model to use is marked on each step: switch this chat's model (model picker) to it; stay in this chat, as its
+workspace holds the Blackfin compiler and simulator built for the CPU measurements.
+Grow Dragonfly as "the synth that plays Anchor Arp best, with a sound of its own", not a do-everything Serum/Pigments.
+In order, a session each:
+1. [Opus] Finish the CPU work (done 2026-12-12: 22,230 on the simulator), then read a new log from the unit, set `cycles` [Sonnet].
+2. [Sonnet] MORPH (replaces Colour), Cutoff (renamed from Tone), Resonance (replaces Snap); page 1 Preset | Cutoff | Resonance |
+   Morph, shift row Split | Sweep | Accent | Pan.
+   Knob graphics in place of title + number (said 2026-12-11), like hardware: Preset stays number + name; Cutoff and
+   Resonance as one filter curve (slope moves with cutoff, a peak with resonance); Morph a round knob with an LED ring
+   that fills and pulses gently; Split two dots (anchor, movement) drifting apart; Sweep a rise-and-fall line over the
+   eight loops with a dot at Anchor Arp's place; Accent a spike that grows; Pan a line with a centre mark (pong: dots
+   stepping left and right; rand: scattered dots; middle off). The exact number shows for a moment while a knob turns,
+   then fades back to the graphic. Drawn only when a value changes (held page), so cheap.
+   The preset's name moves into the header, in the Preset slot (name, with its type and a tag small under it; the
+   number shows for a moment while turning), freeing the middle (said 2026-12-11): water lower, reeds taller, the
+   dragonfly flying over most of the screen, tied to the sound: height follows pitch; wingbeat the rate of notes;
+   wings glow brighter as the filter opens; a ratchet or jump makes it dart (a hop and a flash); anchor notes still
+   ripple the water, sized by level; it drifts left/right with pan; MORPH shifts its colour a little.
+   PAN stays (said 2026-12-11): it places the notes themselves (anchors in the middle via the link); dragonfly fx's
+   ping-pong delay only bounces the echoes. Together: notes spread, echoes bouncing, bass solid.
+3. [Opus] A small wavetable oscillator (a handful of morphing tables MORPH can scan): the Pigments/Serum flavour, and cheaper
+   on the processor than the analogue oscillators.
+4. [Sonnet] Bass, lead, pad and pluck presets, with categories shown with the name on the page (e.g. "bass · dark") in place of
+   a browser; better stereo inside a voice for supersaws and pads.
+   The groups so far (classic, pioneers, modern) are not a fixed list (said 2026-12-11): design the types, genres and
+   tags from what the engine does well, using the usual synth ones. Types e.g. bass (sub, acid, reese, FM, wobble),
+   lead (sync, supersaw, mono, chip), pluck, keys, bell/mallet, pad, strings/brass, chord stab, arp/sequence, FX (risers,
+   zaps, sweeps); genres e.g. synthwave, trance, house, techno, electro, synth-pop, disco, Berlin school, ambient, drum
+   and bass, chiptune, lo-fi, hyperpop, trap; character tags e.g. dark, bright, soft, hard, wide, moving. Only what the
+   engine does convincingly; no filler.
+5. [Opus to design, Sonnet for its presets] dragonfly fx (agreed 2026-12-11), replacing "ready-made sounds with stock effects": an effect of the Dragonfly pack
+   in the OP-1's effect list (level 8; it runs once a sound, not once a note, so reverb and delay are affordable),
+   train-like with four slots of its own (e.g. chorus/ensemble, ping-pong delay synced to tempo, a light reverb,
+   drive or lo-fi). Picked once on T3; from then on Dragonfly's Preset knob sets the four slots to suit each preset
+   (op1f_param_set on the pack's own effect ask), and T3 shows the four slots with a knob each for tweaks. If the
+   sound's effect is something else (a stock effect or none), Dragonfly plays as it is, dry or through that effect,
+   and its page shows a small hint to pick dragonfly fx on T3; picking it later takes the current preset's settings
+   at once. Ready-made sounds in the sound list stay part of this step, with dragonfly fx already picked if a sound
+   file can name a pack's effect (to check). Check the effect's processing budget (four slots in series).
+   Controls (agreed 2026-12-11): the four knobs are each slot's AMOUNT (how much of it: wet mix); shift + knob is its
+   CHARACTER, one per effect: chorus/ensemble speed (slow lush .. fast warble), ping-pong delay repeats (one slap ..
+   long trail), reverb size (small room .. big hall), drive/lo-fi tone (dark warm .. bright crunchy). The delay's time
+   is the preset's, in tempo divisions (1/8, dotted 1/8, 1/16...). The page shows the four slots with their names in
+   the knob colours, the character names under shift.
+Not doing: reverb/delay inside the engine (it runs a voice at a time, so effects there would run once a note: too
+costly; they go in dragonfly fx instead);
+a preset pack (saving a sound on the OP-1 already keeps every Dragonfly knob, the preset, tweaks and MORPH, plus its
+effects, through reboots); a full Serum-style engine (multiple filters, mod routings: beyond this processor).
+
+## Next project in the Dragonfly suite (agreed 2026-12-11): a chord, bass and riff sequencer [Opus to design, Sonnet after]
+After Dragonfly's steps (at least 1 and 2), a new sequencer pack for the OP-1 Field that complements Anchor Arp:
+- the conductor: chord progressions (a library by genre, or built with a few keys), bass lines that follow the chord
+  (root/fifth/octave, walking, off-beat house/disco) and riffs that fit the chord, all locked to a key and scale, with
+  a little seeded variation each loop;
+- shares its current chord over a link (as Anchor Arp's anchorarp_link): Anchor Arp gains a mode that follows it, and
+  Dragonfly plays all three parts (pad/chord, arp, bass sounds);
+- reuse the OP-XY Guitar Player's chord sets, suggested chords, riffs, licks and genres;
+- first check in open-field's docs that sequencers on different OP-1 tracks can run at the same time (the conductor
+  and follower idea depends on it), and keep it clearly apart from maestro (the link, bass lines, riffs, follow mode).
+
+## Checked 2026-12-11: can two sequencers run at once? (from open-field docs, level 5 and base 59; not tried on the unit)
+- No. Each instrument (synth, drum) has its own selected sequencer, and only the active instrument ticks. Sequencers are not per tape track.
+- So the conductor (chords/bass/riffs) should be merged into Anchor Arp as a 2-in-1 sequencer, not a separate pack.
+- One sequencer can play on up to four other sounds at once ("extra sounds", base 59: op1f_extra_join / op1f_extra_note_on). Plan: arp on the sound you are on, bass/chords on an extra Dragonfly sound. Dragonfly already calls op1f_extra_engine_twice. Extras lose first when the sound block is too costly, so the CPU work (step 1) matters more.
+- Chord shared inside one pack: no link needed between conductor and arp.

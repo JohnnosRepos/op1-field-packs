@@ -106,6 +106,10 @@ Keys stop playing while help is up: press one, or turn a knob, to see what it do
 
 ![Help for RATE](manual/help.png)
 
+## With Dragonfly
+
+Play Anchor Arp on a [Dragonfly](../dragonfly/manual.md) sound and Dragonfly hears which note is which: its **SPLIT** voices the anchor and the movement apart, **ACCENT** squelches ratchets and octave jumps, and **SWEEP** opens the filter over four of Anchor Arp's loops and closes it over the next four. Any other engine plays Anchor Arp as before.
+
 ## Saved
 
 Anchor Arp keeps its settings, seed and view in its own folder, which disk mode doesn't show. They are the same for every tape.

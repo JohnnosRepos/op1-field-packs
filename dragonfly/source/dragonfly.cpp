@@ -1,0 +1,389 @@
+// Dragonfly for the OP-1 Field: a synth engine of its own (levels 9 and 10 of open-field's base) made for arpeggios,
+// and for Anchor Arp above all. It changes no place of the firmware and names no address of it.
+//
+// What the owner meets:
+//   `dragonfly` in the unit's list of engines (shift + T1 on a synth sound), among the unit's own engines by name, and
+//   a folder `dragonfly` of four sounds in the sound list (after the next start).
+//   T1 shows its page in the OP-1's own style: one header row with the four knobs' names in their colours and their
+//   values large, the preset's name, and a small swamp: anchor notes ripple the water, movement notes send the
+//   dragonfly flitting.
+//   The knobs: blue picks a preset (72, in three groups: classic, pioneers, modern), shown by number in the header and
+//   by name below it; picking one puts every other knob back in the middle, where it plays the preset as made. Second: tone
+//   (cutoff), third: snap (the filter envelope), red: colour (what it moves is the preset's: detune, width, fm, sync,
+//   spread, wobble, drive or fold). With shift: split, sweep, accent, pan (mono in the middle; right of it ping-pong,
+//   left of it random: how far from the middle is how many notes leave the middle; see place_of).
+//   With Anchor Arp 9 on the same unit, Dragonfly reads which of Anchor Arp's notes is which (anchor, movement,
+//   ratchet, jump) and where its loop stands: split voices anchor and movement notes apart, accent squelches ratchets
+//   and jumps, sweep opens the filter over four loops and closes it over the next four. Without it, sweep follows an
+//   eight-bar clock of its own, and hard notes take half the accent.
+//
+// The threads. render (synth.h) runs on the audio thread, one voice at a time; everything of a note lives in the voice
+// memory it is handed. It reads Anchor Arp's link (single words) and leaves for the page a few single words: the last
+// note's pitch and role, a count of notes, the tempo. The input function counts the blue knob's steps; the frame
+// function turns them into a preset, puts the other knobs back, works out the sweep and paints the page.
+//
+// No runtime: nothing divides by / or % but by powers of two (df::udiv), no struct is copied whole.
+
+#include "build_r6e_card.h"
+#include "synth.h"
+#include "aalink.h"
+#include "gfx.h"
+
+using df::u32;
+using df::i32;
+using df::u8;
+
+enum { ASK = 0, FRAME_LEVEL_4 = 40, INPUT_LEVEL_2 = 36, BLOCK_LEVEL_9 = 52 };
+static const char LOG_FILE[] = "op1f/dragonfly.cpp";
+
+extern "C" const Op1fCard op1f_card_dragonfly OP1F_NAMED("op1f_card_dragonfly");
+extern "C" int op1f_extra_engine_twice(const Op1fCard* card, const char* name) OP1F_NAMED("op1f_extra_engine_twice") __attribute__((weak));
+// Anchor Arp's link: weak, so Dragonfly runs without Anchor Arp (or with one older than 8): the address is then 0.
+extern "C" AaLink anchorarp_link OP1F_NAMED("anchorarp_link") __attribute__((weak));
+
+static const AaLink* link() {
+    const AaLink* l = &anchorarp_link;
+    if (l == 0 || l->bytes < (u32)sizeof(AaLink) || l->version != (u32)AA_LINK_VERSION) return 0;
+    return l;
+}
+
+// ---------------------------------------------------------------- the audio thread
+
+static volatile u32 sweep_word;          // where the sweep stands, 0..32767: the frame function's
+static volatile u32 beat_frames;         // frames of 88,200 a beat, from the last block's period: render's
+static volatile u32 notes_begun, last_pitch, last_role;   // for the page: render's
+static u32 pong, pong_share, pan_rng = 0x2545f491u;   // the walk's step, the share's running sum, a random word (render's)
+// The ping-pong walk: half right, right, half right, half left, left, half left, a step for each note sent out.
+static const i32 PONG_WALK[6] = {16384, 32767, 16384, -16384, -32767, -16384};
+
+// Where a note goes in the stereo field. pan (the knob, 0..100): 50 mono; above it ping-pong, below it random, the
+// distance from the middle the share of notes that leave the middle (100 or 0: every note). Ping-pong sends its share
+// evenly (a running sum), each to the walk's next step; random gives each note that chance of a place anywhere.
+// Anchor Arp's anchor notes stay in the middle.
+static i32 place_of(i32 pan, u32 role) {
+    if ((role & (u32)df::RLinked) && !(role & (u32)df::RMove)) return 0;
+    const i32 off = df::clampi(pan, 0, 100) - 50;
+    if (off > 0) {
+        pong_share += (u32)(off * 2);
+        if (pong_share < 100u) return 0;
+        pong_share -= 100u;
+        pong = pong >= 5u ? 0u : pong + 1u;
+        return PONG_WALK[pong];
+    }
+    if (off < 0) {
+        pan_rng = pan_rng * 1664525u + 1013904223u;
+        if ((i32)(((pan_rng >> 16) * 100u) >> 16) >= -off * 2) return 0;   // a chance in a hundred
+        return (i32)((pan_rng & 0xffffu)) - 32768;
+    }
+    return 0;
+}
+static u32 taken[AA_LINK_PLACES];        // the link's places already matched to a voice, as head + 1 (render's)
+
+using df::mod12;
+
+// The role of a note that began on a voice playing `step`: the newest place of the link, sent no more than half a beat
+// ago and not yet matched, whose pitch is the note's (or, failing that, the same note in another octave: the sound's
+// octave setting moves what the engine plays). 0 for a note that was not Anchor Arp's.
+static u32 role_of(u32 step) {
+    const AaLink* l = link();
+    if (!l) return 0;
+    const i32 note = (df::note_of(step) + 128) >> 8;
+    const u32 head = l->head, now = l->pulses;
+    i32 best = -1;
+    u32 best_exact = 0;
+    for (u32 back = 1; back <= (u32)AA_LINK_PLACES && back <= head; ++back) {
+        const u32 n = head - back, place = n & (u32)(AA_LINK_PLACES - 1);
+        if (taken[place] == n + 1u) continue;
+        if (now - l->at[place] > 48u) continue;
+        const i32 pitch = (i32)l->pitch[place];
+        if (pitch == note) { best = (i32)place; best_exact = n + 1u; break; }
+        if (best < 0 && mod12(pitch - note) == 0) { best = (i32)place; best_exact = n + 1u; }
+    }
+    if (best < 0) return 0;
+    taken[best] = best_exact;
+    return (u32)l->role[best] | (u32)df::RLinked;
+}
+
+extern "C" void dragonfly_render(const Op1fVoiceBlock* now) OP1F_NAMED("dragonfly_render");
+extern "C" void dragonfly_render(const Op1fVoiceBlock* now) {
+    i32* out = now->out;
+    df::Voice* v = (df::Voice*)now->state;
+    if (now->bytes < (u32)BLOCK_LEVEL_9 || v == 0) {
+        for (u32 k = 0; k < 2u * (u32)df::FRAMES; ++k) out[k] = 0;
+        return;
+    }
+    u32 events = 0, role = 0;
+    i32 side = 0;
+    if (now->events & (u32)OP1F_VOICE_FRESH) events |= (u32)df::EvFresh;
+    if (now->events & (u32)OP1F_VOICE_ENDS) events |= (u32)df::EvEnds;
+    if (now->events & (u32)OP1F_VOICE_BEGINS) {
+        events |= (u32)df::EvBegins;
+        role = role_of(now->step);
+        last_pitch = (u32)((df::note_of(now->step) + 128) >> 8);
+        last_role = role;
+        side = place_of(now->values[df::PPan], role);
+        notes_begun = notes_begun + 1u;
+    }
+    if (now->period) beat_frames = ((now->period >> 10) * 192u) >> 8;
+    df::render(*v, now->values, now->step, now->velocity, events, now->period, role, (i32)sweep_word, now->voice, side, out);
+}
+
+// On the display thread, the frame after a voice is handed over: its memory cleared.
+extern "C" void dragonfly_reset(unsigned slot, unsigned voice, void* state) OP1F_NAMED("dragonfly_reset");
+extern "C" void dragonfly_reset(unsigned slot, unsigned voice, void* state) {
+    (void)slot;
+    if (state) df::voice_clear(*(df::Voice*)state, voice + 1u);
+}
+
+static volatile u32 shown_where, shown_how;
+extern "C" void dragonfly_shown(unsigned where, unsigned how) OP1F_NAMED("dragonfly_shown");
+extern "C" void dragonfly_shown(unsigned where, unsigned how) { shown_where = where; shown_how = how; }
+
+// ---------------------------------------------------------------- the knobs
+
+static volatile u32 preset_turns;        // the blue knob's steps, a running total (input's)
+static volatile u32 preset_turned;       // a count of turns, so the frame sees a new one
+
+extern "C" int dragonfly_input(const Op1fInput* e) OP1F_NAMED("dragonfly_input");
+extern "C" int dragonfly_input(const Op1fInput* e) {
+    if (e->bytes < (u32)INPUT_LEVEL_2 || !e->mine) return 0;
+    if (e->what == (u32)OP1F_TURN && e->key == 0u && !e->shift) {   // the blue knob: a preset at a time
+        const i32 steps = e->turn >> 10;
+        preset_turns = preset_turns + (u32)(steps ? steps : (e->turn > 0 ? 1 : -1));
+        preset_turned = preset_turned + 1u;
+        return 1;
+    }
+    return 0;                                                       // every other knob moves its value as it would
+}
+
+// ---------------------------------------------------------------- the frame function's own
+
+#define C(hex) OP1F_COLOUR(((hex) >> 16) & 0xff, ((hex) >> 8) & 0xff, (hex) & 0xff)
+static const unsigned BLACK = C(0x000000), WHITE = C(0xffffff), GREY = C(0x8c8c8c), DIM = C(0x2a2a2a), MID = C(0x4a4a4a),
+                      WATER = C(0x0b1a26), BLUE = C(0x72a2cc), SEL = C(0x1d4c7a), ORANGE = C(0xff6a2a), RED = C(0xe8203c),
+                      REED = C(0x4f7a3a), REED_HI = C(0xb8e070), WING = C(0x8c74d8),
+                      BULRUSH = C(0x8a5a2b), BULRUSH_DARK = C(0x6b4220);
+static const unsigned KNOB[4] = {C(0x72a2cc), C(0xcaa87e), C(0xdcdcd4), C(0xe8203c)};
+static const char* const TITLES[8] = {"PRESET", "TONE", "SNAP", "COLOUR", "SPLIT", "SWEEP", "ACCENT", "PAN"};
+static const char* const COLOUR_TITLES[df::CColours] = {"DETUNE", "WIDTH", "FM", "SYNC", "SPREAD", "WOBBLE", "DRIVE", "FOLD"};
+static const char* const GROUPS[df::GGroups] = {"classic", "pioneers", "modern"};
+enum { HEAD_BOTTOM = 54, WATER_TOP = 192, SCREEN_W = 480, SCREEN_H = 224 };
+
+static struct {
+    u32 stood, refusal_said, twice, said_link;
+    u32 seen_turns, seen_turned;
+    u32 seen_notes, fly_x, fly_y, fly_tx, fly_ty;
+    u32 rip_x[4], rip_at[4], rip_next;
+    char text[32];
+} st;
+
+static u32 put_int(char* out, i32 n, bool sign) {
+    u32 at = 0;
+    if (n < 0) { out[at++] = '-'; n = -n; }
+    else if (sign && n > 0) out[at++] = '+';
+    char d[12]; u32 k = 0; u32 u = (u32)n;
+    do { u32 r; const u32 q = df::udivmod(u, 10u, &r); d[k++] = (char)('0' + r); u = q; } while (u && k < 11u);
+    while (k) out[at++] = d[--k];
+    out[at] = 0;
+    return at;
+}
+
+// The blue knob's steps since the last frame: the next preset, and every other knob back to the middle.
+static void apply_preset_turns(u32 where) {
+    const u32 now = preset_turns, turned = preset_turned;
+    const i32 d = (i32)(now - st.seen_turns);
+    const bool moved = turned != st.seen_turned;
+    st.seen_turns = now; st.seen_turned = turned;
+    if (!moved) return;
+    int cur = 0;
+    if (op1f_param_get(&op1f_card_dragonfly, ASK, where, df::PPreset, &cur) != 0) return;
+    const i32 next = df::clampi(cur + d, 0, (i32)df::kPresetCount - 1);
+    if (next == cur) return;
+    op1f_param_set(&op1f_card_dragonfly, ASK, where, df::PPreset, next);
+    for (u32 i = 1; i < (u32)df::PCount; ++i) op1f_param_set(&op1f_card_dragonfly, ASK, where, i, 50);
+}
+
+// The sweep: from Anchor Arp's loop when it plays (a triangle over eight passes: four up, four down), else from an
+// eight-bar clock of the frame's milliseconds at the last tempo the engine was handed.
+static void work_out_sweep(u32 ms) {
+    const AaLink* l = link();
+    u32 frac = 0;   // 0..65535 through the eight
+    if (l && l->running && l->steps && l->len) {
+        const u32 loop = l->steps * l->len, total = loop * 8u;
+        const u32 at = (l->loops & 7u) * loop + l->pos * l->len + (l->sub < l->len ? l->sub : 0u);
+        frac = df::udiv(at, (total >> 16) + 1u);
+    } else {
+        u32 bf = beat_frames; if (bf < 2000u) bf = 44100u;
+        const u32 bar_ms = df::udiv(bf * 4u, 88u) + 1u;              // frames of 88,200 to milliseconds, near enough
+        const u32 cycle = bar_ms * 8u;
+        u32 r; df::udivmod(ms, cycle, &r);
+        frac = df::udiv(r, (cycle >> 16) + 1u);
+    }
+    if (frac > 65535u) frac = 65535u;
+    sweep_word = frac < 32768u ? frac : 65535u - frac;
+}
+
+// ---------------------------------------------------------------- painting
+
+static void reeds(void* c, i32 x0, i32 h, i32 sway, unsigned colour) {
+    for (i32 i = 0; i < 9; ++i) {
+        const i32 x = x0 + i * 7 + ((i * 7) & 3), hh = (h * (60 + ((i * 37) & 31))) >> 7;
+        op1f_paint_line(c, x, WATER_TOP + 4, x + (sway >> 1), WATER_TOP + 4 - (hh >> 1), 2, colour);
+        op1f_paint_line(c, x + (sway >> 1), WATER_TOP + 4 - (hh >> 1), x + sway, WATER_TOP + 4 - hh, 2, colour);
+        if (!((0x92u >> i) & 1u)) op1f_paint_box(c, x + sway - 2, WATER_TOP + 4 - hh - 2, 5, 11, (i & 1) ? BULRUSH : BULRUSH_DARK);   // a brown head on two stalks in three
+    }
+}
+
+static void ripple(void* c, i32 x, i32 age) {
+    const i32 rx = 10 + ((age * 5) >> 6), ry = 2 + (age >> 7);   // grows to about 120 by 4 wide
+    const unsigned col = age < 400 ? BLUE : age < 900 ? SEL : MID;
+    i32 px = x + rx, py = WATER_TOP + 14;
+    for (i32 k = 1; k <= 16; ++k) {
+        const i32 t = k * 225;   // tenths of a degree
+        const i32 nx = x + ((rx * gfx::cosine(t)) >> 10), ny = WATER_TOP + 14 + ((ry * gfx::sine(t)) >> 10);
+        op1f_paint_line(c, px, py, nx, ny, 1, col);
+        px = nx; py = ny;
+    }
+}
+
+// The dragonfly, from plain lines and boxes (no smoothed shapes: those cost the most of all the page drew).
+static void dragonfly(void* c, i32 x, i32 y, u32 ms) {
+    const i32 flap = ((gfx::sine((i32)((ms * 40u) & 0x3fffffffu)) + 1024) >> 9);   // 0..4: the wings' flutter
+    op1f_paint_line(c, x - 2, y - 3, x - 24, y - 5 - flap, 4, WING);
+    op1f_paint_line(c, x + 2, y - 3, x + 24, y - 5 - flap, 4, WING);
+    op1f_paint_line(c, x - 2, y + 2, x - 19, y + 3 + (flap >> 1), 3, WING);
+    op1f_paint_line(c, x + 2, y + 2, x + 19, y + 3 + (flap >> 1), 3, WING);
+    op1f_paint_box(c, x - 3, y - 9, 6, 6, ORANGE);   // the head
+    op1f_paint_box(c, x - 2, y - 3, 5, 8, RED);      // the thorax
+    op1f_paint_box(c, x - 1, y + 5, 3, 18, RED);     // the tail
+}
+
+static void header(void* c, u32 where, bool shift, const df::Preset& p) {
+    for (u32 k = 0; k < 4; ++k) {
+        const u32 slot = (shift ? 4u : 0u) + k;
+        const i32 mid = 60 + 120 * (i32)k;
+        const char* title = slot == (u32)df::PColour ? COLOUR_TITLES[p.colour < (u8)df::CColours ? p.colour : 0] : TITLES[slot];
+        gfx::text_centre(c, aa::kInter13, mid, 17, title, KNOB[k]);
+        int value = 0;
+        if (op1f_param_heard(&op1f_card_dragonfly, ASK, where, slot, &value) != 0) { st.text[0] = '-'; st.text[1] = 0; }
+        else if (slot == (u32)df::PPreset) put_int(st.text, value + 1, false);
+        else if (slot == (u32)df::PPan) {     // pan: mono in the middle, ping-pong right of it, a spread left of it
+            const i32 off = df::clampi(value, 0, 100) - 50;
+            if (off == 0) { const char* m = "mono"; u32 n = 0; while (m[n]) { st.text[n] = m[n]; ++n; } st.text[n] = 0; }
+            else {
+                const char* m = off > 0 ? "pong " : "rand "; u32 n = 0;
+                while (m[n]) { st.text[n] = m[n]; ++n; }
+                put_int(st.text + n, (off > 0 ? off : -off) * 2, false);
+            }
+        } else if (slot >= (u32)df::PSplit) {   // split, sweep, accent: what the sound plays, 0..100
+            const i32 base = slot == (u32)df::PSplit ? p.split : slot == (u32)df::PSweep ? p.sweep : p.accent;
+            put_int(st.text, df::clampi(base + 2 * (value - 50), 0, 100), false);
+        } else put_int(st.text, value - 50, true);
+        gfx::text_centre(c, aa::kInter24, mid, 46, st.text, WHITE);
+    }
+}
+
+// The page, held: the base keeps the picture from frame to frame, and each band is painted again only when what it
+// shows has changed since that picture (the display alternates two, so a band is compared with two frames before):
+// the header when a value it shows changes, the name when the preset does, the swamp about fifteen times a second.
+enum { TITLE_TOP = 62, SCENE_TOP = 132, SCENE_MS = 66 };
+static struct { u32 valid[2], head[2], title[2], scene[2]; } pg;
+static u32 mix(u32 h, u32 v) { h ^= v + 0x9e3779b9u + (h << 6) + (h >> 2); return h; }
+
+static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool held) {
+    if (!held) pg.valid[pic] = 0;
+    const bool all = !pg.valid[pic];
+    int pv = 0;
+    const u32 cur = op1f_param_get(&op1f_card_dragonfly, ASK, where, df::PPreset, &pv) == 0 ? df::preset_index(pv) : 0u;
+    const df::Preset& p = df::kPresets[cur];
+    u32 head = mix(cur, shift ? 7u : 3u);
+    for (u32 k = 0; k < 4; ++k) {
+        int v = 0;
+        op1f_param_heard(&op1f_card_dragonfly, ASK, where, (shift ? 4u : 0u) + k, &v);
+        head = mix(head, (u32)v);
+    }
+    if (all || pg.head[pic] != head) {
+        op1f_paint_box(c, 0, 0, SCREEN_W, TITLE_TOP, BLACK);
+        header(c, where, shift, p);
+        pg.head[pic] = head;
+    }
+    if (all || pg.title[pic] != cur + 1u) {
+        op1f_paint_box(c, 0, TITLE_TOP, SCREEN_W, SCENE_TOP - TITLE_TOP, BLACK);
+        gfx::text_centre(c, aa::kInter24, SCREEN_W / 2, 104, p.name, WHITE);
+        gfx::text_centre(c, aa::kInter13, SCREEN_W / 2, 124, GROUPS[p.group], GREY);
+        pg.title[pic] = cur + 1u;
+    }
+    // the swamp: water, reeds swaying, ripples for anchor notes, the dragonfly for movement notes
+    const AaLink* l = link();
+    const u32 tick = df::udiv(ms, (u32)SCENE_MS);
+    u32 scene = mix(tick, st.seen_notes);
+    scene = mix(scene, (l && l->running) ? l->pos + 1u : 0u);
+    scene = mix(scene, how & (u32)OP1F_SHOWN_OFF);
+    if (all || pg.scene[pic] != scene) {
+        if (pg.scene[pic ^ 1u] != scene) {   // the dragonfly glides a step each new scene (not again for the other picture)
+            st.fly_x += (u32)(((i32)st.fly_tx - (i32)st.fly_x) >> 2);
+            st.fly_y += (u32)(((i32)st.fly_ty - (i32)st.fly_y) >> 2);
+        }
+        const u32 t = tick * (u32)SCENE_MS;
+        op1f_paint_box(c, 0, SCENE_TOP, SCREEN_W, WATER_TOP - SCENE_TOP, BLACK);
+        op1f_paint_box(c, 0, WATER_TOP, SCREEN_W, SCREEN_H - WATER_TOP, WATER);
+        for (u32 i = 0; i < 4; ++i) if (st.rip_at[i] && t - st.rip_at[i] < 1400u) ripple(c, (i32)st.rip_x[i], (i32)(t - st.rip_at[i]));
+        const i32 sway = gfx::sine((i32)((t >> 2) & 0x3fffffffu)) >> 7;   // one sway in 14 s
+        reeds(c, 18, 70, sway, REED);
+        reeds(c, 392, 78, (sway * 5) >> 2, REED);
+        reeds(c, 412, 52, sway, REED_HI);
+        dragonfly(c, (i32)st.fly_x, (i32)st.fly_y, t);
+        if (l && l->running) {
+            gfx::text(c, aa::kInter10, 12, SCREEN_H - 8, "anchor arp", REED_HI);
+            const u32 steps = l->steps > 32u ? 32u : l->steps;
+            for (u32 i = 0; i < steps; ++i)
+                op1f_paint_box(c, 280 + (i32)i * 6, SCREEN_H - 14, 4, 4, i == l->pos ? ORANGE : ((i & 3u) ? DIM : MID));
+        }
+        if (how & (u32)OP1F_SHOWN_OFF) gfx::text_centre(c, aa::kInter13, SCREEN_W / 2, 160, "switched off", RED);
+        pg.scene[pic] = scene;
+    }
+    pg.valid[pic] = 1;
+}
+
+// Notes since the last frame: an anchor note ripples the water under its pitch, a movement note (or a played one
+// above middle C) sends the dragonfly there.
+static void follow_notes(u32 ms) {
+    const u32 n = notes_begun;
+    if (n == st.seen_notes) return;
+    st.seen_notes = n;
+    const i32 pitch = (i32)last_pitch, role = (i32)last_role;
+    const i32 x = df::clampi(40 + (((pitch - 24) * 400 * 17) >> 10), 30, SCREEN_W - 50);
+    const bool moving = (role & df::RLinked) ? (role & df::RMove) != 0 : pitch >= 60;
+    if (moving) { st.fly_tx = (u32)x; st.fly_ty = (u32)(146 + (i32)mod12(pitch) * 2); }
+    else { st.rip_x[st.rip_next] = (u32)x; st.rip_at[st.rip_next] = ms | 1u; st.rip_next = (st.rip_next + 1u) & 3u; }
+}
+
+extern "C" void dragonfly_frame(const Op1fFrame* now) OP1F_NAMED("dragonfly_frame");
+extern "C" void dragonfly_frame(const Op1fFrame* now) {
+    if (now->bytes < (u32)FRAME_LEVEL_4) return;
+    if (!st.stood) {
+        if (op1f_page_stand_in(&op1f_card_dragonfly, ASK, 0)) {
+            st.stood = 1;
+            st.fly_x = st.fly_tx = 240; st.fly_y = st.fly_ty = 154;
+        } else if (!st.refusal_said) {
+            st.refusal_said = 1;
+            op1f_log(2, LOG_FILE, 1, "dragonfly: the base did not take its page; T1 shows the base's blank page with its name");
+        }
+    }
+    if (!st.said_link) {
+        st.said_link = 1;
+        op1f_log(3, LOG_FILE, 2, link() ? "dragonfly: anchor arp's link found: split, accent and sweep follow its notes"
+                                        : "dragonfly: no link of anchor arp 8 on this unit: sweep follows its own clock");
+        op1f_log(3, LOG_FILE, 3, "dragonfly: held pages offered: %u", op1f_hold_1);   // names the base's mark for op1f_page_hold
+    }
+    // Everything of a note lives in the voice memory render is handed: so Dragonfly may sound on several sounds at once.
+    if (!st.twice && &op1f_extra_engine_twice != 0) st.twice = op1f_extra_engine_twice(&op1f_card_dragonfly, "dragonfly") ? 1u : 0u;
+    work_out_sweep(now->ms);
+    const u32 how = shown_how, where = shown_where;
+    if (how & (u32)OP1F_SHOWN_UP) apply_preset_turns(where);
+    follow_notes(now->ms);
+    if (now->page == &op1f_card_dragonfly && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) {
+        op1f_page_hold(&op1f_card_dragonfly, 0);   // keep the picture: paint() paints only what changed
+        paint(now->canvas, where, how, now->shift != 0, now->ms, op1f_frame_picture(now) & 1u, op1f_frame_held(now) != 0);
+    }
+}

@@ -7,6 +7,7 @@ Install them from the open-field install page: [lap0573.github.io/open-field](ht
 | Pack | What it does |
 | --- | --- |
 | [anchorarp](anchorarp/manual.md) | An anchor and movement arpeggiator in the synth's list of sequencers, with 47 presets and a swamp of reeds for a page. |
+| [dragonfly](dragonfly/manual.md) | A synth engine for arpeggios with 72 presets, made to pair with Anchor Arp: it voices anchor and movement notes apart, squelches ratchets and sweeps over the loop. |
 
 Each pack's folder holds the `.pack`, its manual, its notes (`changes.json`), its picture and its source.
 
