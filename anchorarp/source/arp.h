@@ -146,8 +146,8 @@ inline u32 preset_seed(u32 p) { return p ? hash(0x5eed0000u + p) : 0x1234567u; }
 
 const u8 kNone = 0xff;   // a voice that sounds nothing
 enum { EvOff = 0, EvOn = 1 };
-struct Ev { u8 what, pitch, velocity, pad; };
-struct Hit { u8 voice, pitch, velocity, pad; u16 at, gate; };   // voice 0 anchor, 1 movement; gate 0 holds
+struct Ev { u8 what, pitch, velocity, role; };   // role: a note on's, for the link (aalink.h), else 0
+struct Hit { u8 voice, pitch, velocity, role; u16 at, gate; };   // voice 0 anchor, 1 movement; gate 0 holds; role as Ev's
 struct Down { i32 key; u8 note, pad[3]; };
 
 // What one step is, without playing it: shared by the player and the page.
@@ -309,10 +309,10 @@ inline StepPlan plan_step(const u8* chord, u32 n, u32 seed, u32 loops, const Set
     return p;
 }
 
-inline void put(Engine& e, u32 what, u32 pitch, u32 velocity) {
+inline void put(Engine& e, u32 what, u32 pitch, u32 velocity, u32 role = 0) {
     if (e.out_n >= 24) return;
     Ev& v = e.out[e.out_n++];
-    v.what = static_cast<u8>(what); v.pitch = static_cast<u8>(pitch); v.velocity = static_cast<u8>(velocity); v.pad = 0;
+    v.what = static_cast<u8>(what); v.pitch = static_cast<u8>(pitch); v.velocity = static_cast<u8>(velocity); v.role = static_cast<u8>(role);
 }
 inline void voice_off(Engine& e, u32 v) {
     if (e.sounding[v] != kNone) put(e, EvOff, e.sounding[v], 0);
@@ -321,10 +321,10 @@ inline void voice_off(Engine& e, u32 v) {
 }
 // A voice is a mono line: its own note ends first, and the other voice lets go of the same pitch (the base refuses a
 // note on for a pitch the pack already sounds).
-inline void voice_on(Engine& e, u32 v, u32 pitch, u32 velocity, u32 gate) {
+inline void voice_on(Engine& e, u32 v, u32 pitch, u32 velocity, u32 gate, u32 role = 0) {
     voice_off(e, v);
     if (e.sounding[1 - v] == pitch) voice_off(e, 1 - v);
-    put(e, EvOn, pitch, velocity);
+    put(e, EvOn, pitch, velocity, role);
     e.sounding[v] = static_cast<u8>(pitch);
     e.off_at[v] = static_cast<u16>(gate > 65535u ? 65535u : gate);
 }
@@ -365,6 +365,8 @@ inline void build_step(Engine& e, const Settings& s) {
         i32 pitch = p.pitch;
         if (p.arp && j) pitch = ladder(e.chord, e.chord_n, p.index + j) + (p.pitch - base);
         h.voice = p.section;
+        // the note's role for the link (aalink.h): Anchor Arp's, movement or anchor, a ratchet's repeat, a ratcheted step, a jump
+        h.role = static_cast<u8>(1u | (p.section ? 2u : 0u) | (j ? 4u : 0u) | (p.reps > 1 ? 8u : 0u) | (p.jumped ? 16u : 0u));
         h.pitch = static_cast<u8>(fold(pitch));
         const i32 soft = (vel * 13) >> 4;
         h.velocity = static_cast<u8>(j ? (soft < 1 ? 1 : soft) : vel);
@@ -403,7 +405,7 @@ inline void tick(Engine& e, const Settings& s) {
     for (u32 i = 0; i < e.hit_n; ++i) {
         const Hit& h = e.hits[i];
         if (h.at != e.sub) continue;
-        voice_on(e, voice_of(e, h.voice), h.pitch, h.velocity, h.gate);
+        voice_on(e, voice_of(e, h.voice), h.pitch, h.velocity, h.gate, h.role);
         ++e.notes;
     }
     if (++e.sub >= e.len) {

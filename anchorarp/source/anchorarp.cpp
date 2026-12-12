@@ -11,7 +11,7 @@
 //     page 2:  oct jump | shift | ratchet | m shape    shift: jmp type | humanize | rt type  | oct a m
 //   Click any knob to change page. Holding shift shows the shift row in the header.
 //   The keys: every key is a chord note but the last (top E), which clears held and latched notes. Shift + last key: the
-//   next view. Shift + the key before it: a new seed. Shift + the lowest F (or the help key): help, in which a key or a
+//   next view. Shift + the key before it: a new seed. The help key: help, in which a key or a
 //   knob shows what it does (keys don't play); shift + any key leaves it.
 //   Stopping the tape (the stop key while it plays) lets go of held and latched notes, as the last key does, when no
 //   key is down.
@@ -28,6 +28,7 @@
 #include "arp.h"
 #include "captions.h"
 #include "gfx.h"
+#include "aalink.h"
 
 using aa::u32;
 using aa::i32;
@@ -84,13 +85,24 @@ static void take(Outbox& box) {
     box.n = engine.out_n;
     for (u32 i = 0; i < box.n; ++i) {
         box.ev[i].what = engine.out[i].what; box.ev[i].pitch = engine.out[i].pitch;
-        box.ev[i].velocity = engine.out[i].velocity; box.ev[i].pad = 0;
+        box.ev[i].velocity = engine.out[i].velocity; box.ev[i].role = engine.out[i].role;
     }
     engine.out_n = 0;
+}
+// The link (aalink.h): what Dragonfly, or any pack that imports anchorarp_link, may read of the notes and the loop.
+extern "C" AaLink anchorarp_link OP1F_NAMED("anchorarp_link");
+AaLink anchorarp_link = {(unsigned)sizeof(AaLink), (unsigned)AA_LINK_VERSION, 0, 0, 0, 0, 0, 0, 0, 0, {0}, {0}, {0}};
+static void tell(const aa::Ev& e) {   // a note on: its pitch and role into the next place, then counted
+    const u32 n = anchorarp_link.head, place = n & (u32)(AA_LINK_PLACES - 1);
+    anchorarp_link.pitch[place] = e.pitch;
+    anchorarp_link.role[place] = e.role ? e.role : (u8)AA_ROLE_ARP;
+    anchorarp_link.at[place] = anchorarp_link.pulses;
+    anchorarp_link.head = n + 1u;
 }
 static void send(const Outbox& box) {
     for (u32 i = 0; i < box.n; ++i) {
         const aa::Ev& e = box.ev[i];
+        if (e.what == aa::EvOn) tell(e);
         const int ok = e.what == aa::EvOn ? op1f_note_on(&op1f_card_anchorarp, e.pitch, e.velocity, 0)
                                           : op1f_note_off(&op1f_card_anchorarp, e.pitch, 0);
         if (ok) ++sent; else ++refused;
@@ -108,8 +120,8 @@ extern "C" int anchorarp_key(const Op1fKey* e) {
     Outbox box;
     box.n = 0;
     if (down && keys) {
-        if (help_on || (e->shift && e->key == LOW_KEY)) {   // help: on with shift + lowest F; a key shows its help; shift + any key: off
-            if (e->shift) { help_on = help_on ? 0u : 1u; help_key = 0; }
+        if (help_on) {   // help (on with the help key): a key shows its help; shift + any key: off
+            if (e->shift) { help_on = 0u; help_key = 0; }
             else help_key = (u32)(e->key + 1);
             ++help_keys;
             return 1;                                   // its up finds no key held and is dropped
@@ -155,6 +167,10 @@ extern "C" void anchorarp_tick(const Op1fTick* now) {
     if (now->jumped && engine.running) aa::start_loop(engine, live);   // the tape started or the clock was reset: from step 1
     aa::tick(engine, live);
     take(box);
+    anchorarp_link.pulses = anchorarp_link.pulses + 1u;   // where the loop stands, for the link
+    anchorarp_link.running = engine.running && engine.chord_n ? 1u : 0u;
+    anchorarp_link.pos = engine.pos; anchorarp_link.sub = engine.sub; anchorarp_link.len = engine.len;
+    anchorarp_link.steps = aa::steps_of(live); anchorarp_link.loops = engine.loops;
     op1f_unmask(was);
     send(box);
 }
