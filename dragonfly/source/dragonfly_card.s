@@ -60,18 +60,18 @@ op1f_card_dragonfly_ask_0:
     .long 0
     .long 71
     .long 0
-    .ascii "tone"
-    .fill 12, 1, 0
-    .long 0
-    .long 100
-    .long 50
-    .ascii "snap"
-    .fill 12, 1, 0
-    .long 0
-    .long 100
-    .long 50
-    .ascii "colour"
+    .ascii "cutoff"
     .fill 10, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "resonance"
+    .fill 7, 1, 0
+    .long 0
+    .long 100
+    .long 50
+    .ascii "morph"
+    .fill 11, 1, 0
     .long 0
     .long 100
     .long 50

@@ -149,6 +149,32 @@ int main(int argc, char** argv) {
         }
         if (std::fabs(l / r - 0.5) > 0.02) { std::printf("half pan: left/right %.3f\n", l / r); ++bad; }
     }
+    // morph: for every preset the two ends play, do not clip, differ from the middle and from each other; the middle is
+    // the preset as made; resonance in the middle is the preset's own
+    for (u32 pi = 0; pi < (u32)kPresetCount; ++pi) {
+        double e[3] = {0, 0, 0}; int pk[3] = {0, 0, 0}; std::vector<double> sig[3];
+        const int mv[3] = {0, 50, 100};
+        for (int mi = 0; mi < 3; ++mi) {
+            i32 vals[PCount] = {(i32)pi, 50, 50, mv[mi], 50, 50, 50, 50};
+            Voice mvx; std::memset(&mvx, 0, sizeof mvx);
+            i32 o[2 * FRAMES];
+            for (int b = 0; b < 120; ++b) {
+                render(mvx, vals, kNoteStep[60], 100u << 24, b == 0 ? (EvFresh | EvBegins) : b == 60 ? EvEnds : 0, 0, 0, 0, 0, 0, o);
+                for (int k = 0; k < FRAMES; ++k) {
+                    const double y = o[2 * k] / 65536.0;
+                    e[mi] += y * y; if (std::abs((int)y) > pk[mi]) pk[mi] = std::abs((int)y); sig[mi].push_back(y);
+                }
+            }
+            if (pk[mi] >= 32767) { std::printf("morph %d on %s clips\n", mv[mi], kPresets[pi].name); ++bad; }
+        }
+        double d01 = 0, d12 = 0, n1 = 1e-9;
+        for (size_t i = 0; i < sig[1].size(); ++i) { d01 += (sig[0][i] - sig[1][i]) * (sig[0][i] - sig[1][i]); d12 += (sig[2][i] - sig[1][i]) * (sig[2][i] - sig[1][i]); n1 += sig[1][i] * sig[1][i]; }
+        if (d01 / n1 < 1e-4 || d12 / n1 < 1e-4) { std::printf("morph of %s does nothing audible (%.5f, %.5f)\n", kPresets[pi].name, d01 / n1, d12 / n1); ++bad; }
+        const double loud = (double)pk[2] / (pk[1] + 1), soft = (double)pk[0] / (pk[1] + 1);   // by peak: a longer note holds more energy
+        if (loud > 2.5 || loud < 0.3 || soft > 2.5 || soft < 0.15) { std::printf("morph of %s changes the level too much (left %.2fx, right %.2fx)\n", kPresets[pi].name, soft, loud); ++bad; }
+        Shape sh; i32 mid[PCount] = {(i32)pi, 50, 50, 50, 50, 50, 50, 50}; shape_of(mid, sh);
+        if (sh.res != kPresets[pi].res || sh.drive != kPresets[pi].drive || sh.fold != kPresets[pi].fold || sh.cut8 != kPresets[pi].cut * 256) { std::printf("middle of %s is not the preset\n", kPresets[pi].name); ++bad; }
+    }
     // the helpers
     for (int n = 1; n < 127; ++n) {
         const i32 got = note_of(kNoteStep[n] + 1);

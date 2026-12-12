@@ -12,7 +12,7 @@ Fields (see synth.h, struct Preset): every field not given takes DEFAULT's value
 """
 
 FIELDS = ["group", "mode", "w1", "w2", "semi2", "det2", "mix2", "sub", "noise", "pw", "pwm", "cut", "res", "env",
-          "fdec", "key", "poles", "drive", "adec", "asus", "wob", "wrate", "fmr", "fmi", "colour", "split", "sweep",
+          "fdec", "key", "poles", "drive", "adec", "asus", "wob", "wrate", "fmr", "fmi", "split", "sweep",
           "accent", "level", "penv", "sh", "fold"]
 DEFAULT = dict(group="classic", mode="analog", w1="saw", w2="saw", semi2=0, det2=0, mix2=0, sub=0, noise=0, pw=50,
                pwm=0, cut=80, res=20, env=36, fdec=45, key=50, poles=4, drive=0, adec=60, asus=40, wob=0, wrate=4,
@@ -22,8 +22,6 @@ ENUMS = {
     "mode": {"analog": "MAnalog", "super": "MSuper", "fm": "MFm", "sync": "MSync", "ring": "MRing"},
     "w1": {"saw": "WSaw", "sqr": "WSqr", "tri": "WTri", "sine": "WSine"},
     "w2": {"saw": "WSaw", "sqr": "WSqr", "tri": "WTri", "sine": "WSine"},
-    "colour": {"detune": "CDetune", "width": "CWidth", "fm": "CFm", "sync": "CSync", "spread": "CSpread",
-               "wobble": "CWobble", "drive": "CDrive", "fold": "CFold"},
 }
 
 P = []
@@ -196,6 +194,53 @@ p("hyper pluck", group="modern", mode="super", det2=35, penv=12, drive=50, cut=8
 p("metal stab", group="modern", mode="ring", w1="saw", w2="sine", semi2=13, mix2=60, cut=96, res=30, env=30,
   fdec=34, adec=38, asus=0, colour="detune", level=74)
 
+# ---- MORPH: one knob moving several settings together, set for each preset (a Yamaha Super Knob). MORPH_FIELDS are the
+# changes at the knob's far right (the far left is the mirror image: darker, softer, tighter): cutoff and envelope
+# reach in semitones, the filter's and the level's fall (0..100 steps), detune/spread, pulse width, FM depth, sync
+# reach (semitones), fold, drive, wobble, sub. Cutoff and Resonance own the filter; MORPH touches the cutoff only a little.
+MORPH_FIELDS = ["cut", "env", "fdec", "adec", "det", "pw", "fmi", "sync", "fold", "drive", "wob", "sub"]
+# what each preset's old colour knob did, the lead axis of its morph
+LEAD = {"detune": dict(det=40), "width": dict(pw=16), "fm": dict(fmi=45), "sync": dict(sync=16), "spread": dict(det=45),
+        "wobble": dict(wob=60), "drive": dict(drive=50), "fold": dict(fold=40)}
+# morphs designed by hand (the rest follow their character, below)
+HAND = {
+    "supersaw": dict(det=40, adec=30, fdec=25, sub=20, cut=3),               # a tight pluck up to a big, long lead
+    "acid line": dict(cut=5, env=14, drive=25, fdec=10),                     # cutoff, envelope and drive climbing together
+    "fm bell": dict(fmi=45, adec=22, fdec=10),                               # a soft mallet to a glassy bell
+    "serene growl": dict(fold=45, wob=40, drive=40, det=0),                  # fold, wobble and drive building
+    "tempo wobble": dict(wob=60, drive=30, sub=20, cut=4),
+    "pump saw": dict(wob=50, det=30, drive=20, sub=15),
+    "ring modular": dict(det=40, fold=20, cut=4),
+    "metal stab": dict(det=45, drive=30, adec=12, fold=15),
+    "chip square": dict(pw=35, adec=15),
+    "chip twelve": dict(pw=30, adec=15),
+    "radio waves": dict(det=30, adec=15, pw=0),
+    "pocket calc": dict(pw=30, adec=12),
+}
+
+
+def morph_of(d):
+    m = {k: 0 for k in MORPH_FIELDS}
+    if d["name"] in HAND:
+        m.update(HAND[d["name"]]); return m
+    m.update(LEAD[d["colour"]])
+    pluck = d["adec"] <= 50 and d["asus"] <= 20
+    pad = d["adec"] >= 70 and d["asus"] >= 50
+    fm = d["mode"] == "fm"
+    extra = {}
+    if pluck: extra = dict(adec=12, fdec=8, env=6)                           # tight to ringing and open
+    elif pad: extra = dict(env=10, fdec=12, cut=6)                           # still to opening up
+    elif fm: extra = dict(adec=14)
+    else: extra = dict(env=8, cut=3, drive=10)                               # softer to pushed
+    if d["cut"] <= 64 and not fm: extra["sub"] = 25; extra["drive"] = max(extra.get("drive", 0), 20)   # a bass: more weight
+    if d["res"] >= 60: extra["drive"] = max(extra.get("drive", 0), 20); extra["env"] = max(extra.get("env", 0), 10)   # acid
+    if pad and d["wob"] == 0 and d["colour"] != "wobble": extra["wob"] = 15  # a slow movement in a pad
+    if fm and d["colour"] != "fold": extra["fold"] = 10
+    for k, v in extra.items():
+        if m[k] == 0: m[k] = v
+    return m
+
+
 def c(v):
     return '"' + v + '"' if isinstance(v, str) and not v.isidentifier() else str(v)
 
@@ -209,6 +254,11 @@ def main():
             v = d[f]
             vals.append(ENUMS[f][v] if f in ENUMS else str(v))
         out.append("    {" + ", ".join(vals) + "},")
+    out.append("};")
+    out.append("const Morph kMorphs[kPresetCount] = {")
+    for d in P:
+        m = morph_of(d)
+        out.append("    {" + ", ".join(str(m[k]) for k in MORPH_FIELDS) + "},   // " + d["name"])
     out.append("};")
     names = ", ".join(f'"{d["name"]}"' for d in P)
     print("\n".join(out))

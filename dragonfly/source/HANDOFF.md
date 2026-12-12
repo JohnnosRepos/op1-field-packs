@@ -27,7 +27,21 @@
 - Declared cost set to 40,000 (the cap; peak and a tenth would be 42,000). Page frame call: 1.5 to 4.2 ms on average, 3.5 ms
   at the least while the page is up, rare peaks of 12 to 34 ms (the page's first paint): still the next thing to trim.
 
-## Next
+## Step 2 done (2026-12-12): Cutoff, Resonance, Morph, knob graphics, page layout
+- Tone is CUTOFF; Snap is RESONANCE (middle = the preset's own, 2x either way); Colour is MORPH: a table kMorphs (one row of
+  twelve changes for each preset, written by tools/gen_presets.py: the lead axis its old colour knob, plus the preset's
+  character (pluck, pad, bass, FM, acid), a few by hand: supersaw, acid line, fm bell, serene growl, wobbles, chips).
+  Far right = the numbers in the table, far left the mirror; the middle is the preset as made (tested).
+  To change one preset's morph: edit HAND in gen_presets.py (or its rules), run gen_presets.py, rebuild.
+- Page: header 72 px high with the knobs drawn (preset number, group, name; filter curve for cutoff and resonance; LED ring for
+  morph; split as two bars apart; sweep as a ramp; accent as hits; pan as a marker on a line); the swamp now takes the
+  middle; the dragonfly flies at the height of the note's pitch, beats faster for a brighter sound, and its wings are cool,
+  violet or warm with morph.
+- Tests: every morph plays at both ends, no clipping, audible, level within bounds. The page code has no divisions.
+- Not done: the morphs are by rule and have not been heard: tune the ones that disappoint (list them after listening).
+  The LED ring does not pulse (the header is repainted only when a value changes).
+
+## Next (step 3 and on are below)
 - (done 2026-12-12, see above) On the unit: play the heavy presets (serene growl, acid fold, prophecy sync, sync lead, serene pluck, hyper pluck,
   patch cord bass, future pluck), save the logs from the open-field page in Chrome, and send them. Then set the recipe's
   `cycles` from them (peak and a tenth, at most 40,000) and check the page's frame time.

@@ -20,7 +20,6 @@ extern "C" __attribute__((visibility("default"))) u32 df_note_step(u32 n) { retu
 extern "C" __attribute__((visibility("default"))) u32 df_preset_count() { return kPresetCount; }
 extern "C" __attribute__((visibility("default"))) const char* df_preset_name(u32 i) { return kPresets[preset_index((i32)i)].name; }
 extern "C" __attribute__((visibility("default"))) u32 df_preset_group(u32 i) { return kPresets[preset_index((i32)i)].group; }
-extern "C" __attribute__((visibility("default"))) u32 df_preset_colour(u32 i) { return kPresets[preset_index((i32)i)].colour; }
 extern "C" __attribute__((visibility("default"))) u32 df_preset_field(u32 i, u32 f) {
     const Preset& p = kPresets[preset_index((i32)i)];
     switch (f) { case 0: return p.split; case 1: return p.sweep; case 2: return p.accent; case 3: return p.level; default: return 0; }

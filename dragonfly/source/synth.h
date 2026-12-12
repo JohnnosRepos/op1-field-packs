@@ -6,7 +6,7 @@
 // its own envelope, a soft-clip drive, and an internal level contour. The unit's own ADSR shapes the volume after it.
 //
 // The knobs: 1 picks one of the presets below; 2 to 8 tweak it from the middle (50 plays the preset as it is):
-//   tone (cutoff), snap (filter envelope), colour (what it moves is the preset's), split, sweep, accent, level.
+//   cutoff, resonance, morph (several settings at once, the preset's own), split, sweep, accent, pan.
 // Split, sweep and accent use what Anchor Arp tells (role of a note, place in the loop): see role_* and render().
 //
 // Rules of the unit's audio thread: no division by a variable but udiv (no runtime), no 64-bit products, no floats,
@@ -23,10 +23,9 @@ typedef signed char i8;
 typedef unsigned short u16;
 
 enum { FRAMES = 128, SUB = 16, SUBS = FRAMES / SUB };
-enum { PPreset = 0, PTone, PSnap, PColour, PSplit, PSweep, PAccent, PPan, PCount };
+enum { PPreset = 0, PCutoff, PRes, PMorph, PSplit, PSweep, PAccent, PPan, PCount };
 enum Mode { MAnalog = 0, MSuper, MFm, MSync, MRing };
 enum Wave { WSaw = 0, WSqr, WTri, WSine };
-enum Colour { CDetune = 0, CWidth, CFm, CSync, CSpread, CWobble, CDrive, CFold, CColours };
 enum Group { GClassic = 0, GPioneer, GModern, GGroups };
 // A note's role, as Anchor Arp tells it (bits of its link), or 0 for a note it did not play.
 enum { RLinked = 1, RMove = 2, RRepeat = 4, RRatchet = 8, RJump = 16 };
@@ -48,12 +47,14 @@ struct Preset {
     u8 adec, asus;   // the level contour: fall 0..100, the level it falls to 0..100 (100: held)
     u8 wob, wrate;   // the tempo wobble on the cutoff, 0..100, and its length (kWobLen)
     u8 fmr, fmi;     // FM: the modulator's ratio (kFmRatio), its depth 0..100
-    u8 colour;       // what the colour knob moves
     u8 split, sweep, accent, level;
     i8 penv;         // the pitch envelope: semitones at the note's start, falling with the filter envelope
     u8 sh;           // sample and hold: a random cutoff for each note, 0..100 (+-36 semitones at 100)
     u8 fold;         // the wavefolder before the filter, 0..100
 };
+
+// What the MORPH knob does to a preset, at its far right (the far left is the mirror image): see tools/gen_presets.py.
+struct Morph { i8 cut, env, fdec, adec, det, pw, fmi, sync, fold, drive, wob, sub; };
 
 // The wobble's lengths in beats, Q10: 1 bar, 1/2, 1/4, 1/4 triplet, 1/8, 1/8 triplet, 1/16.
 const u32 kWobLen[7] = {4096, 2048, 1024, 683, 512, 341, 256};
@@ -205,35 +206,36 @@ inline void voice_clear(Voice& v, u32 seed) {
 // What the eight knobs make of a preset, for the page and for render.
 struct Shape {
     const Preset* p;
-    i32 cut8, env8, fdec, colour;     // colour: the colour knob's own value, -50..50
+    i32 cut8, env8, fdec, adec, res, sub;
     i32 det2, pw, fmi, sync8, wob, drive, fold;
     i32 split, sweep, accent, level, pan;   // pan: -50 random .. 0 mono .. 50 ping-pong (the caller places notes)
 };
 
 inline u32 preset_index(i32 v) { return (u32)clampi(v, 0, (i32)kPresetCount - 1); }
 
+// A morph's change at the knob's place mm (-50..50): its far-right amount times mm / 50 (41 / 2048 is 1 / 49.95).
+inline i32 morphed(i32 amount, i32 mm) { return (amount * mm * 41) >> 11; }
+
 inline void shape_of(const i32* values, Shape& s) {
-    const Preset& p = kPresets[preset_index(values[PPreset])];
+    const u32 pi = preset_index(values[PPreset]);
+    const Preset& p = kPresets[pi];
+    const Morph& m = kMorphs[pi];
     s.p = &p;
-    const i32 tone = clampi(values[PTone], 0, 100) - 50, snap = clampi(values[PSnap], 0, 100) - 50;
-    const i32 col = clampi(values[PColour], 0, 100) - 50;
-    s.colour = col;
-    s.cut8 = (i32)p.cut * 256 + tone * 184;                       // +-36 semitones
-    s.env8 = ((i32)p.env * 256 * (256 + snap * 5)) >> 8;          // the reach, 0.02x .. 1.98x
-    if (snap > 0) s.env8 += snap * 40 * (p.env < 0 ? -1 : 1);     // and a little more, even for a gentle preset
-    s.fdec = clampi((i32)p.fdec - ((snap * 13) >> 5), 0, 100);        // snappier: shorter
-    s.det2 = p.det2; s.pw = p.pw; s.fmi = p.fmi; s.sync8 = (i32)p.semi2 * 256; s.wob = p.wob; s.drive = p.drive; s.fold = p.fold;
-    switch (p.colour) {
-        case CDetune: s.det2 = clampi(s.det2 + col, 0, 100); break;
-        case CWidth: s.pw = clampi(s.pw + ((col * 29) >> 5), 3, 97); break;
-        case CFm: s.fmi = clampi(s.fmi + col, 0, 100); break;
-        case CSync: s.sync8 = clampi(s.sync8 + col * 102, 0, 48 * 256); break;   // +-20 semitones
-        case CSpread: s.det2 = clampi(s.det2 + col, 0, 100); break;
-        case CWobble: s.wob = clampi(s.wob + col * 2, 0, 100); break;
-        case CDrive: s.drive = clampi(s.drive + col * 2, 0, 100); break;
-        case CFold: s.fold = clampi(s.fold + col * 2, 0, 100); break;
-        default: break;
-    }
+    const i32 cutoff = clampi(values[PCutoff], 0, 100) - 50, res = clampi(values[PRes], 0, 100) - 50;
+    const i32 mm = clampi(values[PMorph], 0, 100) - 50;
+    s.cut8 = (i32)p.cut * 256 + cutoff * 184 + morphed(m.cut * 256, mm);           // the knob +-36 semitones
+    s.env8 = (i32)p.env * 256 + morphed(m.env * 256, mm);
+    s.fdec = clampi((i32)p.fdec + morphed(m.fdec, mm), 0, 100);
+    s.adec = clampi((i32)p.adec + morphed(m.adec, mm), 0, 100);
+    s.res = clampi((i32)p.res + 2 * res, 0, 100);                                    // less to more: 0 .. 100 at the ends
+    s.sub = clampi((i32)p.sub + morphed(m.sub, mm), 0, 100);
+    s.det2 = clampi((i32)p.det2 + morphed(m.det, mm), 0, 100);
+    s.pw = clampi((i32)p.pw + morphed(m.pw, mm), 3, 97);
+    s.fmi = clampi((i32)p.fmi + morphed(m.fmi, mm), 0, 100);
+    s.sync8 = clampi((i32)p.semi2 * 256 + morphed(m.sync * 256, mm), 0, 48 * 256);
+    s.wob = clampi((i32)p.wob + morphed(m.wob, mm), 0, 100);
+    s.drive = clampi((i32)p.drive + morphed(m.drive, mm), 0, 100);
+    s.fold = clampi((i32)p.fold + morphed(m.fold, mm), 0, 100);
     s.split = clampi((i32)p.split + 2 * (clampi(values[PSplit], 0, 100) - 50), 0, 100);
     s.sweep = clampi((i32)p.sweep + 2 * (clampi(values[PSweep], 0, 100) - 50), 0, 100);
     s.accent = clampi((i32)p.accent + 2 * (clampi(values[PAccent], 0, 100) - 50), 0, 100);
@@ -433,7 +435,7 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
 
     // ---- what the note's role makes of it
     i32 cut8 = s.cut8 + (((note8 - 60 * 256) * (i32)p.key * 655) >> 16);
-    i32 env8 = s.env8, res = p.res, adec = p.adec, sub = p.sub, fdec = s.fdec;
+    i32 env8 = s.env8, res = s.res, adec = s.adec, sub = s.sub, fdec = s.fdec;
     env8 = ((env8 >> 1) * (19661 + ((v.vel * 13107) >> 15))) >> 14;                 // softer notes: 0.6x .. 1x the reach
     if (v.role & (u32)RLinked) {
         const i32 sp = s.split;

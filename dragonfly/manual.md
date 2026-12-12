@@ -2,7 +2,7 @@
 
 A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair or a ring modulator), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 72 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern wavetable-style growls, folds, supersaws and FM bells. The blue knob picks the preset, and the other knobs tweak it from where it was made.
 
-![Dragonfly's page: the four knobs in the header, the preset's name, and a swamp where anchor notes ripple the water and movement notes send the dragonfly flitting](manual/page.png)
+![Dragonfly's page: the four knobs drawn in the header (a filter curve, an LED ring), and a swamp where anchor notes ripple the water and movement notes send the dragonfly flitting](manual/page.png)
 
 ## Turn it on
 
@@ -20,22 +20,14 @@ After the next restart, the sound list has a **dragonfly** folder with four soun
 | Knob | | `shift` |
 | --- | --- | --- |
 | `blue` | **PRESET** | **SPLIT** |
-| `green` | **TONE** | **SWEEP** |
-| `white` | **SNAP** | **ACCENT** |
-| `orange` | **COLOUR** | **PAN** |
+| `green` | **CUTOFF** | **SWEEP** |
+| `white` | **RESONANCE** | **ACCENT** |
+| `orange` | **MORPH** | **PAN** |
 
-- **PRESET**: steps through the presets one at a time. The header shows its number, and the page its name and group. Picking a preset puts every other knob back in the middle. In the middle, a knob plays the preset as it was made.
-- **TONE**: the filter's cutoff, up to three octaves either way.
-- **SNAP**: the filter envelope. Turn it right for a bigger, quicker snap, or left for a softer, longer one.
-- **COLOUR**: changes with the preset, and its title shows what it moves:
-  - **DETUNE**: the second oscillator's detune.
-  - **WIDTH**: the pulse width.
-  - **FM**: the FM depth.
-  - **SYNC**: how far the synced oscillator sits above the main one.
-  - **SPREAD**: the supersaw's spread.
-  - **WOBBLE**: the tempo wobble's depth.
-  - **DRIVE**: the drive.
-  - **FOLD**: the wavefolder.
+- **PRESET**: steps through the presets one at a time. The header shows its number, name and group. Picking a preset puts every other knob back in the middle. In the middle, a knob plays the preset as it was made.
+- **CUTOFF**: the filter's cutoff, up to three octaves either way. The curve on the page shows where it sits.
+- **RESONANCE**: the filter's resonance, the peak in the curve. In the middle it is the preset's own; turn left for less and right for more.
+- **MORPH**: one knob that moves several settings at once, set differently for each preset (like a Super Knob). In the middle it plays the preset as made; right goes towards brighter, harder, wider or longer, left towards darker, softer, tighter or shorter. For a pluck it is tight to ringing; for a supersaw, a short pluck to a big lead; for an FM bell, a soft mallet to a glassy bell; for an acid line, the envelope, drive and cutoff climbing together; for a growl, the fold, wobble and drive building. Cutoff and resonance stay with their own knobs, and morph adds to them. The ring of lights shows which way it is turned, and the dragonfly's wings change colour with it: cool to the left, warm to the right.
 - **SPLIT**, **SWEEP** and **ACCENT** show 0 to 100: the preset's own amount, moved by the knob.
 - **PAN**: Dragonfly is stereo. In the middle it plays in mono (**mono**). How far you turn from the middle sets how many notes leave the centre, from none to all of them (the number shows the share). Turn right for ping-pong (**pong**): that share of notes, spread evenly, step half right, right, half right, half left, left, half left and round again; the rest stay in the middle. Turn left for random (**rand**): each note has that chance of landing anywhere across the field.
 
@@ -48,7 +40,7 @@ The unit's own envelope, play mode, glide, effects and LFOs all work on Dragonfl
 Anchor Arp 9 tells Dragonfly which of its notes is which and where its loop stands. When it plays, the page says **anchor arp** at the bottom left, with the loop's steps beside it.
 
 - **SPLIT** voices the two layers apart. Anchor notes come out rounder, longer and with more sub. Movement notes come out brighter and shorter. At 0 both play the same.
-- **ACCENT** puts a squelch on ratchets, their repeats and octave jumps: more resonance, a bigger filter snap and a brighter tone.
+- **ACCENT** puts a squelch on ratchets, their repeats and octave jumps: more resonance, a bigger filter snap and a brighter sound.
 - **SWEEP** opens the filter over four passes of Anchor Arp's loop, then closes it over the next four.
 - **PAN** sends only movement notes out across the field; anchor notes stay in the middle.
 
