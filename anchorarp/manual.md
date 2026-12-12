@@ -73,7 +73,7 @@ A preset sets every knob but **HOLD**. Any other knob then changes just its own 
 | the last key (top E) | Clear: lets go of held and latched notes. |
 | `shift` + the last key | The other view: reeds or lanes. |
 | `shift` + the key before last | A new seed: new ratchets, mutes and jumps. |
-| `shift` + the lowest F, or `help` | Help on or off. |
+| `help` | Help on or off. |
 | the octave arrows | The playing chord moves with them. |
 
 Stopping the tape lets go of a held or latched chord too, when no key is down.
@@ -100,7 +100,7 @@ The same steps as two rows: the anchor (**A**) above the movement (**M**). A bar
 
 ## Help
 
-`shift` + the lowest F
+The `help` key
 
 Keys stop playing while help is up: press one, or turn a knob, to see what it does. For a knob, the last line says where it is now and whether that is the preset's value. `shift` + any key leaves help.
 

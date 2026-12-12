@@ -11,7 +11,7 @@
 //     page 2:  oct jump | shift | ratchet | m shape    shift: jmp type | humanize | rt type  | oct a m
 //   Click any knob to change page. Holding shift shows the shift row in the header.
 //   The keys: every key is a chord note but the last (top E), which clears held and latched notes. Shift + last key: the
-//   next view. Shift + the key before it: a new seed. Shift + the lowest F (or the help key): help, in which a key or a
+//   next view. Shift + the key before it: a new seed. The help key: help, in which a key or a
 //   knob shows what it does (keys don't play); shift + any key leaves it.
 //   Stopping the tape (the stop key while it plays) lets go of held and latched notes, as the last key does, when no
 //   key is down.
@@ -120,8 +120,8 @@ extern "C" int anchorarp_key(const Op1fKey* e) {
     Outbox box;
     box.n = 0;
     if (down && keys) {
-        if (help_on || (e->shift && e->key == LOW_KEY)) {   // help: on with shift + lowest F; a key shows its help; shift + any key: off
-            if (e->shift) { help_on = help_on ? 0u : 1u; help_key = 0; }
+        if (help_on) {   // help (on with the help key): a key shows its help; shift + any key: off
+            if (e->shift) { help_on = 0u; help_key = 0; }
             else help_key = (u32)(e->key + 1);
             ++help_keys;
             return 1;                                   // its up finds no key held and is dropped

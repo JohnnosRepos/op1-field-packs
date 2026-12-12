@@ -32,7 +32,7 @@ const char* const kTitle[FCount] = {"Rate", "Anchor", "M Shape", "Move", "Shift"
 
 struct HelpText { const char* title; const char* line[4]; };
 const HelpText kHelpStart = {"help", {"Press a key or turn a", "knob to see what it", "does. Keys don't play.", "Shift + any key: off."}};
-const HelpText kHelpLowF = {"lowest F", {"A chord note.", "Shift + it: help on or", "off.", ""}};
+const HelpText kHelpLowF = {"lowest F", {"A chord note.", "", "", ""}};
 const HelpText kHelpNote = {"chord note", {"Hold keys: the chord", "arpeggiates. Anchor on", "the low notes, the", "movement fills gaps."}};
 const HelpText kHelpSeed = {"key before last", {"A chord note. Shift +", "it: a new seed, so new", "ratchets and jumps.", ""}};
 const HelpText kHelpClear = {"last key", {"Clear: lets go of held", "and latched notes.", "Shift + it: the other", "view (reeds, lanes)."}};
