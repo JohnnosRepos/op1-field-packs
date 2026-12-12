@@ -1,0 +1,28 @@
+{
+  "about": "Quick Click: switches the unit's own metronome off and back on with one press. Shift and the metronome key, on any screen, switch it without leaving the screen; on the tempo screen shift and a click of the orange knob do the same. Off sets the metronome's level to 0 and remembers it; on brings back the level it had (half way the first time, when it was already at 0). It turns the level the way the orange knob turns it on the tempo screen, through the unit's own tempo settings, so the level is kept as ever. A short notice, in Inter (SIL Open Font Licence), shows the new state on every screen but the tempo screen, which shows the level itself. It changes no place of the firmware: it reads the tempo settings and calls their setter on the key thread (OS 1.7.3), and does nothing when they are not where it expects them. Needs the base.",
+  "name": "quickclick",
+  "version": 2,
+  "interface": 1,
+  "build": "build_quickclick",
+  "sources": [
+    "mine/quickclick/quickclick.cpp",
+    "mine/quickclick/quickclick_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 4,
+    "frame": "quickclick_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "quickclick_input",
+    "folders": [],
+    "asks": []
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

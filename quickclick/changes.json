@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "version": 2,
+      "date": "2026-12-12",
+      "items": [
+        "The notice is now set in Inter in a rounded box, the OP-1 packs' own look."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-12",
+      "items": [
+        "First test build: shift and the metronome key switch the metronome off and back on from any screen; shift and the orange knob's click on the tempo screen do the same.",
+        "Off remembers the level; on brings it back (half way the first time if it was already at 0).",
+        "A short notice at the top shows the new state."
+      ]
+    }
+  ]
+}
