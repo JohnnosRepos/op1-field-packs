@@ -191,26 +191,14 @@ static const unsigned BLACK = C(0x000000), WHITE = C(0xffffff), GREY = C(0x8c8c8
 static const unsigned KNOB[4] = {C(0x72a2cc), C(0xcaa87e), C(0xdcdcd4), C(0xe8203c)};
 static const char* const TITLES[8] = {"PRESET", "CUTOFF", "RESONANCE", "MORPH", "SPLIT", "SWEEP", "ACCENT", "PAN"};
 static const char* const GROUPS[df::GGroups] = {"classic", "pioneers", "modern"};
-enum { HEAD_H = 72, WATER_TOP = 192, SCREEN_W = 480, SCREEN_H = 224 };
+enum { HEAD_H = 62, WATER_TOP = 192, SCREEN_W = 480, SCREEN_H = 224 };
 
 static struct {
     u32 stood, refusal_said, twice, said_link;
     u32 seen_turns, seen_turned;
     u32 seen_notes, fly_x, fly_y, fly_tx, fly_ty, fly_rate;
     u32 rip_x[4], rip_at[4], rip_next;
-    char text[32];
 } st;
-
-static u32 put_int(char* out, i32 n, bool sign) {
-    u32 at = 0;
-    if (n < 0) { out[at++] = '-'; n = -n; }
-    else if (sign && n > 0) out[at++] = '+';
-    char d[12]; u32 k = 0; u32 u = (u32)n;
-    do { u32 r; const u32 q = df::udivmod(u, 10u, &r); d[k++] = (char)('0' + r); u = q; } while (u && k < 11u);
-    while (k) out[at++] = d[--k];
-    out[at] = 0;
-    return at;
-}
 
 // The blue knob's steps since the last frame: the next preset, and every other knob back to the middle.
 static void apply_preset_turns(u32 where) {
@@ -338,8 +326,6 @@ static void led_ring(void* c, i32 cx, i32 cy, i32 v, unsigned colour) {
     op1f_paint_box(c, cx - 2, cy - 2, 5, 5, v == 0 ? MID : colour);
 }
 
-static void write_text(const char* m, u32 at) { u32 n = at; while (m[n - at]) { st.text[n] = m[n - at]; ++n; } st.text[n] = 0; }
-
 static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur) {
     i32 v[df::PCount];
     for (u32 i = 0; i < (u32)df::PCount; ++i) { int t = 50; op1f_param_heard(&op1f_card_dragonfly, ASK, where, i, &t); v[i] = t; }
@@ -350,7 +336,6 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
         const unsigned col = KNOB[k];
         gfx::text_centre(c, aa::kInter10, mid, 13, TITLES[slot], col);
         const i32 off = v[slot] - 50;
-        st.text[0] = 0;
         switch (slot) {
             case df::PPreset:     // the preset's name where a number would be, its group under it
                 gfx::text_centre(c, aa::kInter13, mid, 38, p.name, WHITE);
@@ -358,29 +343,24 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
                 continue;
             case df::PCutoff: {   // the curve's corner moves with the cutoff: 24 to 130 semitones over 80 pixels
                 curve(c, mid, mid - 40 + df::clampi((((sh.cut8 >> 8) - 24) * 3092) >> 12, 0, 80), 0, col);
-                put_int(st.text, off, true);
                 break;
             }
             case df::PRes:        // the corner stays; the peak grows
                 curve(c, mid, mid - 6, (sh.res * 737) >> 12, col);
-                put_int(st.text, sh.res, false);
                 break;
             case df::PMorph:
                 led_ring(c, mid, 40, off, col);
-                put_int(st.text, off, true);
                 break;
             case df::PSplit: {    // anchor notes low, movement notes high: the more split, the further apart
                 const i32 g = (sh.split * 1065) >> 12;
                 op1f_paint_box(c, mid - 26, 44 - g / 2 + 4, 20, 6, col);
                 op1f_paint_box(c, mid + 6, 34 - g / 2 + 4 - 4, 20, 6, WHITE);
-                put_int(st.text, sh.split, false);
                 break;
             }
             case df::PSweep: {    // a ramp up and back: the higher, the further the filter travels
                 const i32 h = 4 + ((sh.sweep * 1147) >> 12);
                 op1f_paint_line(c, mid - 38, 52, mid, 52 - h, 2, col);
                 op1f_paint_line(c, mid, 52 - h, mid + 38, 52, 2, col);
-                put_int(st.text, sh.sweep, false);
                 break;
             }
             case df::PAccent: {   // three hits that all grow with the accent, the last (a ratchet or jump) most
@@ -388,19 +368,23 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
                 op1f_paint_box(c, mid - 24, 52 - h1, 10, h1, sh.accent ? MID : DIM);
                 op1f_paint_box(c, mid - 6, 52 - h1, 10, h1, sh.accent ? MID : DIM);
                 op1f_paint_box(c, mid + 12, 52 - h3, 10, h3, col);
-                put_int(st.text, sh.accent, false);
                 break;
             }
             default: {            // pan: a line with a marker, in the middle for mono, right for ping-pong, left for random
                 op1f_paint_line(c, mid - 44, 40, mid + 44, 40, 2, MID);
                 op1f_paint_box(c, mid - 1, 33, 3, 14, DIM);
                 op1f_paint_box(c, mid + ((off * 901) >> 10) - 4, 31, 8, 18, off == 0 ? GREY : col);
-                if (off == 0) write_text("mono", 0);
-                else { write_text(off > 0 ? "pong " : "rand ", 0); put_int(st.text + 5, (off > 0 ? off : -off) * 2, false); }
+                if (off > 0) {        // ping-pong: a zigzag under the right half
+                    op1f_paint_line(c, mid + 8, 56, mid + 18, 50, 2, col); op1f_paint_line(c, mid + 18, 50, mid + 28, 56, 2, col);
+                    op1f_paint_line(c, mid + 28, 56, mid + 38, 50, 2, col);
+                } else if (off < 0) { // random: scattered dots under the left half
+                    op1f_paint_box(c, mid - 38, 52, 3, 3, col); op1f_paint_box(c, mid - 27, 56, 3, 3, col);
+                    op1f_paint_box(c, mid - 19, 50, 3, 3, col); op1f_paint_box(c, mid - 10, 55, 3, 3, col);
+                }
                 break;
             }
         }
-        gfx::text_centre(c, aa::kInter13, mid, 69, st.text, WHITE);
+        // no number: the drawing shows the value
     }
 }
 
@@ -458,7 +442,8 @@ static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool
         reeds(c, 412, 52, sway, REED_HI);
         // the dragonfly's wings take their colour from morph: cool to the left, violet in the middle, warm to the right
         const unsigned wing = morph < 40 ? BLUE : morph > 60 ? WARM : WING;
-        dragonfly(c, (i32)st.fly_x, (i32)st.fly_y, t, wing, st.fly_rate);
+        const i32 bob = gfx::sine((i32)((t * 3u) & 0x3fffffffu)) >> 8;   // a hover: up and down a few pixels
+        dragonfly(c, (i32)st.fly_x, (i32)st.fly_y + bob, t, wing, st.fly_rate);
         if (l && l->running) {
             gfx::text(c, aa::kInter10, 12, SCREEN_H - 8, "anchor arp", REED_HI);
             const u32 steps = l->steps > 32u ? 32u : l->steps;
@@ -479,10 +464,10 @@ static void follow_notes(u32 ms) {
     if (n == st.seen_notes) return;
     st.seen_notes = n;
     const i32 pitch = (i32)last_pitch, role = (i32)last_role;
-    const i32 x = df::clampi(40 + (((pitch - 24) * 400 * 17) >> 10), 30, SCREEN_W - 50);
+    const i32 x = df::clampi(26 + (pitch - 24) * 6, 26, SCREEN_W - 26);   // the whole width: C1 at the left, C7 at the right
     const bool moving = (role & df::RLinked) ? (role & df::RMove) != 0 : pitch >= 60;
     // the dragonfly's height follows the pitch (high notes fly high) whichever note it is; a movement note sends it there
-    const i32 y = df::clampi(176 - (((pitch - 24) * 100 * 14) >> 10), 90, 176);
+    const i32 y = df::clampi(166 - (((pitch - 24) * 1294) >> 10), HEAD_H + 12, 166);   // the whole height under the knobs
     if (moving) { st.fly_tx = (u32)x; st.fly_ty = (u32)y; }
     else { st.rip_x[st.rip_next] = (u32)x; st.rip_at[st.rip_next] = ms | 1u; st.rip_next = (st.rip_next + 1u) & 3u; st.fly_ty = (u32)y; }
 }
