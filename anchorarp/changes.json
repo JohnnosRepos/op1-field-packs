@@ -1,17 +1,4 @@
 {"changes": [
-  {"version": 10, "date": "2026-12-12", "items": [
-    "Help opens only with the unit's help key: shift and the lowest F no longer do it, so the lowest F plays as a chord note."
-  ]},
-  {"version": 9, "date": "2026-12-12", "items": [
-    "Tells Dragonfly (and any pack that asks) which notes are anchor and which movement, ratchets and jumps, and where the loop stands."
-  ]},
-  {"version": 8, "date": "2026-12-10", "items": [
-    "Beta channel opened: this build is the same as version 7. Later test builds arrive here first."
-  ]},
-  {"version": 7, "date": "2026-12-10", "items": [
-    "First release: Anchor Arp, the anchor and movement arpeggiator from the OP-XY, in the synth's list of sequencers.",
-    "47 presets: EDM, synth-pop, electronic pioneers, classic synth and modern electronic.",
-    "The swamp reeds page with a firefly playhead, or the lanes: shift and the last key.",
-    "Help on shift and the lowest F, or the help key."
-  ]}
+  {"version": 10, "date": "2026-12-12", "items": ["Help opens only with the unit's help key: shift and the lowest F no longer do it, so the lowest F plays as a chord note.", "Tells other packs which notes are anchor and which movement, ratchets and jumps, and where the loop stands."]},
+  {"version": 7, "date": "2026-12-10", "items": ["First release: Anchor Arp, the anchor and movement arpeggiator from the OP-XY, in the synth's list of sequencers.", "47 presets: EDM, synth-pop, electronic pioneers, classic synth and modern electronic.", "The swamp reeds page with a firefly playhead, or the lanes: shift and the last key.", "Help on shift and the lowest F, or the help key."]}
 ]}
