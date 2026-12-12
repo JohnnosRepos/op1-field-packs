@@ -24,12 +24,14 @@ After the next restart, the sound list has a **dragonfly** folder with four soun
 | `white` | **RESONANCE** | **ACCENT** |
 | `orange` | **MORPH** | **PAN** |
 
-- **PRESET**: steps through the presets one at a time. The header shows its number, name and group. Picking a preset puts every other knob back in the middle. In the middle, a knob plays the preset as it was made.
+- **PRESET**: steps through the presets one at a time. The header shows its name and group. Picking a preset puts every other knob back in the middle. In the middle, a knob plays the preset as it was made.
 - **CUTOFF**: the filter's cutoff, up to three octaves either way. The curve on the page shows where it sits.
 - **RESONANCE**: the filter's resonance, the peak in the curve. In the middle it is the preset's own; turn left for less and right for more.
 - **MORPH**: one knob that moves several settings at once, set differently for each preset (like a Super Knob). In the middle it plays the preset as made; right goes towards brighter, harder, wider or longer, left towards darker, softer, tighter or shorter. For a pluck it is tight to ringing; for a supersaw, a short pluck to a big lead; for an FM bell, a soft mallet to a glassy bell; for an acid line, the envelope, drive and cutoff climbing together; for a growl, the fold, wobble and drive building. Cutoff and resonance stay with their own knobs, and morph adds to them. The ring of lights shows which way it is turned, and the dragonfly's wings change colour with it: cool to the left, warm to the right.
 - **SPLIT**, **SWEEP** and **ACCENT** show 0 to 100: the preset's own amount, moved by the knob.
 - **PAN**: Dragonfly is stereo. In the middle it plays in mono (**mono**). How far you turn from the middle sets how many notes leave the centre, from none to all of them (the number shows the share). Turn right for ping-pong (**pong**): that share of notes, spread evenly, step half right, right, half right, half left, left, half left and round again; the rest stay in the middle. Turn left for random (**rand**): each note has that chance of landing anywhere across the field.
+
+**Shift lock:** tap `shift` (press and let go without turning a knob) to keep the knobs on the shift row: **SPLIT**, **SWEEP**, **ACCENT** and **PAN** stay on the knobs and **shift lock** shows at the bottom right, so both hands are free to play. Tap `shift` again to go back. While locked, holding `shift` shows the first row.
 
 ![The shift row](manual/shift.png)
 

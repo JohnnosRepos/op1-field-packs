@@ -1,0 +1,72 @@
+jove pluck	29	-30
+june bass	5	1
+one o one	1	1
+acid line	2	0
+fat mini	4	-2
+prophecy sync	1	-2
+obie brass	3	-2
+poly glass	8	-10
+chorus pluck	127	-15
+cs dream	2	-5
+stringer	4	3
+hollow fifth	0	17
+two six zap	6	-11
+sample hold	127	-12
+ring modular	19	-22
+patch cord bass	14	-2
+jove sweep	1	-1
+jove brass	1	0
+jove cross mod	4	-9
+jove eight sync	0	12
+ms twenty	1	0
+sem swell	1	0
+pro bass	0	-10
+autobahnish	127	-27
+radio waves	44	-17
+pocket calc	127	-22
+oxygenic	1	0
+equinox arp	127	-7
+mandarin seq	3	7
+berlin school	2	-3
+midnight disco	1	0
+lemon magic	127	-34
+blade brass	1	-5
+trans europe	61	-29
+kosmische	0	11
+home computer	127	-26
+sweet dreamer	10	-2
+supersaw	31	-17
+euphoria pluck	127	-58
+future pluck	127	-43
+synthwave	4	-3
+night drive	4	1
+deep stab	23	-31
+techno rumble	0	1
+fm bell	0	0
+glass keys	0	-6
+wood mallet	9	-5
+chip square	-2	4
+chip twelve	12	7
+tempo wobble	2	0
+sync lead	0	2
+dark minimal	58	-6
+afterglow	13	-6
+serene growl	0	0
+serene pluck	127	1
+table scan	0	0
+reese drift	2	0
+future bell	0	0
+pigment bloom	6	-6
+harmonic drift	7	-10
+morph keys	8	0
+crystal shimmer	1	11
+rising zip	32	-12
+pump saw	2	0
+fold bass	0	0
+digital rain	127	-13
+nineties organ	0	-3
+trap bell	3	-9
+acid fold	0	0
+vapor arp	2	1
+hyper pluck	127	-27
+metal stab	90	-28

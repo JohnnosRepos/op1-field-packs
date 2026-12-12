@@ -58,7 +58,7 @@ extern "C" __attribute__((visibility("default"))) unsigned short* shot(int stage
             dragonfly_frame(&fr);
         }
     } else if (stage == 1) {
-        fr.shift = 1; g_values[4] = 70; g_values[7] = 80; dragonfly_frame(&fr); fr.shift = 0;
+        fr.shift = 1; g_values[4] = 70; g_values[7] = 80; g_values[6] = 70; g_values[3] = 73; dragonfly_frame(&fr); fr.shift = 0;
     } else {
         Op1fInput in = {}; in.bytes = 40; in.what = OP1F_TURN; in.key = 0; in.mine = 1; in.turn = 1024;
         for (int i = 0; i < 18; ++i) dragonfly_input(&in);

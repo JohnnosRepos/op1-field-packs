@@ -38,7 +38,13 @@
   middle; the dragonfly flies at the height of the note's pitch, beats faster for a brighter sound, and its wings are cool,
   violet or warm with morph.
 - Tests: every morph plays at both ends, no clipping, audible, level within bounds. The page code has no divisions.
-- Not done: the morphs are by rule and have not been heard: tune the ones that disappoint (list them after listening).
+- Retuned after listening (2026-12-12): poly glass, chorus pluck, ring modular, pro bass, autobahnish, radio waves and the
+  short plucks had too little change. Plucks now also add fold and drive on the right (from 0, so the left stays clean);
+  the left goes half as far as the right; each morph has level trims at both ends (lvr, lvl in kMorphs, kept in
+  tools/morph_trims.txt; to measure again: DF_LEVELS=tools/morph_levels.txt /tmp/df_test, then DF_TRIM=1 python3
+  tools/gen_presets.py > presets.h, a few times). Page: the preset's name in place of its number; the morph ring glows
+  part way to the next light so every step shows; accent's three bars all grow.
+- Earlier note: the morphs are by rule and have not all been heard: tune the ones that disappoint (list them after listening).
   The LED ring does not pulse (the header is repainted only when a value changes).
 
 ## Next (step 3 and on are below)

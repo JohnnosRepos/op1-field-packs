@@ -54,7 +54,7 @@ struct Preset {
 };
 
 // What the MORPH knob does to a preset, at its far right (the far left is the mirror image): see tools/gen_presets.py.
-struct Morph { i8 cut, env, fdec, adec, det, pw, fmi, sync, fold, drive, wob, sub; };
+struct Morph { i8 cut, env, fdec, adec, det, pw, fmi, sync, fold, drive, wob, sub, lvr, lvl; };   // lvr, lvl: level trims at the right and left ends
 
 // The wobble's lengths in beats, Q10: 1 bar, 1/2, 1/4, 1/4 triplet, 1/8, 1/8 triplet, 1/16.
 const u32 kWobLen[7] = {4096, 2048, 1024, 683, 512, 341, 256};
@@ -213,8 +213,9 @@ struct Shape {
 
 inline u32 preset_index(i32 v) { return (u32)clampi(v, 0, (i32)kPresetCount - 1); }
 
-// A morph's change at the knob's place mm (-50..50): its far-right amount times mm / 50 (41 / 2048 is 1 / 49.95).
-inline i32 morphed(i32 amount, i32 mm) { return (amount * mm * 41) >> 11; }
+// A morph's change at the knob's place mm (-50..50): its far-right amount times mm / 50 (41 / 2048 is 1 / 49.95); to the
+// left it goes half as far, mirrored (a pluck turned all the way left is still a pluck, not a click).
+inline i32 morphed(i32 amount, i32 mm) { return mm >= 0 ? (amount * mm * 41) >> 11 : (amount * mm * 41) >> 12; }
 
 inline void shape_of(const i32* values, Shape& s) {
     const u32 pi = preset_index(values[PPreset]);
@@ -239,7 +240,8 @@ inline void shape_of(const i32* values, Shape& s) {
     s.split = clampi((i32)p.split + 2 * (clampi(values[PSplit], 0, 100) - 50), 0, 100);
     s.sweep = clampi((i32)p.sweep + 2 * (clampi(values[PSweep], 0, 100) - 50), 0, 100);
     s.accent = clampi((i32)p.accent + 2 * (clampi(values[PAccent], 0, 100) - 50), 0, 100);
-    s.level = p.level;
+    // the level trims keep a morph's ends near the middle's loudness (measured: see tests/render_test.cpp)
+    s.level = clampi((i32)p.level + (mm >= 0 ? (m.lvr * mm * 41) >> 11 : (m.lvl * -mm * 41) >> 11), 2, 127);
     s.pan = clampi(values[PPan], 0, 100) - 50;
 }
 

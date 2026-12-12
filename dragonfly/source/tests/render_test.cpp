@@ -1,3 +1,4 @@
+#include <cstdlib>
 // Host checks of Dragonfly's voice: every preset plays an anchor-and-movement pattern at 120 bpm through two voices,
 // as Anchor Arp would; the test checks it is never silent, never stuck at full scale, never runs away, and prints each
 // preset's loudness so the presets' levels can be matched. With a folder argument it also writes a WAV of each.
@@ -149,6 +150,7 @@ int main(int argc, char** argv) {
         }
         if (std::fabs(l / r - 0.5) > 0.02) { std::printf("half pan: left/right %.3f\n", l / r); ++bad; }
     }
+    double strength[kPresetCount];
     // morph: for every preset the two ends play, do not clip, differ from the middle and from each other; the middle is
     // the preset as made; resonance in the middle is the preset's own
     for (u32 pi = 0; pi < (u32)kPresetCount; ++pi) {
@@ -170,10 +172,22 @@ int main(int argc, char** argv) {
         double d01 = 0, d12 = 0, n1 = 1e-9;
         for (size_t i = 0; i < sig[1].size(); ++i) { d01 += (sig[0][i] - sig[1][i]) * (sig[0][i] - sig[1][i]); d12 += (sig[2][i] - sig[1][i]) * (sig[2][i] - sig[1][i]); n1 += sig[1][i] * sig[1][i]; }
         if (d01 / n1 < 1e-4 || d12 / n1 < 1e-4) { std::printf("morph of %s does nothing audible (%.5f, %.5f)\n", kPresets[pi].name, d01 / n1, d12 / n1); ++bad; }
+        strength[pi] = (d01 + d12) / n1;
+        if (const char* lv = std::getenv("DF_LEVELS")) {   // each end's peak against the middle's, for gen_presets.py
+            FILE* f = std::fopen(lv, pi == 0 ? "w" : "a");
+            if (f) { std::fprintf(f, "%s\t%.4f\t%.4f\n", kPresets[pi].name, (double)pk[0] / (pk[1] + 1), (double)pk[2] / (pk[1] + 1)); std::fclose(f); }
+        }
         const double loud = (double)pk[2] / (pk[1] + 1), soft = (double)pk[0] / (pk[1] + 1);   // by peak: a longer note holds more energy
-        if (loud > 2.5 || loud < 0.3 || soft > 2.5 || soft < 0.15) { std::printf("morph of %s changes the level too much (left %.2fx, right %.2fx)\n", kPresets[pi].name, soft, loud); ++bad; }
+        if (loud > 1.6 || loud < 0.6 || soft > 1.6 || soft < 0.6) { std::printf("morph of %s changes the level too much (left %.2fx, right %.2fx)\n", kPresets[pi].name, soft, loud); ++bad; }
         Shape sh; i32 mid[PCount] = {(i32)pi, 50, 50, 50, 50, 50, 50, 50}; shape_of(mid, sh);
         if (sh.res != kPresets[pi].res || sh.drive != kPresets[pi].drive || sh.fold != kPresets[pi].fold || sh.cut8 != kPresets[pi].cut * 256) { std::printf("middle of %s is not the preset\n", kPresets[pi].name); ++bad; }
+    }
+    {   // the weakest morphs, to listen to first
+        u32 ord[kPresetCount]; for (u32 i = 0; i < (u32)kPresetCount; ++i) ord[i] = i;
+        std::sort(ord, ord + kPresetCount, [&](u32 a, u32 b) { return strength[a] < strength[b]; });
+        std::printf("weakest morphs:");
+        for (int i = 0; i < 8; ++i) std::printf(" %s (%.2f)", kPresets[ord[i]].name, strength[ord[i]]);
+        std::printf("\n");
     }
     // the helpers
     for (int n = 1; n < 127; ++n) {

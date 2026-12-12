@@ -143,17 +143,42 @@ extern "C" void dragonfly_shown(unsigned where, unsigned how) { shown_where = wh
 
 static volatile u32 preset_turns;        // the blue knob's steps, a running total (input's)
 static volatile u32 preset_turned;       // a count of turns, so the frame sees a new one
+static volatile u32 shift_down, shift_used, shift_latched;   // shift as a toggle (input's)
+static volatile u32 row_turns[8], row_turned;                // the knobs' steps while latched (input's)
+static u32 seen_row_turns[8], seen_row_turned;               // the frame's
+enum { KEY_SHIFT = 38 };
 
 extern "C" int dragonfly_input(const Op1fInput* e) OP1F_NAMED("dragonfly_input");
 extern "C" int dragonfly_input(const Op1fInput* e) {
-    if (e->bytes < (u32)INPUT_LEVEL_2 || !e->mine) return 0;
-    if (e->what == (u32)OP1F_TURN && e->key == 0u && !e->shift) {   // the blue knob: a preset at a time
-        const i32 steps = e->turn >> 10;
-        preset_turns = preset_turns + (u32)(steps ? steps : (e->turn > 0 ? 1 : -1));
+    if (e->bytes < (u32)INPUT_LEVEL_2) return 0;
+    // Shift as a toggle: a tap of shift (down and up with no knob turned and no key pressed between) flips the page's
+    // knobs to the shift row (split, sweep, accent, pan) and leaves them there, so both hands are free to play; another
+    // tap flips them back. Held, shift still works as before and shows the other row. Shift's key may come on the audio
+    // thread: only single words here.
+    if (e->key == (u32)KEY_SHIFT && e->what != (u32)OP1F_TURN) {
+        if (e->what == (u32)OP1F_DOWN) { shift_down = 1; shift_used = 0; return e->mine ? OP1F_SEEN : 0; }
+        if (e->what == (u32)OP1F_UP) {
+            if (shift_down && !shift_used && e->mine) shift_latched ^= 1u;
+            shift_down = 0;
+        }
+        return 0;
+    }
+    if (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) { shift_used = 1; return 0; }   // a key: not a tap
+    if (!e->mine || e->what != (u32)OP1F_TURN || e->key > 3u) return 0;
+    if (e->shift) shift_used = 1;
+    // the row the knobs work on now: the shift row while shift is held or latched, not both
+    const bool row2 = (e->shift != 0) != (shift_latched != 0);
+    const i32 steps = e->turn >> 10, step = steps ? steps : (e->turn > 0 ? 1 : -1);
+    if (!row2 && e->key == 0u) {   // the blue knob: a preset at a time
+        preset_turns = preset_turns + (u32)step;
         preset_turned = preset_turned + 1u;
         return 1;
     }
-    return 0;                                                       // every other knob moves its value as it would
+    if (!shift_latched) return 0;  // not latched: every other knob moves its value as the unit moves it
+    const u32 slot = (row2 ? 4u : 0u) + e->key;   // latched: Dragonfly moves the value itself, in the frame function
+    row_turns[slot] = row_turns[slot] + (u32)step;
+    row_turned = row_turned + 1u;
+    return 1;
 }
 
 // ---------------------------------------------------------------- the frame function's own
@@ -200,6 +225,22 @@ static void apply_preset_turns(u32 where) {
     if (next == cur) return;
     op1f_param_set(&op1f_card_dragonfly, ASK, where, df::PPreset, next);
     for (u32 i = 1; i < (u32)df::PCount; ++i) op1f_param_set(&op1f_card_dragonfly, ASK, where, i, 50);
+}
+
+// The knobs' steps while shift is latched: Dragonfly moves the values itself (the unit would move the other row).
+static void apply_row_turns(u32 where) {
+    const u32 turned = row_turned;
+    if (turned == seen_row_turned) return;
+    seen_row_turned = turned;
+    for (u32 i = 1; i < (u32)df::PCount; ++i) {
+        const u32 now = row_turns[i];
+        const i32 d = (i32)(now - seen_row_turns[i]);
+        seen_row_turns[i] = now;
+        if (!d) continue;
+        int cur = 50;
+        if (op1f_param_get(&op1f_card_dragonfly, ASK, where, i, &cur) != 0) continue;
+        op1f_param_set(&op1f_card_dragonfly, ASK, where, i, df::clampi(cur + d, 0, 100));
+    }
 }
 
 // The sweep: from Anchor Arp's loop when it plays (a triangle over eight passes: four up, four down), else from an
@@ -273,13 +314,26 @@ static void curve(void* c, i32 cx, i32 x0, i32 pk, unsigned colour) {
 
 // Eleven LEDs in an arc from lower left to lower right: the top one is the middle; to the right they light for more,
 // to the left for less.
+// Eleven LEDs in an arc from lower left to lower right: the top one is the middle; to the right they light for more,
+// to the left for less. Each stands for 10 steps, and the one being reached glows part way, so every step shows.
+static unsigned shade(unsigned colour, i32 part) {   // colour at part/16 over DIM
+    const i32 r0 = (DIM >> 11) & 31, g0 = (DIM >> 5) & 63, b0 = DIM & 31;
+    const i32 r1 = (colour >> 11) & 31, g1 = (colour >> 5) & 63, b1 = colour & 31;
+    return ((unsigned)(r0 + (((r1 - r0) * part) >> 4)) << 11) | ((unsigned)(g0 + (((g1 - g0) * part) >> 4)) << 5) | (unsigned)(b0 + (((b1 - b0) * part) >> 4));
+}
 static void led_ring(void* c, i32 cx, i32 cy, i32 v, unsigned colour) {
-    const i32 lit = v > 0 ? ((v * 5 + 49) * 1311) >> 16 : v < 0 ? -(((-v * 5 + 49) * 1311) >> 16) : 0;
+    const i32 a = v < 0 ? -v : v;   // 0..50: 10 to an LED
     for (i32 j = -5; j <= 5; ++j) {
         const i32 t = j * 300;   // tenths of a degree from the top
         const i32 x = cx + ((19 * gfx::sine(t)) >> 10), y = cy - ((19 * gfx::cosine(t)) >> 10);
-        const bool on = j == 0 ? lit == 0 : (lit > 0 ? (j > 0 && j <= lit) : (j < 0 && j >= lit));
-        op1f_paint_box(c, x - 3, y - 3, 6, 6, on ? (j == 0 ? WHITE : colour) : DIM);
+        unsigned col = DIM;
+        if (j == 0) col = v == 0 ? WHITE : MID;
+        else if ((j > 0) == (v > 0) && v != 0) {
+            const i32 k = j < 0 ? -j : j, fill = a - (k - 1) * 10;   // how far into this LED's ten
+            if (fill >= 10) col = colour;
+            else if (fill > 0) col = shade(colour, 3 + ((fill * 13 * 205) >> 11));
+        }
+        op1f_paint_box(c, x - 3, y - 3, 6, 6, col);
     }
     op1f_paint_box(c, cx - 2, cy - 2, 5, 5, v == 0 ? MID : colour);
 }
@@ -298,12 +352,10 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
         const i32 off = v[slot] - 50;
         st.text[0] = 0;
         switch (slot) {
-            case df::PPreset:
-                put_int(st.text, (i32)cur + 1, false);
-                gfx::text_centre(c, aa::kInter24, mid, 44, st.text, WHITE);
-                gfx::text_centre(c, aa::kInter10, mid, 56, GROUPS[p.group], GREY);
-                write_text(p.name, 0);
-                break;
+            case df::PPreset:     // the preset's name where a number would be, its group under it
+                gfx::text_centre(c, aa::kInter13, mid, 38, p.name, WHITE);
+                gfx::text_centre(c, aa::kInter10, mid, 54, GROUPS[p.group], GREY);
+                continue;
             case df::PCutoff: {   // the curve's corner moves with the cutoff: 24 to 130 semitones over 80 pixels
                 curve(c, mid, mid - 40 + df::clampi((((sh.cut8 >> 8) - 24) * 3092) >> 12, 0, 80), 0, col);
                 put_int(st.text, off, true);
@@ -331,11 +383,11 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
                 put_int(st.text, sh.sweep, false);
                 break;
             }
-            case df::PAccent: {   // three hits, the last one taller the more accent
-                const i32 h = 6 + ((sh.accent * 1065) >> 12);
-                op1f_paint_box(c, mid - 24, 46, 10, 6, MID);
-                op1f_paint_box(c, mid - 6, 46, 10, 6, MID);
-                op1f_paint_box(c, mid + 12, 52 - h, 10, h, col);
+            case df::PAccent: {   // three hits that all grow with the accent, the last (a ratchet or jump) most
+                const i32 h1 = 6 + ((sh.accent * 492) >> 12), h3 = 6 + ((sh.accent * 1065) >> 12);
+                op1f_paint_box(c, mid - 24, 52 - h1, 10, h1, sh.accent ? MID : DIM);
+                op1f_paint_box(c, mid - 6, 52 - h1, 10, h1, sh.accent ? MID : DIM);
+                op1f_paint_box(c, mid + 12, 52 - h3, 10, h3, col);
                 put_int(st.text, sh.accent, false);
                 break;
             }
@@ -390,6 +442,7 @@ static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool
     scene = mix(scene, (l && l->running) ? l->pos + 1u : 0u);
     scene = mix(scene, how & (u32)OP1F_SHOWN_OFF);
     scene = mix(scene, (u32)morph);
+    scene = mix(scene, shift_latched);
     if (all || pg.scene[pic] != scene) {
         if (pg.scene[pic ^ 1u] != scene) {   // the dragonfly glides a step each new scene (not again for the other picture)
             st.fly_x += (u32)(((i32)st.fly_tx - (i32)st.fly_x) >> 2);
@@ -412,6 +465,7 @@ static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool
             for (u32 i = 0; i < steps; ++i)
                 op1f_paint_box(c, 280 + (i32)i * 6, SCREEN_H - 14, 4, 4, i == l->pos ? ORANGE : ((i & 3u) ? DIM : MID));
         }
+        if (shift_latched) gfx::text(c, aa::kInter10, SCREEN_W - 70, SCREEN_H - 8, "shift lock", ORANGE);
         if (how & (u32)OP1F_SHOWN_OFF) gfx::text_centre(c, aa::kInter13, SCREEN_W / 2, 130, "switched off", RED);
         pg.scene[pic] = scene;
     }
@@ -455,10 +509,10 @@ extern "C" void dragonfly_frame(const Op1fFrame* now) {
     if (!st.twice && &op1f_extra_engine_twice != 0) st.twice = op1f_extra_engine_twice(&op1f_card_dragonfly, "dragonfly") ? 1u : 0u;
     work_out_sweep(now->ms);
     const u32 how = shown_how, where = shown_where;
-    if (how & (u32)OP1F_SHOWN_UP) apply_preset_turns(where);
+    if (how & (u32)OP1F_SHOWN_UP) { apply_preset_turns(where); apply_row_turns(where); }
     follow_notes(now->ms);
     if (now->page == &op1f_card_dragonfly && now->canvas != 0 && (how & (u32)OP1F_SHOWN_UP)) {
         op1f_page_hold(&op1f_card_dragonfly, 0);   // keep the picture: paint() paints only what changed
-        paint(now->canvas, where, how, now->shift != 0, now->ms, op1f_frame_picture(now) & 1u, op1f_frame_held(now) != 0);
+        paint(now->canvas, where, how, (now->shift != 0) != (shift_latched != 0), now->ms, op1f_frame_picture(now) & 1u, op1f_frame_held(now) != 0);
     }
 }

@@ -211,11 +211,18 @@ HAND = {
     "tempo wobble": dict(wob=60, drive=30, sub=20, cut=4),
     "pump saw": dict(wob=50, det=30, drive=20, sub=15),
     "ring modular": dict(det=40, fold=20, cut=4),
-    "metal stab": dict(det=45, drive=30, adec=12, fold=15),
+    "metal stab": dict(det=45, drive=30, adec=16, fold=40),
+    "sweet dreamer": dict(det=40, cut=8, env=14, fdec=20, drive=30, fold=25),
+    "patch cord bass": dict(cut=10, env=18, fdec=20, drive=45, sub=30, det=35),
+    "ms twenty": dict(drive=60, env=16, cut=8, fdec=20, fold=25),
+    "chorus pluck": dict(pw=35, fold=45, drive=30, env=8, fdec=14, adec=16, cut=3),
+    "poly glass": dict(pw=35, det=35, cut=8, env=16, fdec=25, adec=20, drive=30),   # thin glass to a thick, pushed chord
+    "ring modular": dict(det=40, fold=55, drive=40, cut=10, env=14, adec=25),      # a soft ring to a folded clang
+    "pro bass": dict(cut=10, env=18, fdec=22, drive=50, sub=30, det=35, pw=30),    # a round thump to a growling bass
+    "radio waves": dict(fold=70, drive=35, det=50, adec=25),                      # a pure tone to a buzzing fold
+    "pocket calc": dict(pw=35, adec=30, fold=40, drive=25),
     "chip square": dict(pw=35, adec=15),
     "chip twelve": dict(pw=30, adec=15),
-    "radio waves": dict(det=30, adec=15, pw=0),
-    "pocket calc": dict(pw=30, adec=12),
 }
 
 
@@ -224,18 +231,27 @@ def morph_of(d):
     if d["name"] in HAND:
         m.update(HAND[d["name"]]); return m
     m.update(LEAD[d["colour"]])
-    pluck = d["adec"] <= 50 and d["asus"] <= 20
+    pluck = d["adec"] <= 45 and d["asus"] <= 20
     pad = d["adec"] >= 70 and d["asus"] >= 50
     fm = d["mode"] == "fm"
+    one_osc = d["mode"] == "analog" and d["mix2"] == 0
+    if one_osc and m["det"]: m["fold"], m["det"] = max(m["fold"], 40), 0   # one oscillator: detune does nothing; fold
     extra = {}
-    if pluck: extra = dict(adec=12, fdec=8, env=6)                           # tight to ringing and open
+    if pluck:
+        # a pluck: left short, tight and dark; right longer, open and harmonically richer (fold and drive start at 0,
+        # so they only add to the right and the left stays clean)
+        extra = dict(adec=24, fdec=20, env=10, cut=4, fold=35, drive=30)
+        if m["pw"]: m["pw"] = 35
+        if m["det"]: m["det"] = 60
+        if m["fold"]: m["fold"] = 60
+        if m["drive"]: m["drive"] = 60
     elif pad: extra = dict(env=10, fdec=12, cut=6)                           # still to opening up
     elif fm: extra = dict(adec=14)
     else: extra = dict(env=8, cut=3, drive=10)                               # softer to pushed
     if d["cut"] <= 64 and not fm: extra["sub"] = 25; extra["drive"] = max(extra.get("drive", 0), 20)   # a bass: more weight
     if d["res"] >= 60: extra["drive"] = max(extra.get("drive", 0), 20); extra["env"] = max(extra.get("env", 0), 10)   # acid
     if pad and d["wob"] == 0 and d["colour"] != "wobble": extra["wob"] = 15  # a slow movement in a pad
-    if fm and d["colour"] != "fold": extra["fold"] = 10
+    if fm and d["colour"] != "fold": extra["fold"] = max(extra.get("fold", 0), 10)
     for k, v in extra.items():
         if m[k] == 0: m[k] = v
     return m
@@ -255,10 +271,33 @@ def main():
             vals.append(ENUMS[f][v] if f in ENUMS else str(v))
         out.append("    {" + ", ".join(vals) + "},")
     out.append("};")
+    # level trims from the last measurement (tests/render_test.cpp writes tools/morph_levels.txt: each preset's peak at
+    # the left and right ends against the middle); folded into the trims already there, so running again converges
+    import os
+    trims = {}
+    tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "morph_trims.txt")
+    if os.path.exists(tp):
+        for line in open(tp):
+            n, l, r = line.rstrip("\n").split("\t"); trims[n] = (int(l), int(r))
+    lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "morph_levels.txt")
+    if os.path.exists(lp) and os.environ.get("DF_TRIM"):
+        for line in open(lp):
+            n, l, r = line.rstrip("\n").split("\t"); l, r = float(l), float(r)
+            d = next(x for x in P if x["name"] == n)
+            tl, tr = trims.get(n, (0, 0))
+            def fix(t, ratio):
+                now = d["level"] + t
+                want = now / ratio if ratio > 0.05 else now * 3
+                return max(-120, min(127, int(round(want - d["level"]))))
+            trims[n] = (fix(tl, l), fix(tr, r))
+        with open(tp, "w") as f:
+            for n, (l, r) in trims.items(): f.write("%s\t%d\t%d\n" % (n, l, r))
     out.append("const Morph kMorphs[kPresetCount] = {")
     for d in P:
         m = morph_of(d)
-        out.append("    {" + ", ".join(str(m[k]) for k in MORPH_FIELDS) + "},   // " + d["name"])
+        tl, tr = trims.get(d["name"], (0, 0))
+        vals = [m[k] for k in MORPH_FIELDS] + [tr, tl]
+        out.append("    {" + ", ".join(str(v) for v in vals) + "},   // " + d["name"])
     out.append("};")
     names = ", ".join(f'"{d["name"]}"' for d in P)
     print("\n".join(out))

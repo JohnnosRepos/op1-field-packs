@@ -7,6 +7,7 @@
     "With Anchor Arp 9: split voices anchor and movement notes apart, accent squelches ratchets and jumps, and sweep opens the filter over Anchor Arp's loops.",
     "A ring modulator, pitch envelope, sample and hold and wavefolder in the voice.",
     "Stereo: pan plays mono in the middle; to the right a share of notes ping-pong across the field in steps, to the left a share land at random places; how far you turn sets the share (Anchor Arp's anchor notes stay in the middle).",
+    "Shift lock: tap shift to keep the knobs on split, sweep, accent and pan while you play; tap again to go back.",
     "Four sounds in a dragonfly folder of the sound list."
   ]}
 ]}
