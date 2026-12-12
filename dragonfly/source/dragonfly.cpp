@@ -429,8 +429,8 @@ static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool
     scene = mix(scene, shift_latched);
     if (all || pg.scene[pic] != scene) {
         if (pg.scene[pic ^ 1u] != scene) {   // the dragonfly glides a step each new scene (not again for the other picture)
-            st.fly_x += (u32)(((i32)st.fly_tx - (i32)st.fly_x) >> 2);
-            st.fly_y += (u32)(((i32)st.fly_ty - (i32)st.fly_y) >> 2);
+            st.fly_x += (u32)(((i32)st.fly_tx - (i32)st.fly_x + 1) >> 1);
+            st.fly_y += (u32)(((i32)st.fly_ty - (i32)st.fly_y + 1) >> 1);
         }
         const u32 t = tick * (u32)SCENE_MS;
         op1f_paint_box(c, 0, SCENE_TOP, SCREEN_W, WATER_TOP - SCENE_TOP, BLACK);
@@ -468,8 +468,9 @@ static void follow_notes(u32 ms) {
     const bool moving = (role & df::RLinked) ? (role & df::RMove) != 0 : pitch >= 60;
     // the dragonfly's height follows the pitch (high notes fly high) whichever note it is; a movement note sends it there
     const i32 y = df::clampi(166 - (((pitch - 24) * 1294) >> 10), HEAD_H + 12, 166);   // the whole height under the knobs
-    if (moving) { st.fly_tx = (u32)x; st.fly_ty = (u32)y; }
-    else { st.rip_x[st.rip_next] = (u32)x; st.rip_at[st.rip_next] = ms | 1u; st.rip_next = (st.rip_next + 1u) & 3u; st.fly_ty = (u32)y; }
+    // the dragonfly goes to every note, left and right as well as up and down; an anchor note also ripples the water
+    st.fly_tx = (u32)x; st.fly_ty = (u32)y;
+    if (!moving) { st.rip_x[st.rip_next] = (u32)x; st.rip_at[st.rip_next] = ms | 1u; st.rip_next = (st.rip_next + 1u) & 3u; }
 }
 
 extern "C" void dragonfly_frame(const Op1fFrame* now) OP1F_NAMED("dragonfly_frame");
