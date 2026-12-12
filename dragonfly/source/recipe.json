@@ -30,7 +30,7 @@
         "kind": "engine",
         "name": "dragonfly",
         "stereo": true,
-        "cycles": 32000,
+        "cycles": 40000,
         "voice_bytes": 128,
         "voice_align": 32,
         "render": "dragonfly_render",

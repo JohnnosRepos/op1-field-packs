@@ -36,4 +36,4 @@ c++ -std=gnu++11 -O2 -Wall -Wextra -Werror -o /tmp/df_test tests/render_test.cpp
 
 - Nothing divides by a variable with `/` or `%` (the pack links no runtime): `df::udiv` does it, and a division by 12 is a multiply. A loop of subtractions can compile to a division, so there are none.
 - `render` keeps everything of a note in its voice's 128 bytes, so Dragonfly may sound on extra sounds too.
-- The cost declared is 32,000 cycles a voice, an estimate: the unit's log (`engine: 'dragonfly' this period: ...`) gives the real peak, and the recipe's `cycles` should be that and a tenth more.
+- The cost declared is 40,000 cycles a voice, the most the base allows. The unit's log (`engine: 'dragonfly' this period: ...`) of 2026-12-12 gave 21,800 on average and a peak of 38,242 (0.1% of renders over 32,000), so peak and a tenth would be 42,000: the cap is what is declared.

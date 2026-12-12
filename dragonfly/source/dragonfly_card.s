@@ -49,7 +49,7 @@ op1f_card_dragonfly_ask_0:
     .fill 7, 1, 0
     .long 1
     .long dragonfly_shown
-    .long 32000
+    .long 40000
     .long 128
     .long 32
     .long dragonfly_render

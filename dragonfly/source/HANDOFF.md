@@ -22,8 +22,13 @@
 - The .pack now builds in this workspace (the Blackfin compiler built here is linked as open-field's toolchain), so
   packs can be built and checked here before going to the Mac.
 
+## Measured on the unit after the speed work (logs of 2026-12-12, 471,519 renders)
+- Sound: 21,800 cycles on average (was about 30,000), peak 38,242 (was 47,000 to 61,000), 472 renders over 32,000 (0.1%).
+- Declared cost set to 40,000 (the cap; peak and a tenth would be 42,000). Page frame call: 1.5 to 4.2 ms on average, 3.5 ms
+  at the least while the page is up, rare peaks of 12 to 34 ms (the page's first paint): still the next thing to trim.
+
 ## Next
-- On the unit: play the heavy presets (serene growl, acid fold, prophecy sync, sync lead, serene pluck, hyper pluck,
+- (done 2026-12-12, see above) On the unit: play the heavy presets (serene growl, acid fold, prophecy sync, sync lead, serene pluck, hyper pluck,
   patch cord bass, future pluck), save the logs from the open-field page in Chrome, and send them. Then set the recipe's
   `cycles` from them (peak and a tenth, at most 40,000) and check the page's frame time.
 - Left for later if needed: the filter is now most of the cost (about 100 cycles a sample with 4 poles, panned).
