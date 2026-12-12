@@ -1,6 +1,6 @@
 # dragonfly
 
-A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 80 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern growls, folds, supersaws, FM bells and true wavetable sounds. The blue knob picks the preset, and the other knobs tweak it from where it was made.
+A synth engine for arpeggios, made to pair with [Anchor Arp](../anchorarp/manual.md). Two oscillators (or three detuned saws, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass filter with its own envelope, and drive. There are 129 presets: classic analogue plucks, acid, 2600-style zaps and rings, Jupiter-style sweeps and brass, Berlin-school sequences, and modern growls, folds, supersaws, FM bells and true wavetable sounds. The blue knob picks the preset, and the other knobs tweak it from where it was made.
 
 ![Dragonfly's page: the four knobs drawn in the header (a filter curve, an LED ring), and a swamp where anchor notes ripple the water and movement notes send the dragonfly flitting](manual/page.png)
 
@@ -50,17 +50,28 @@ Without Anchor Arp 9 (or with notes you play yourself), split does nothing, hard
 
 ## Presets
 
-| Group | Presets |
+The presets are grouped by kind, and the page shows the kind and the era under the name (for example "pluck - classic"). The blue knob walks through one kind after another; within a kind it goes classic, then pioneers, then modern.
+
+| Kind | Presets, in the order the blue knob steps through them |
 | --- | --- |
-| Classic | jove pluck, june bass, one o one, acid line, fat mini, prophecy sync, obie brass, poly glass, chorus pluck, cs dream, stringer, hollow fifth, two six zap, sample hold, ring modular, patch cord bass, jove sweep, jove brass, jove cross mod, jove eight sync, ms twenty, sem swell, pro bass |
-| Pioneers | autobahnish, radio waves, pocket calc, oxygenic, equinox arp, mandarin seq, berlin school, midnight disco, lemon magic, blade brass, trans europe, kosmische, home computer, sweet dreamer, wave two |
-| Modern | supersaw, euphoria pluck, future pluck, synthwave, night drive, deep stab, techno rumble, fm bell, glass keys, wood mallet, chip square, chip twelve, tempo wobble, sync lead, dark minimal, afterglow, serene growl, serene pluck, table scan, reese drift, future bell, pigment bloom, harmonic drift, morph keys, crystal shimmer, rising zip, pump saw, fold bass, digital rain, nineties organ, trap bell, acid fold, vapor arp, hyper pluck, metal stab, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table, basic scan |
+| Bass | june bass, one o one, acid line, fat mini, patch cord bass, jove sweep, pro bass, moog sub, rubber bass, night drive, techno rumble, tempo wobble, dark minimal, reese drift, pump saw, fold bass, acid fold, fold scan bass, wobble table, sub pulse, grind bass, fm bass |
+| Lead | prophecy sync, obie brass, hollow fifth, jove eight sync, ms twenty, mono lead, sine lead, pocket calc, lemon magic, home computer, sweet dreamer, wave two, supersaw, synthwave, chip square, chip twelve, sync lead, screamer, wave lead, hoover |
+| Pluck | jove pluck, chorus pluck, harp pluck, pizzicato, string pluck, euphoria pluck, future pluck, deep stab, serene pluck, hyper pluck, metal stab, sync table, basic scan, kalimba, pop square, silk pluck |
+| Arp | retro arp, tick arp, autobahnish, equinox arp, mandarin seq, berlin school, midnight disco, trans europe, kosmische, italo arp, pulse arp, vapor arp, vowel arp, trance arp, bubble arp, gate arp, wave seq |
+| Pad | poly glass, cs dream, stringer, jove brass, sem swell, warm pad, string machine, oxygenic, blade brass, sweep pad, afterglow, table scan, pigment bloom, glass pad, vowel pad, evolve pad, dark drone |
+| Keys | tine piano, clav, wurly, harpsichord, farfisa, vibes, glass keys, morph keys, nineties organ, organ table, pipe organ, synth piano |
+| Bell | tubular, music box, fm bell, wood mallet, future bell, harmonic drift, crystal shimmer, trap bell, glass scan, gamelan, chime table |
+| Fx | two six zap, sample hold, ring modular, jove cross mod, laser zap, bubbles, alien, noise sweep, radio waves, serene growl, rising zip, digital rain, riser, robot voice |
 
 The names only hint at the instruments and artists they nod to.
 
+### Wavetable layers
+
+24 of the older presets now carry a quiet wavetable under their usual sound to thicken them: cs dream, stringer, sem swell, oxygenic, blade brass, afterglow, poly glass, warm pad, string machine, sweep pad, jove brass, pocket calc, chorus pluck, euphoria pluck, harp pluck, wurly, farfisa, glass keys, nineties organ, synth piano, sweet dreamer, obie brass, lemon magic, midnight disco. The layer adds harmonics the plain waves lack (vowels for the pads and strings, organ drawbars for the keys, glass and resonant tables for the plucks and brass), and each preset keeps its character and its loudness. Morph still works as before.
+
 ### Wavetable presets
 
-Wave two, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table and basic scan play wavetables. Each one is a row of eight single-cycle waves, and the sound moves smoothly along the row. Each preset reads one of eight rows:
+Wave two, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table, basic scan, wave seq, wave lead, glass pad, vowel pad, evolve pad, pipe organ, chime table and robot voice play wavetables. Each one is a row of eight single-cycle waves, and the sound moves smoothly along the row. Each preset reads one of eight rows:
 
 | Row | What it sweeps through |
 | --- | --- |

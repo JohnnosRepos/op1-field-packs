@@ -82,6 +82,26 @@
 - Simulator: wave presets 21,700..28,400 a block; the peak (33,758) is still hyper pluck's, unchanged.
 - Not heard on the unit yet. Weak morph: wave two (0.72); adjust its HAND entry if it sounds too subtle.
 
+## Step 4 done (2026-12-12): kinds, eras and 49 more presets [Sonnet]
+- Presets now 129, sorted by kind (bass, lead, pluck, arp, pad, keys, bell, fx) then era (classic, pioneers, modern);
+  the page shows "pluck - classic" under the name. `Preset.cat` is new; `group` is the era. The order of the old
+  presets changed (the user has no saves). tools/gen_presets.py holds the CAT table for the old ones; new ones say cat=.
+- New: bass 5, pluck 6, arp 8, lead 5, pad 7, keys 8, bell 4, fx 6. Eight use wave mode (wave seq, wave lead, glass pad,
+  vowel pad, evolve pad, pipe organ, chime table, robot voice). Wave two moved to place 22 (so MORPH has room below).
+- Levels: the test prints a "level a-> b" suggestion for every preset; only the NEW presets take it (the old ones were
+  tuned by ear and stay). Morph trims for old presets are as they were.
+- Simulator peak 33,741 (serene growl; grind bass was cut to a 2-pole filter, no fold, to stay under it).
+- Not heard on the unit yet. Weakest morphs: tempo wobble (0.63), kosmische (0.75), grind bass (0.79), pipe organ (0.80).
+
+## Wavetable layers (2026-12-12) [Sonnet]
+- Preset fields lb, lmix, lpos, lsemi: a wavetable layer (bank, share 0..100 with 0 = none, place, semitones above) added
+  to the buffer after the oscillators in every mode except wave. Phase in Voice.pl (took a spare word). Place = lpos +
+  slow wander (shared pwm phase) + the filter envelope's push (a quarter of the bank).
+- 24 older presets use it (LAYER in tools/gen_presets.py): pads, strings, keys, plucks, brass. Levels were re-set so the
+  middle is as loud as before (ratio 0.98..1.02); morph trims retuned for those only; chorus pluck's morph narrowed.
+- Cost: about +7,000 cycles a block for a layered preset (more than the 3,000..4,000 guessed). Peak 33,816 still
+  serene growl's; wurly 31,177 and lemon magic 30,848 are the heaviest layered ones. Unheard on the unit.
+
 ## The longer plan (agreed 2026-12-11)
 The model to use is marked on each step: switch this chat's model (model picker) to it; stay in this chat, as its
 workspace holds the Blackfin compiler and simulator built for the CPU measurements.

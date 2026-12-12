@@ -1,5 +1,5 @@
 {
-  "about": "Dragonfly: a synth engine made for arpeggios, and for Anchor Arp above all, in the unit's own list of engines (shift and T1 on a synth sound). Two oscillators (or three detuned saws, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators scanning 8 banks), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass with its own envelope and a drive, in whole numbers. The blue knob picks one of 80 presets, its number and name on the page; the other knobs tweak it from the middle: cutoff, resonance, morph, and with shift split, sweep, accent, pan (mono in the middle, ping-pong right of it, a random spread left of it). Stereo. With Anchor Arp 9 it reads the role of each of its notes and where its loop stands (anchorarp_link, a weak import). 128 bytes a voice, cleared by its reset. Four sounds of its own in a folder dragonfly. T1 shows its page, the base's blank page, painted in the OP-1's own style with a small swamp; text in Inter (SIL Open Font Licence). It changes no place of the firmware and needs the base.",
+  "about": "Dragonfly: a synth engine made for arpeggios, and for Anchor Arp above all, in the unit's own list of engines (shift and T1 on a synth sound). Two oscillators (or three detuned saws, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators scanning 8 banks), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a resonant low-pass with its own envelope and a drive, in whole numbers. The blue knob picks one of 129 presets, its number and name on the page; the other knobs tweak it from the middle: cutoff, resonance, morph, and with shift split, sweep, accent, pan (mono in the middle, ping-pong right of it, a random spread left of it). Stereo. With Anchor Arp 9 it reads the role of each of its notes and where its loop stands (anchorarp_link, a weak import). 128 bytes a voice, cleared by its reset. Four sounds of its own in a folder dragonfly. T1 shows its page, the base's blank page, painted in the OP-1's own style with a small swamp; text in Inter (SIL Open Font Licence). It changes no place of the firmware and needs the base.",
   "name": "dragonfly",
   "version": 1,
   "interface": 1,
@@ -40,7 +40,7 @@
           {
             "name": "preset",
             "low": 0,
-            "high": 79,
+            "high": 128,
             "start": 0
           },
           {

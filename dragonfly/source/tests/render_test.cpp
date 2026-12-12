@@ -115,7 +115,7 @@ int main(int argc, char** argv) {
                     kPresets[pi].name, rms, db, loud, peak, clipped, kPresets[pi].level, suggest, ok ? "" : "  <-- check");
         if (folder) {
             char path[4096];
-            std::snprintf(path, sizeof path, "%s/%02u %s.wav", folder, pi, kPresets[pi].name);
+            std::snprintf(path, sizeof path, "%.200s/%03u %.15s.wav", folder, pi, kPresets[pi].name);
             wav(path, outw);
         }
     }

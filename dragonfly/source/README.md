@@ -5,7 +5,7 @@ The source of `dragonfly.pack`, an open-field card pack (base level 10: a synth 
 | File | What it is |
 | --- | --- |
 | `synth.h` | The voice: oscillators, filter, envelopes, the knobs' meaning, Anchor Arp's roles. No unit code, so the host tests and the browser preview build it as it is. |
-| `presets.h`, `tools/gen_presets.py` | The 80 presets, written by the script (edit the script, then run it). |
+| `presets.h`, `tools/gen_presets.py` | The 129 presets, written by the script (edit the script, then run it). |
 | `wavetables.h`, `tools/gen_wavetables.py` | Wave mode's 8 banks of 8 frames at three band widths, written by the script. |
 | `tables.h`, `tools/gen_tables.py` | Note steps, filter words, sine, decays, the drive's curve. |
 | `aalink.h` | The link Anchor Arp 9 exports as `anchorarp_link`: each note's role and where the loop stands. Anchor Arp keeps the same file. |

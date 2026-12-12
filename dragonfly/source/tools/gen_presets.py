@@ -11,13 +11,17 @@ Fields (see synth.h, struct Preset): every field not given takes DEFAULT's value
   falling with the filter envelope. sh: a random cutoff each note (sample and hold). fold: the wavefolder.
 """
 
-FIELDS = ["group", "mode", "w1", "w2", "semi2", "det2", "mix2", "sub", "noise", "pw", "pwm", "cut", "res", "env",
+FIELDS = ["group", "cat", "mode", "w1", "w2", "semi2", "det2", "mix2", "sub", "noise", "pw", "pwm", "cut", "res", "env",
           "fdec", "key", "poles", "drive", "adec", "asus", "wob", "wrate", "fmr", "fmi", "split", "sweep",
-          "accent", "level", "penv", "sh", "fold"]
-DEFAULT = dict(group="classic", mode="analog", w1="saw", w2="saw", semi2=0, det2=0, mix2=0, sub=0, noise=0, pw=50,
+          "accent", "level", "penv", "sh", "fold", "lb", "lmix", "lpos", "lsemi"]
+DEFAULT = dict(group="classic", cat=None, mode="analog", w1="saw", w2="saw", semi2=0, det2=0, mix2=0, sub=0, noise=0, pw=50,
                pwm=0, cut=80, res=20, env=36, fdec=45, key=50, poles=4, drive=0, adec=60, asus=40, wob=0, wrate=4,
-               fmr=1, fmi=0, colour="detune", split=40, sweep=20, accent=40, level=60, penv=0, sh=0, fold=0)
+               fmr=1, fmi=0, colour="detune", split=40, sweep=20, accent=40, level=60, penv=0, sh=0, fold=0, lb="basic", lmix=0, lpos=40, lsemi=0)
+CATS = ["bass", "lead", "pluck", "arp", "pad", "keys", "bell", "fx"]
 ENUMS = {
+    "lb": {"basic": "BBasic", "vowel": "BVowel", "reso": "BReso", "organ": "BOrgan", "digital": "BDigital",
+           "sync": "BSync", "fold": "BFold", "glass": "BGlass"},
+    "cat": {n: "C" + n.capitalize() for n in CATS},
     "group": {"classic": "GClassic", "pioneers": "GPioneer", "modern": "GModern"},
     "mode": {"analog": "MAnalog", "super": "MSuper", "fm": "MFm", "sync": "MSync", "ring": "MRing", "wave": "MWave"},
     # wave mode: w1 names a bank of the wavetables (tools/gen_wavetables.py)
@@ -53,13 +57,13 @@ p("fat mini", w2="saw", semi2=-12, det2=8, mix2=50, cut=64, res=30, env=40, fdec
 p("prophecy sync", mode="sync", semi2=12, det2=24, mix2=0, cut=104, res=15, env=20, fdec=45, adec=60, asus=50,
   colour="sync", drive=15, level=29)
 p("obie brass", w2="saw", det2=15, mix2=50, cut=66, res=10, env=40, fdec=50, poles=2, adec=65, asus=55, drive=20,
-  split=30, level=30)
+  split=30, level=32)
 p("poly glass", w1="sqr", w2="saw", mix2=40, pw=30, pwm=40, cut=88, res=20, env=24, fdec=55, adec=70, asus=30,
-  colour="width", level=33)
+  colour="width", level=35)
 p("chorus pluck", w1="sqr", pw=40, pwm=50, cut=76, res=30, env=36, fdec=36, adec=40, asus=10, colour="width",
-  level=48)
+  level=58)
 p("cs dream", w2="saw", det2=20, mix2=50, cut=78, res=15, env=18, fdec=70, adec=85, asus=70, poles=2, sweep=30,
-  level=24)
+  level=25)
 p("stringer", w1="sqr", w2="saw", semi2=12, mix2=40, pw=45, pwm=60, cut=84, res=5, env=10, fdec=70, poles=2,
   adec=90, asus=80, colour="width", split=20, sweep=30, level=27)
 p("hollow fifth", w1="sqr", w2="sqr", semi2=7, mix2=40, pw=35, cut=74, res=35, env=34, fdec=42, adec=50, asus=20,
@@ -77,7 +81,7 @@ p("patch cord bass", w1="saw", w2="sqr", semi2=-12, mix2=40, sub=40, cut=58, res
 p("jove sweep", w2="saw", det2=18, mix2=50, cut=62, res=40, env=40, fdec=70, adec=80, asus=60, sweep=60, poles=4,
   level=23)
 p("jove brass", w2="saw", det2=10, mix2=50, cut=66, res=10, env=32, fdec=55, poles=2, adec=70, asus=60, drive=10,
-  level=30)
+  level=32)
 p("jove cross mod", mode="fm", fmr=2, fmi=25, cut=84, res=30, env=30, fdec=45, adec=55, asus=20, colour="fm",
   level=27)
 p("jove eight sync", mode="sync", semi2=7, det2=18, mix2=30, cut=96, res=25, env=24, fdec=40, adec=50, asus=30,
@@ -86,7 +90,7 @@ p("jove eight sync", mode="sync", semi2=7, det2=18, mix2=30, cut=96, res=25, env
 p("ms twenty", w1="saw", cut=66, res=82, env=40, fdec=42, poles=2, drive=60, adec=60, asus=40, colour="drive",
   accent=70, level=20)
 p("sem swell", w1="saw", w2="sqr", det2=8, mix2=40, cut=72, res=50, env=26, fdec=60, poles=2, adec=75, asus=60,
-  sweep=40, level=24)
+  sweep=40, level=29)
 p("pro bass", w1="sqr", w2="saw", mix2=50, sub=50, pw=40, cut=56, res=30, env=50, fdec=30, adec=45, asus=30,
   key=30, colour="width", split=60, level=28)
 
@@ -98,7 +102,7 @@ p("radio waves", group="pioneers", w1="tri", w2="sine", semi2=12, mix2=30, cut=1
 p("pocket calc", group="pioneers", w1="sqr", pw=20, cut=100, res=0, env=10, adec=42, asus=10, key=100,
   colour="width", split=20, level=65)
 p("oxygenic", group="pioneers", w1="saw", w2="sqr", det2=18, mix2=40, pwm=40, cut=74, res=35, env=30, fdec=60,
-  adec=70, asus=50, sweep=50, level=29)
+  adec=70, asus=50, sweep=50, level=30)
 p("equinox arp", group="pioneers", w1="sqr", pw=25, pwm=50, cut=80, res=40, env=36, fdec=40, adec=45, asus=20,
   colour="width", sweep=40, level=47)
 p("mandarin seq", group="pioneers", w1="saw", sub=30, cut=60, res=55, env=50, fdec=42, adec=55, asus=30, sweep=70,
@@ -106,11 +110,11 @@ p("mandarin seq", group="pioneers", w1="saw", sub=30, cut=60, res=55, env=50, fd
 p("berlin school", group="pioneers", w2="saw", semi2=-12, det2=6, mix2=50, cut=58, res=60, env=48, fdec=45,
   adec=60, asus=30, sweep=80, split=50, level=31)
 p("midnight disco", group="pioneers", w1="saw", sub=40, cut=66, res=35, env=40, fdec=30, adec=45, asus=30, split=70,
-  accent=30, level=23)
+  accent=30, level=25)
 p("lemon magic", group="pioneers", w1="sqr", w2="tri", semi2=12, mix2=30, cut=96, res=10, env=20, fdec=30, adec=30,
-  asus=10, colour="width", level=65)
+  asus=10, colour="width", level=66)
 p("blade brass", group="pioneers", w2="saw", det2=20, mix2=50, cut=70, res=10, env=30, fdec=60, poles=2, adec=80,
-  asus=70, sweep=30, level=26)
+  asus=70, sweep=30, level=29)
 p("trans europe", group="pioneers", w1="sqr", w2="sqr", semi2=-12, mix2=35, pw=50, cut=78, res=25, env=28, fdec=34,
   adec=40, asus=15, key=80, colour="width", split=40, level=59)
 
@@ -124,7 +128,7 @@ p("sweet dreamer", group="pioneers", w1="saw", w2="sqr", semi2=12, mix2=30, sub=
 p("supersaw", group="modern", mode="super", det2=40, sub=20, cut=86, res=15, env=30, fdec=42, adec=50, asus=40,
   colour="spread", split=30, sweep=40, level=41)
 p("euphoria pluck", group="modern", mode="super", det2=30, cut=70, res=20, env=50, fdec=34, adec=38, asus=0,
-  colour="spread", split=30, level=86)
+  colour="spread", split=30, level=87)
 p("future pluck", group="modern", w1="saw", w2="sqr", semi2=12, mix2=40, cut=68, res=10, env=56, fdec=30, adec=34,
   asus=0, drive=20, level=66)
 p("synthwave", group="modern", w2="saw", det2=14, mix2=50, pwm=20, cut=72, res=30, env=36, fdec=50, adec=60, asus=50,
@@ -152,7 +156,7 @@ p("sync lead", group="modern", mode="sync", semi2=19, det2=12, cut=90, res=20, e
 p("dark minimal", group="modern", w1="sqr", pw=40, sub=30, cut=50, res=70, env=30, fdec=30, adec=40, asus=10,
   colour="width", accent=60, level=27)
 p("afterglow", group="modern", mode="super", det2=20, cut=66, res=10, env=20, fdec=80, adec=90, asus=80, sweep=60,
-  colour="spread", level=26)
+  colour="spread", level=27)
 
 
 # modern, the wavetable and morphing soft synths: folds, growls, scans and shimmer
@@ -198,7 +202,7 @@ p("metal stab", group="modern", mode="ring", w1="saw", w2="sine", semi2=13, mix2
 
 # ---- wave mode: a wavetable oscillator (and a second on the same bank) scanned by the envelope, a slow wander or the
 # wobble. pw is the place in the bank (0..100), fmi how far the filter envelope pushes it on, pwm its wander.
-p("wave two", group="pioneers", mode="wave", w1="reso", pw=8, fmi=55, cut=100, res=20, env=16, fdec=42, adec=50,
+p("wave two", group="pioneers", mode="wave", w1="reso", pw=22, fmi=55, cut=100, res=20, env=16, fdec=42, adec=50,
   asus=30, level=53)
 p("vowel arp", group="modern", mode="wave", w1="vowel", pw=20, pwm=45, det2=8, mix2=40, cut=104, res=10, env=10,
   fdec=45, adec=55, asus=30, poles=2, level=78)
@@ -214,6 +218,66 @@ p("wobble table", group="modern", mode="wave", w1="digital", pw=25, wob=60, wrat
   res=30, env=10, adec=100, asus=100, level=18)
 p("basic scan", group="modern", mode="wave", w1="basic", pw=45, fmi=35, det2=10, mix2=50, cut=80, res=25, env=36,
   fdec=40, adec=45, asus=20, level=73)
+
+# ---- step 4: more of every kind (the category shows on the page with the era: "pluck - classic"); level=40 until the
+# test's suggestion is folded in
+# bass
+p("moog sub", cat="bass", w1="tri", sub=60, cut=56, res=15, env=24, fdec=40, key=20, poles=4, adec=70, asus=70, split=50, level=18)
+p("rubber bass", cat="bass", w1="sqr", pw=35, pwm=25, sub=30, cut=58, res=45, env=40, fdec=34, drive=20, adec=60, asus=40, colour="width", split=50, level=32)
+p("sub pulse", cat="bass", group="modern", w1="sqr", pw=28, sub=70, cut=54, res=25, env=16, fdec=36, adec=65, asus=60, colour="width", level=22)
+p("grind bass", cat="bass", group="modern", mode="super", det2=22, sub=40, drive=60, poles=2, cut=60, res=35, env=30, fdec=38, adec=70, asus=60, colour="drive", split=40, level=19)
+p("fm bass", cat="bass", group="modern", mode="fm", fmr=0, fmi=45, sub=30, cut=76, res=10, env=14, fdec=40, adec=60, asus=40, poles=2, colour="fm", split=50, level=26)
+# pluck
+p("harp pluck", cat="pluck", w1="tri", w2="sine", semi2=12, mix2=35, cut=92, res=5, env=22, fdec=40, adec=48, asus=0, poles=2, level=55)
+p("pizzicato", cat="pluck", w1="sqr", pw=24, cut=84, res=15, env=34, fdec=30, adec=36, asus=0, colour="width", level=71)
+p("string pluck", cat="pluck", w2="saw", det2=14, mix2=50, cut=74, res=18, env=40, fdec=36, adec=44, asus=6, drive=10, level=74)
+p("kalimba", cat="pluck", group="modern", mode="fm", fmr=4, fmi=22, cut=112, res=0, env=0, adec=44, asus=0, poles=2, colour="fm", level=44)
+p("pop square", cat="pluck", group="modern", w1="sqr", pw=18, penv=7, cut=88, res=20, env=30, fdec=28, adec=32, asus=0, colour="width", level=94)
+p("silk pluck", cat="pluck", group="modern", mode="super", det2=16, w2="sine", semi2=12, mix2=25, cut=78, res=10, env=34, fdec=32, adec=40, asus=0, colour="spread", level=68)
+# arp
+p("trance arp", cat="arp", group="modern", mode="super", det2=26, cut=72, res=25, env=40, fdec=34, adec=42, asus=10, sweep=60, colour="spread", accent=60, level=72)
+p("italo arp", cat="arp", group="pioneers", w2="sqr", semi2=-12, mix2=40, pw=40, pwm=30, cut=76, res=22, env=34, fdec=36, adec=48, asus=14, colour="width", level=56)
+p("pulse arp", cat="arp", group="pioneers", w1="sqr", pw=30, pwm=50, cut=82, res=30, env=30, fdec=34, adec=40, asus=8, colour="width", level=65)
+p("bubble arp", cat="arp", group="modern", mode="fm", fmr=2, fmi=30, sh=45, cut=100, res=10, env=12, fdec=30, adec=36, asus=0, poles=2, colour="fm", level=57)
+p("retro arp", cat="arp", group="classic", w2="saw", det2=10, mix2=40, sub=20, cut=68, res=35, env=44, fdec=32, adec=40, asus=10, drive=15, level=64)
+p("gate arp", cat="arp", group="modern", w1="sqr", pw=50, sh=20, cut=90, res=20, env=20, fdec=24, adec=30, asus=0, accent=70, colour="drive", level=63)
+p("wave seq", cat="arp", group="modern", mode="wave", w1="digital", pw=30, pwm=40, fmi=40, cut=96, res=15, env=14, fdec=30, adec=36, asus=0, sweep=50, level=107)
+p("tick arp", cat="arp", group="classic", w1="tri", cut=96, res=10, env=26, fdec=24, adec=26, asus=0, poles=2, level=84)
+# lead
+p("mono lead", cat="lead", group="classic", w1="saw", w2="sqr", mix2=40, det2=6, pw=40, cut=80, res=25, env=22, fdec=50, adec=100, asus=100, drive=20, colour="detune", level=24)
+p("screamer", cat="lead", group="modern", mode="sync", semi2=7, det2=30, cut=110, res=15, env=14, fdec=55, adec=100, asus=100, drive=30, colour="sync", level=17)
+p("sine lead", cat="lead", group="classic", w1="sine", w2="tri", semi2=12, mix2=18, fold=20, drive=15, cut=120, res=0, env=0, adec=100, asus=100, poles=2, colour="detune", level=14)
+p("wave lead", cat="lead", group="modern", mode="wave", w1="reso", pw=30, pwm=30, fmi=30, det2=8, mix2=40, cut=108, res=15, env=14, fdec=50, adec=100, asus=100, level=35)
+p("hoover", cat="lead", group="modern", mode="super", det2=40, penv=-12, drive=40, cut=82, res=20, env=14, fdec=60, adec=100, asus=100, colour="spread", level=21)
+# pad
+p("warm pad", cat="pad", group="classic", mode="super", det2=14, cut=64, res=8, env=14, fdec=70, poles=2, adec=92, asus=90, sweep=40, colour="spread", level=31)
+p("string machine", cat="pad", group="classic", w2="saw", det2=18, mix2=50, pwm=40, cut=72, res=5, env=0, poles=2, adec=100, asus=100, wob=15, wrate=0, colour="detune", level=26)
+p("glass pad", cat="pad", group="modern", mode="wave", w1="glass", pw=35, pwm=60, fmi=15, det2=10, mix2=40, cut=112, res=0, env=0, poles=2, adec=100, asus=100, level=33)
+p("vowel pad", cat="pad", group="modern", mode="wave", w1="vowel", pw=50, pwm=60, det2=10, mix2=45, cut=110, res=0, env=0, poles=2, adec=100, asus=100, level=51)
+p("evolve pad", cat="pad", group="modern", mode="wave", w1="reso", pw=40, pwm=70, wob=40, wrate=0, det2=12, mix2=40, cut=98, res=10, env=0, poles=2, adec=100, asus=100, level=39)
+p("dark drone", cat="pad", group="modern", mode="super", det2=10, sub=50, noise=6, cut=50, res=25, env=6, fdec=80, poles=4, adec=100, asus=100, wob=25, wrate=0, colour="spread", level=21)
+p("sweep pad", cat="pad", group="pioneers", w2="saw", det2=12, mix2=50, cut=56, res=40, env=40, fdec=78, adec=95, asus=85, sweep=70, level=31)
+# keys
+p("tine piano", cat="keys", group="classic", mode="fm", fmr=3, fmi=24, cut=104, res=0, env=0, adec=66, asus=8, poles=2, colour="fm", level=31)
+p("clav", cat="keys", group="classic", w1="sqr", pw=18, cut=86, res=25, env=36, fdec=30, adec=44, asus=12, colour="width", level=70)
+p("wurly", cat="keys", group="classic", mode="fm", fmr=1, fmi=20, drive=30, cut=96, res=0, env=0, adec=70, asus=10, poles=2, colour="fm", level=24)
+p("pipe organ", cat="keys", group="modern", mode="wave", w1="organ", pw=70, pwm=10, det2=4, mix2=30, semi2=12, cut=122, res=0, env=0, adec=100, asus=100, poles=2, split=20, level=31)
+p("harpsichord", cat="keys", group="classic", w1="saw", w2="sqr", mix2=50, semi2=12, pw=30, cut=90, res=12, env=34, fdec=24, adec=38, asus=0, level=85)
+p("farfisa", cat="keys", group="classic", w1="sqr", w2="sqr", semi2=12, mix2=40, pw=50, pwm=20, cut=96, res=8, env=0, poles=2, adec=100, asus=100, colour="width", level=28)
+p("synth piano", cat="keys", group="modern", w1="saw", w2="tri", semi2=12, det2=6, mix2=30, cut=84, res=8, env=44, fdec=46, adec=68, asus=10, poles=2, level=43)
+p("vibes", cat="keys", group="classic", mode="fm", fmr=4, fmi=14, cut=118, res=0, env=0, adec=72, asus=0, poles=2, wob=20, wrate=2, colour="fm", level=28)
+# bell
+p("tubular", cat="bell", group="classic", mode="ring", w1="sine", w2="sine", semi2=14, mix2=45, cut=112, res=0, env=0, adec=78, asus=0, poles=2, level=30)
+p("music box", cat="bell", group="classic", w1="sine", w2="tri", semi2=24, mix2=35, cut=124, res=0, env=0, adec=58, asus=0, poles=2, level=35)
+p("gamelan", cat="bell", group="modern", mode="fm", fmr=7, fmi=32, cut=116, res=0, env=0, adec=70, asus=0, poles=2, colour="fm", level=30)
+p("chime table", cat="bell", group="modern", mode="wave", w1="glass", pw=45, fmi=25, semi2=12, mix2=30, cut=124, res=0, env=0, adec=62, asus=0, poles=2, level=57)
+# fx
+p("laser zap", cat="fx", group="classic", w1="saw", penv=-36, cut=100, res=40, env=30, fdec=30, adec=34, asus=0, drive=20, level=38)
+p("riser", cat="fx", group="modern", mode="super", det2=30, noise=10, cut=50, res=50, env=60, fdec=90, adec=90, asus=80, sweep=95, colour="spread", level=25)
+p("bubbles", cat="fx", group="classic", mode="fm", fmr=0, fmi=36, penv=12, sh=40, cut=100, res=10, env=0, adec=36, asus=0, poles=2, colour="fm", level=55)
+p("alien", cat="fx", group="classic", mode="ring", w1="saw", w2="sine", semi2=17, mix2=70, sh=60, cut=100, res=30, env=20, fdec=40, adec=50, asus=0, level=66)
+p("noise sweep", cat="fx", group="classic", w1="saw", noise=60, cut=46, res=70, env=60, fdec=70, adec=75, asus=20, drive=15, level=29)
+p("robot voice", cat="fx", group="modern", mode="wave", w1="vowel", pw=70, pwm=70, wob=50, wrate=4, cut=116, res=0, env=0, adec=70, asus=40, poles=2, level=51)
 
 # ---- MORPH: one knob moving several settings together, set for each preset (a Yamaha Super Knob). MORPH_FIELDS are the
 # changes at the knob's far right (the far left is the mirror image: darker, softer, tighter): cutoff and envelope
@@ -236,7 +300,7 @@ HAND = {
     "sweet dreamer": dict(det=40, cut=8, env=14, fdec=20, drive=30, fold=25),
     "patch cord bass": dict(cut=10, env=18, fdec=20, drive=45, sub=30, det=35),
     "ms twenty": dict(drive=60, env=16, cut=8, fdec=20, fold=25),
-    "chorus pluck": dict(pw=35, fold=45, drive=30, env=8, fdec=14, adec=16, cut=3),
+    "chorus pluck": dict(pw=28, fold=45, drive=30, env=8, fdec=9, adec=10, cut=3),
     "poly glass": dict(pw=35, det=35, cut=8, env=16, fdec=25, adec=20, drive=30),   # thin glass to a thick, pushed chord
     "ring modular": dict(det=40, fold=55, drive=40, cut=10, env=14, adec=25),      # a soft ring to a folded clang
     "pro bass": dict(cut=10, env=18, fdec=22, drive=50, sub=30, det=35, pw=30),    # a round thump to a growling bass
@@ -245,15 +309,75 @@ HAND = {
     "chip square": dict(pw=35, adec=15),
     "chip twelve": dict(pw=30, adec=15),
     # wave mode: morph's pw moves the place in the bank, its fmi the envelope's push along it
-    "wave two": dict(pw=70, fmi=40, env=12, fdec=16, drive=20),
+    "wave two": dict(pw=60, fmi=50, env=12, fdec=16, drive=20),
     "vowel arp": dict(pw=60, det=30, cut=4),
     "glass scan": dict(pw=60, fmi=30, adec=20),
     "sync table": dict(pw=50, fmi=25, drive=30, env=8),
     "fold scan bass": dict(pw=55, fmi=30, drive=30, sub=20),
     "organ table": dict(pw=50, det=30, drive=20),
     "wobble table": dict(pw=50, wob=40, drive=30),
+    "sub pulse": dict(pw=30, drive=40, fold=30, cut=8, env=14, fdec=18),
+    "italo arp": dict(pw=30, det=30, fold=25, drive=20, cut=4, adec=14),
+    "synth piano": dict(fold=30, drive=25, det=35, env=10, fdec=16, adec=18, cut=4),
+    "farfisa": dict(pw=35, det=30, drive=30, fold=20, cut=4),
+    "sine lead": dict(fold=45, drive=25, det=30, cut=4),
+    "pizzicato": dict(pw=15, adec=20, fdec=14, cut=3, fold=25, drive=20),
+    "pop square": dict(pw=12, adec=18, fold=30, drive=20, fdec=12),
+    "tick arp": dict(adec=14, fdec=12, fold=30, drive=15, cut=3),
+    "pulse arp": dict(pw=12, adec=16, fdec=14, fold=30, drive=20),
+    "clav": dict(pw=12, adec=20, fdec=14, fold=30, drive=20, env=8),
+    "harp pluck": dict(fold=30, adec=20, env=10, cut=4, drive=15),
+    "music box": dict(fold=35, adec=18, det=30, drive=15),
+    "tubular": dict(det=40, fold=40, drive=20, adec=16, cut=4),
+    "wave seq": dict(pw=50, fmi=30, adec=14),
+    "wave lead": dict(pw=50, det=30, drive=20),
+    "glass pad": dict(pw=40, det=30, fdec=10),
+    "vowel pad": dict(pw=40, det=30),
+    "evolve pad": dict(pw=45, wob=30, det=30),
+    "pipe organ": dict(pw=35, det=40, drive=30, cut=4),
+    "chime table": dict(pw=40, fmi=25, adec=16),
+    "robot voice": dict(pw=25, wob=30, drive=25),
     "basic scan": dict(pw=50, fmi=30, adec=20, fdec=14, det=30),
 }
+
+
+# ---- a wavetable layer under the old sounds, to thicken them (not in wave mode): bank, share 0..100, place 0..100, and
+# semitones above the note. They keep their character; the layer adds harmonics the plain waves lack.
+LAYER = {
+    "cs dream": ("vowel", 22, 40, 0), "stringer": ("vowel", 22, 55, 0), "sem swell": ("organ", 22, 30, 0),
+    "oxygenic": ("glass", 22, 35, 12), "blade brass": ("reso", 26, 30, 0), "afterglow": ("glass", 22, 40, 12),
+    "poly glass": ("glass", 28, 30, 12), "warm pad": ("organ", 20, 35, 0), "string machine": ("vowel", 24, 60, 0),
+    "sweep pad": ("reso", 24, 25, 0), "jove brass": ("reso", 22, 35, 0),
+    "pocket calc": ("digital", 24, 20, 0), "chorus pluck": ("basic", 26, 55, 0), "euphoria pluck": ("glass", 24, 25, 12),
+    "harp pluck": ("glass", 20, 30, 12),
+    "wurly": ("organ", 18, 20, 0), "farfisa": ("organ", 20, 55, 12), "glass keys": ("glass", 20, 30, 12),
+    "nineties organ": ("organ", 22, 60, 12), "synth piano": ("reso", 20, 15, 0),
+    "sweet dreamer": ("vowel", 24, 45, 0), "obie brass": ("reso", 22, 30, 0), "lemon magic": ("vowel", 22, 30, 0),
+    "midnight disco": ("basic", 20, 40, 0),
+}
+for _n, (_b, _m, _pos, _st) in LAYER.items():
+    _d = [x for x in P if x["name"] == _n]
+    assert len(_d) == 1 and _d[0]["mode"] != "wave", _n
+    _d[0].update(lb=_b, lmix=_m, lpos=_pos, lsemi=_st)
+
+CAT = {
+    "bass": "june bass,one o one,acid line,fat mini,patch cord bass,pro bass,night drive,techno rumble,tempo wobble,dark minimal,reese drift,fold bass,acid fold,fold scan bass,jove sweep,wobble table,pump saw",
+    "lead": "prophecy sync,obie brass,hollow fifth,jove eight sync,ms twenty,sweet dreamer,supersaw,synthwave,chip square,chip twelve,sync lead,wave two,lemon magic,home computer,pocket calc",
+    "pluck": "jove pluck,chorus pluck,euphoria pluck,future pluck,deep stab,serene pluck,hyper pluck,metal stab,sync table,basic scan",
+    "arp": "autobahnish,equinox arp,mandarin seq,berlin school,vapor arp,vowel arp,kosmische,trans europe,midnight disco",
+    "pad": "cs dream,stringer,jove brass,sem swell,oxygenic,blade brass,afterglow,table scan,pigment bloom,poly glass",
+    "keys": "nineties organ,morph keys,organ table,glass keys",
+    "bell": "fm bell,wood mallet,future bell,trap bell,harmonic drift,glass scan,crystal shimmer",
+    "fx": "two six zap,sample hold,radio waves,rising zip,digital rain,ring modular,jove cross mod,serene growl",
+}
+for _c, _names in CAT.items():
+    for _n in _names.split(","):
+        _d = [x for x in P if x["name"] == _n]
+        assert len(_d) == 1, _n
+        _d[0]["cat"] = _c
+assert all(x["cat"] for x in P), [x["name"] for x in P if not x["cat"]]
+_ERA = ["classic", "pioneers", "modern"]
+P.sort(key=lambda x: (CATS.index(x["cat"]), _ERA.index(x["group"])))   # a stable sort: the written order within each
 
 
 def morph_of(d):

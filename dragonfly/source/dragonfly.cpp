@@ -7,7 +7,7 @@
 //   T1 shows its page in the OP-1's own style: one header row with the four knobs' names in their colours and their
 //   values large, the preset's name, and a small swamp: anchor notes ripple the water, movement notes send the
 //   dragonfly flitting.
-//   The knobs: blue picks a preset (80, in three groups: classic, pioneers, modern), shown by number in the header and
+//   The knobs: blue picks a preset (129, in eight kinds: bass, lead, pluck, arp, pad, keys, bell, fx; each of an era: classic, pioneers, modern), shown by number in the header and
 //   by name below it; picking one puts every other knob back in the middle, where it plays the preset as made. Second:
 //   cutoff, third: resonance, red: morph (one knob moving several settings at once, as each preset has it set: from
 //   darker, softer and tighter on the left to brighter, harder and wider on the right). With shift: split, sweep, accent, pan (mono in the middle; right of it ping-pong,
@@ -191,6 +191,7 @@ static const unsigned BLACK = C(0x000000), WHITE = C(0xffffff), GREY = C(0x8c8c8
 static const unsigned KNOB[4] = {C(0x72a2cc), C(0xcaa87e), C(0xdcdcd4), C(0xe8203c)};
 static const char* const TITLES[8] = {"PRESET", "CUTOFF", "RESONANCE", "MORPH", "SPLIT", "SWEEP", "ACCENT", "PAN"};
 static const char* const GROUPS[df::GGroups] = {"classic", "pioneers", "modern"};
+static const char* const CATS[df::CCats] = {"bass", "lead", "pluck", "arp", "pad", "keys", "bell", "fx"};
 enum { HEAD_H = 62, WATER_TOP = 192, SCREEN_W = 480, SCREEN_H = 224 };
 
 static struct {
@@ -339,7 +340,14 @@ static void header(void* c, u32 where, bool shift, const df::Preset& p, u32 cur)
         switch (slot) {
             case df::PPreset:     // the preset's name where a number would be, its group under it
                 gfx::text_centre(c, aa::kInter13, mid, 38, p.name, WHITE);
-                gfx::text_centre(c, aa::kInter10, mid, 54, GROUPS[p.group], GREY);
+                {   // "pluck - classic": what kind of sound, and from which era
+                    char tag[24]; u32 n = 0;
+                    for (const char* t = CATS[p.cat]; *t; ++t) tag[n++] = *t;
+                    tag[n++] = ' '; tag[n++] = '-'; tag[n++] = ' ';
+                    for (const char* t = GROUPS[p.group]; *t; ++t) tag[n++] = *t;
+                    tag[n] = 0;
+                    gfx::text_centre(c, aa::kInter10, mid, 54, tag, GREY);
+                }
                 continue;
             case df::PCutoff: {   // the curve's corner moves with the cutoff: 24 to 130 semitones over 80 pixels
                 curve(c, mid, mid - 40 + df::clampi((((sh.cut8 >> 8) - 24) * 3092) >> 12, 0, 80), 0, col);

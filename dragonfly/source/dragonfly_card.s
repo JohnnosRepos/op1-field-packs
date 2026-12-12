@@ -58,7 +58,7 @@ op1f_card_dragonfly_ask_0:
     .ascii "preset"
     .fill 10, 1, 0
     .long 0
-    .long 79
+    .long 128
     .long 0
     .ascii "cutoff"
     .fill 10, 1, 0

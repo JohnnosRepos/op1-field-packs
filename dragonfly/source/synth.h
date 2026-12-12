@@ -31,12 +31,14 @@ enum Mode { MAnalog = 0, MSuper, MFm, MSync, MRing, MWave };
 enum Bank { BBasic = 0, BVowel, BReso, BOrgan, BDigital, BSync, BFold, BGlass };
 enum Wave { WSaw = 0, WSqr, WTri, WSine };
 enum Group { GClassic = 0, GPioneer, GModern, GGroups };
+// what kind of sound a preset is, shown on the page with its era; the blue knob walks through them in this order
+enum Category { CBass = 0, CLead, CPluck, CArp, CPad, CKeys, CBell, CFx, CCats };
 // A note's role, as Anchor Arp tells it (bits of its link), or 0 for a note it did not play.
 enum { RLinked = 1, RMove = 2, RRepeat = 4, RRatchet = 8, RJump = 16 };
 
 struct Preset {
     char name[16];
-    u8 group, mode, w1, w2;
+    u8 group, cat, mode, w1, w2;
     i8 semi2;        // osc 2 in semitones (sync: the slave's start above the master)
     u8 det2;         // osc 2 detune in cents (super: the spread; sync: how far the envelope sweeps the slave, semitones)
     u8 mix2;         // osc 2's share, 0..100
@@ -55,6 +57,7 @@ struct Preset {
     i8 penv;         // the pitch envelope: semitones at the note's start, falling with the filter envelope
     u8 sh;           // sample and hold: a random cutoff for each note, 0..100 (+-36 semitones at 100)
     u8 fold;         // the wavefolder before the filter, 0..100
+    u8 lb, lmix, lpos; i8 lsemi;   // a wavetable layer under the sound (not in wave mode): bank, share 0..100 (0: none), place 0..100, semitones above
 };
 
 // What the MORPH knob does to a preset, at its far right (the far left is the mirror image): see tools/gen_presets.py.
@@ -194,7 +197,8 @@ struct Voice {
     u32 released;              // the key went up since the note began: the unit's release has it
     i32 shoff;                 // this note's sample-and-hold cutoff, semitones Q8
     i32 side;                  // this note's place in the field, -32767 left .. 32767 right (0 centre)
-    u32 spare[4];
+    u32 pl;                    // the wavetable layer's phase
+    u32 spare[3];
 };
 enum { VOICE_BYTES = 128 };
 static_assert(sizeof(Voice) <= VOICE_BYTES, "a voice fits its memory");
@@ -458,7 +462,7 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
         v.fenv = 32767; v.aenv = 32767;
         v.vel = (i32)(velocity >> 16); if (v.vel < 2048) v.vel = 2048;
         v.role = role;
-        if (v.released || v.amp < 3000) { v.p1 = 0; v.flip = 0; v.atk = 0; }   // a new note, not a legato one: the same
+        if (v.released || v.amp < 3000) { v.p1 = 0; v.pl = 0; v.flip = 0; v.atk = 0; }   // a new note, not a legato one: the same
         v.released = 0;                                                         // start every time, ramped in
         v.lfo = 0;
         v.rng = v.rng * 1664525u + 1013904223u;
@@ -532,6 +536,11 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
     const i32 fmk = s.fmi * 1669;                                            // depth: 0..8 radians at 100
     // every gain into the filter carries its input scale (22000 / 32768): no multiply for it sample by sample
     enum { IN = 22000 };
+    // the wavetable layer (the normal modes only): its step an octave or so above the note, its gain, its place
+    const bool layer = p.lmix && p.mode != MWave;
+    u32 pl = v.pl, sl = 0;
+    i32 gl_ = 0;
+    if (layer) { sl = shift_step(o.s1, (i32)p.lsemi * 256); gl_ = (((i32)p.lmix * 327) * IN) >> 15; }
     const i32 g2r = (i32)p.mix2 * 327, g1r = 32767 - g2r;
     const i32 g1 = (g1r * IN) >> 15, g2 = (g2r * IN) >> 15;
     const i32 gsub = (((sub * 327 * 3) >> 2) * IN) >> 15, gnoise = ((i32)p.noise * 200 * IN) >> 15;
@@ -603,6 +612,12 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
             }
             default: osc_pick(p.w1, w2, buf, o); break;
         }
+        if (layer) {   // a quiet wavetable under the sound: its place wanders a little and the filter envelope pushes it on
+            const i32 lq = p.lpos * 327 + (tri(v.pwm) >> 3) + (((v.fenv >> 1) * 8192) >> 14);
+            i32 ml, sgl = 0;
+            const short* fl = wt_frame(p.lb, lq, sl, ml);
+            wt_loop<true, false>(buf, pl, sl, fl, ml, gl_, sgl);
+        }
         if (s.fold) { if (gnoise) pre_loop<true, true>(buf, fgain, gnoise, rng); else pre_loop<true, false>(buf, fgain, gnoise, rng); }
         else if (gnoise) pre_loop<false, true>(buf, fgain, gnoise, rng);
 
@@ -615,7 +630,7 @@ inline void render(Voice& v, const i32* values, u32 step, u32 velocity, u32 even
         tail_pick(four, s.drive != 0, mono, buf, out + 2u * sb * (u32)SUB, t);
         amp = target; atk = atk1;
     }
-    v.p1 = o.p1; v.p2 = o.p2; v.p3 = o.p3; v.p4 = o.p4; v.flip = o.flip; v.rng = rng;
+    v.p1 = o.p1; v.p2 = o.p2; v.p3 = o.p3; v.p4 = o.p4; v.pl = pl; v.flip = o.flip; v.rng = rng;
     v.lo1 = t.lo1; v.bd1 = t.bd1; v.lo2 = t.lo2; v.bd2 = t.bd2;
     v.amp = amp; v.atk = atk;
 }

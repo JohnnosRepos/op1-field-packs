@@ -5,12 +5,13 @@
       "date": "2026-12-10",
       "items": [
         "First release: Dragonfly, a synth engine for arpeggios in the unit's list of engines.",
-        "80 presets in three groups: classic, pioneers and modern, with 2600 and Jupiter-style classics and modern sounds, wavetables among them. The blue knob steps through them; the page shows the preset's number and name.",
+        "129 presets in eight kinds (bass, lead, pluck, arp, pad, keys, bell, fx) and three eras (classic, pioneers, modern), with 2600 and Jupiter-style classics and modern sounds, wavetables among them. The blue knob steps through them; the page shows the preset's name with its kind and era.",
         "Cutoff, resonance and morph tweak a preset from the middle; with shift, split, sweep, accent and pan. Morph moves several settings at once, set for each preset.",
         "The page draws the knobs like hardware (a filter curve, an LED ring, a marker on a line) with the preset's name in the header; the dragonfly flies at the height of the note it follows, and its wings change colour with morph.",
         "With Anchor Arp 9: split voices anchor and movement notes apart, accent squelches ratchets and jumps, and sweep opens the filter over Anchor Arp's loops.",
         "A ring modulator, pitch envelope, sample and hold and wavefolder in the voice.",
-        "Wave mode: wavetable oscillators reading eight rows of eight waves (basic, vowel, reso, organ, digital, sync, fold, glass), swept by morph, by each note's envelope, a slow wander or the tempo wobble. Eight new presets use it, making 80: wave two, vowel arp, glass scan, sync table, fold scan bass, organ table, wobble table, basic scan.",
+        "Wave mode: wavetable oscillators reading eight rows of eight waves (basic, vowel, reso, organ, digital, sync, fold, glass), swept by morph, by each note's envelope, a slow wander or the tempo wobble. Sixteen presets use it.",
+        "Wavetable layers: 24 of the older presets (pads, strings, keys, plucks, brass) carry a quiet wavetable under their usual sound to thicken them.",
         "Stereo: pan plays mono in the middle; to the right a share of notes ping-pong across the field in steps, to the left a share land at random places; how far you turn sets the share (Anchor Arp's anchor notes stay in the middle).",
         "Shift lock: tap shift to keep the knobs on split, sweep, accent and pan while you play; tap again to go back.",
         "Four sounds in a dragonfly folder of the sound list."
