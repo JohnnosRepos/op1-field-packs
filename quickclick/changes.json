@@ -1,6 +1,15 @@
 {
   "changes": [
     {
+      "version": 3,
+      "date": "2026-12-15",
+      "items": [
+        "A short, quiet tick accents beat one of every bar, and of the tape's loop each time it comes round, at the metronome's level.",
+        "The tick follows the metronome's sound, picked with the red knob's click on the tempo screen.",
+        "The notice shows the pack's version."
+      ]
+    },
+    {
       "version": 2,
       "date": "2026-12-12",
       "items": [

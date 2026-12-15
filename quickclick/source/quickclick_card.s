@@ -7,19 +7,21 @@
  * of them a name stands for; 0 for each the pack has not.
  * Level 2 (module/build_m2_card.h): behind those three, the function a key or a knob is offered to.
  * Level 3 (module/build_m3_card.h): behind it, the pack's list of folders and how many it holds; the list follows the card.
- * Level 4: behind them, the pack's list of asks and how many it holds; level 4 defines no kind of ask yet, so both are 0.
+ * Level 4: behind them, the pack's list of asks and how many it holds. Level 6 (module/build_r4_card.h): an ask is
+ * a sequencer, the notes heard, a sound stage, working memory or pictures that take a place; the list follows the
+ * card, each ask's table follows the list, and the list of names of an ask of places follows its table.
  */
 .section .rodata
 .balign 4
 .global op1f_card_quickclick_level
 .type op1f_card_quickclick_level, STT_OBJECT
 op1f_card_quickclick_level:
-    .long op1f_level_4
+    .long op1f_level_6
 .size op1f_card_quickclick_level, .-op1f_card_quickclick_level
 .global op1f_card_quickclick
 .type op1f_card_quickclick, STT_OBJECT
 op1f_card_quickclick:
-    .long 0x44524143, 64, 4, 2
+    .long 0x44524143, 64, 6, 3
     .ascii "quickclick"
     .fill 6, 1, 0
     .long quickclick_frame
@@ -28,6 +30,24 @@ op1f_card_quickclick:
     .long quickclick_input
     .long 0
     .long 0
-    .long 0
-    .long 0
+    .long op1f_card_quickclick_asks
+    .long 1
 .size op1f_card_quickclick, .-op1f_card_quickclick
+.global op1f_card_quickclick_asks
+.type op1f_card_quickclick_asks, STT_OBJECT
+op1f_card_quickclick_asks:
+    .long 3, 44, op1f_card_quickclick_ask_0
+.size op1f_card_quickclick_asks, .-op1f_card_quickclick_asks
+.global op1f_card_quickclick_ask_0
+.type op1f_card_quickclick_ask_0, STT_OBJECT
+op1f_card_quickclick_ask_0:
+    .long 44
+    .ascii "accent"
+    .fill 10, 1, 0
+    .long 0
+    .long 0
+    .long 3
+    .long 12000
+    .long 0
+    .long quickclick_accent
+.size op1f_card_quickclick_ask_0, .-op1f_card_quickclick_ask_0
