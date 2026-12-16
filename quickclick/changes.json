@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 4,
+      "date": "2026-12-16",
+      "items": [
+        "The on/off notice now hides itself on pages that keep their picture, such as Anchor Arp and Dragonfly."
+      ]
+    },
+    {
       "version": 3,
       "date": "2026-12-15",
       "items": [

@@ -242,7 +242,7 @@ static void rounded(void* canvas, int x, int y, int w, int h, unsigned colour) {
     }
 }
 // The pack's version, shown dim at the right of every notice so it can be read on the unit (the recipe's version).
-static const char VERSION_TEXT[] = "v3";
+static const char VERSION_TEXT[] = "v4";
 static const unsigned DIM = OP1F_COLOUR(0x60, 0x62, 0x5c);
 static void notice(void* canvas, const char* t, unsigned colour) {
     const int tw = text_width(t), vw = text_width(VERSION_TEXT);
@@ -271,17 +271,35 @@ static int kind_of(u32 t) {
 
 static const char* text_for(u32 on) { return on ? "metronome on" : "metronome off"; }
 
+// ---- showing and clearing the notice. A pack page may hold its picture (base 33: Anchor Arp, Dragonfly): the firmware
+// then draws nothing under the notice, and what was painted stays. When the notice goes, or changes width, the base is
+// told that a part changed (op1f_show, on a byte of this pack's own that stands for a part): it then draws the next
+// three frames whole, and the page paints itself again as it is now. Nothing from under the notice is kept and put
+// back: the header under it changes while it shows (shift let go), and a kept copy would be stale.
+enum { PART_BYTES = 0x60 };
+static unsigned char part[PART_BYTES];
+static struct { u32 up, on, turn; } shown;
+static void redraw_whole() { shown.turn ^= 1u; op1f_show(part, (int)shown.turn); }
+static void show_notice(const Op1fFrame* now) {
+    const bool show = now->screen != (u32)SCREEN_TEMPO && (int)(state.until - now->ms) > 0;
+    const u32 on = last_on;
+    if (shown.up && (!show || shown.on != on)) redraw_whole();
+    shown.up = show ? 1u : 0u; shown.on = on;
+    if (!show || now->canvas == 0) return;
+    notice(now->canvas, text_for(on), on ? ORANGE : LIGHT_GREY);
+}
+
 extern "C" void quickclick_frame(const Op1fFrame* now) OP1F_NAMED("quickclick_frame");
 extern "C" void quickclick_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!state.said_start) {
         state.said_start = 1;
-        op1f_log(3, LOG_FILE, 1, tempo() ? "quickclick v3: ready, shift + metronome switches the metronome"
+        op1f_log(3, LOG_FILE, 1, tempo() ? "quickclick v4: ready, shift + metronome switches the metronome"
                                          : "quickclick: the tempo settings are not where OS 1.7.3 keeps them yet");
     }
     { const u32 t = tempo(); accent_level = t ? (u32)number(t + METRONOME + 0x10) : 0u;
       const int k = t ? kind_of(t) : -1; accent_kind = k > 0 ? 1u : 0u;
-      if (t && !state.said_kind) { state.said_kind = 1; op1f_log(3, LOG_FILE, 4, "quickclick v3: the metronome's sound %s", k < 0 ? "not found at +0x88, the first sound's tick" : k ? "is the second" : "is the first"); } }
+      if (t && !state.said_kind) { state.said_kind = 1; op1f_log(3, LOG_FILE, 4, "quickclick v4: the metronome's sound %s", k < 0 ? "not found at +0x88, the first sound's tick" : k ? "is the second" : "is the first"); } }
     const u32 n = switches;
     if (n != state.seen) {
         state.seen = n;
@@ -293,8 +311,5 @@ extern "C" void quickclick_frame(const Op1fFrame* now) {
         state.refusals_seen = r;
         op1f_log(2, LOG_FILE, 3, "quickclick: the tempo settings were not as expected, nothing switched (%u since the start)", r);
     }
-    if (now->canvas == 0 || now->screen == (u32)SCREEN_TEMPO) return;
-    if ((int)(state.until - now->ms) <= 0) return;
-    const u32 on = last_on;
-    notice(now->canvas, text_for(on), on ? ORANGE : LIGHT_GREY);
+    show_notice(now);
 }
