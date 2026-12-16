@@ -1,0 +1,66 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-copypaste",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The three places where the pack Copy Paste changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "It has the form of profiles/op1f-1.7.3.json, which says what each field means. tools/table_build.py writes the pack's table, copypaste_table.s, from this file."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8f00ace6",
+   "length": 8,
+   "sum": "0xb50e732e",
+   "group": "copypaste",
+   "name": "In the job that drops what the tape has lifted onto its tracks: the tag of a new undo step, the chunks the drop needs (its range's chunks times the lifted tracks), and the call that begins the step."
+  },
+  {
+   "address": "0x8f00b258",
+   "length": 8,
+   "sum": "0x5e910afb",
+   "group": "copypaste",
+   "name": "In the job of the tape's lift-all: the tag of a new undo step, no chunks, and the call that begins the step."
+  },
+  {
+   "address": "0x8f00ac32",
+   "length": 8,
+   "sum": "0x3e2411bf",
+   "group": "copypaste",
+   "name": "In the job that drops what the tape has lifted onto one track (the drop key's): the last step of the chunks the drop's range spans, the tag of a new undo step, and the call that begins the step."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "mine/copypaste/copypaste_table.s",
+   "part": "copypaste",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8f00ace6",
+     "form": "call",
+     "target": "op1f_cp_drop_begin",
+     "does": "Works out the same two numbers and begins the undo step, or, inside Copy Paste's own work after its first job, only makes room for the drop, which then joins the step begun."
+    },
+    {
+     "address": "0x8f00b258",
+     "form": "call",
+     "target": "op1f_cp_lift_begin",
+     "does": "Begins the undo step, or, inside Copy Paste's own work after its first job, lets the lift join the step begun."
+    },
+    {
+     "address": "0x8f00ac32",
+     "form": "call",
+     "target": "op1f_cp_track_begin",
+     "does": "Works out the same two numbers and begins the undo step, or, inside Copy Paste's own work after its first job, lets the drop join the step begun."
+    }
+   ]
+  }
+ ]
+}

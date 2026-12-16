@@ -1,0 +1,40 @@
+{
+  "about": "Copy+Paste 1: copy and paste on the tape screen with the unit's own lift and drop. Tape + lift copies the clip under the playhead on the selected track (with shift, the loop on every track), as the unit's own lift picks them, touching nothing. Tape + drop (held, the red knob for how many copies; let go to paste) pastes the copies at the playhead (at the loop's end when it stands inside the copy), inserted: what follows on the tracks pasted onto moves later, clip by clip; with shift, mixed onto what lies there, as the unit's shift + drop. A one-track copy goes onto the selected track. Each clip of the copy is the unit's own drop with its red bar, so the copy is split as the original. A paste is one step of the unit's undo: the pack changes three places of OS 1.7.3 (profile.json), where the lift-all, drop and one-track drop jobs begin their undo step, so that inside its own work only the first job begins one. It calls thirteen functions of OS 1.7.3 (the lift-all and drop posts, the clipboard's busy test, the clip test and list, the undo steps, the system's wait) on the key thread, after checking a CRC-32 of each against OS 1.7.3's; where they differ it does nothing. A listening stage reads the tempo, to say lengths in bars. Text in Inter (SIL Open Font Licence).",
+  "name": "copy+paste",
+  "version": 1,
+  "interface": 1,
+  "build": "build_copypaste",
+  "sources": [
+    "mine/copypaste/copypaste.cpp",
+    "mine/copypaste/copypaste_hook.s",
+    "mine/copypaste/copypaste_card.s",
+    "mine/copypaste/copypaste_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 6,
+    "frame": "copypaste_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "copypaste_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "stage",
+        "name": "tempo",
+        "point": "master_out",
+        "cycles": 2000,
+        "listens": true,
+        "memory": null,
+        "process": "copypaste_stage"
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

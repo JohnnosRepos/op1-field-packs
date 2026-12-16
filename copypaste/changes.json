@@ -1,0 +1,15 @@
+{
+  "changes": [
+    {
+      "version": 1,
+      "date": "2026-12-16",
+      "items": [
+        "Tape + lift copies the clip under the playhead on the selected track; with shift, the loop on every track. The tape is left as it was.",
+        "Tape + drop pastes at the playhead and pushes later audio on the tracks pasted onto. Shift + drop mixes it in instead.",
+        "Hold drop and turn the red knob for 1 to 32 copies, shown in a centre box. Let go to paste.",
+        "Each paste is one undo step, and undo puts the playhead back where it was.",
+        "With 8 tracks, pastes on tracks 5 to 8 undo in one step once 8 tracks 22 is out."
+      ]
+    }
+  ]
+}
