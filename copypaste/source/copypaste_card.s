@@ -21,7 +21,7 @@ op1f_card_copy_paste_level:
 .global op1f_card_copy_paste
 .type op1f_card_copy_paste, STT_OBJECT
 op1f_card_copy_paste:
-    .long 0x44524143, 64, 6, 1
+    .long 0x44524143, 64, 6, 2
     .ascii "copy+paste"
     .fill 6, 1, 0
     .long copypaste_frame

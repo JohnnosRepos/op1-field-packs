@@ -136,6 +136,8 @@ static u32 h_next_clip(u32 after, u32 k) {
 }
 static u32 steps, dirty;
 static int t8 = 0, t8_join = 0;   // 8 tracks 22 stood in for: present, and its join state
+static u32 asides, aside_what;   // tape automation stood in for: its op1f_tape_auto_draw asked
+extern "C" unsigned op1f_tape_auto_draw(unsigned what, unsigned) { ++asides; aside_what = what; return what; }
 extern "C" int op1f_undo_join(int on) { if (!t8) return 0; t8_join = on ? 1 : 0; return 1; }
 static void h_undo_begin(i32 need, i32) {
     if (free_now < need) free_now = need;   // makes the room

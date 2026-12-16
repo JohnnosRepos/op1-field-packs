@@ -283,6 +283,15 @@ static void directed() {
     for (int i = 0; i < 16; ++i) frame();
     undo_once(); for (int i = 0; i < 16; ++i) frame(); CHECK(tape.place == p1);
     undo_once(); for (int i = 0; i < 16; ++i) frame(); CHECK(tape.place == p1);   // the second undo: the unit's alone
+    // tape automation asked to leave its held view out while a box of ours is up, and not otherwise
+    {   static unsigned char dummy;
+        auto canvas_frame = [](){ Op1fFrame f; std::memset(&f, 0, sizeof f); f.bytes = 40; f.ms = frame_ms; f.mode = 2; f.frame = 7; f.canvas = &dummy; copypaste_frame(&f); };
+        random_tape(4); track[0].assign(100, 1); add_clip(0, 0, 100); tape.place = 0;
+        copied_until = 0; msg = 0; asides = 0; canvas_frame(); CHECK(asides == 0);
+        tape_lift(false); asides = 0; canvas_frame(); CHECK(asides == 1 && aside_what == 1u);   // the copied box
+        frame_ms += 2000; asides = 0; canvas_frame(); CHECK(asides == 0);          // gone
+        key(KEY_TAPE, OP1F_DOWN); key(KEY_DROP, OP1F_DOWN); canvas_frame(); CHECK(asides == 1);   // the count box
+        key(KEY_DROP, OP1F_UP); key(KEY_TAPE, OP1F_UP); frame(); }
     // a stock edit after the paste (not ours): the playhead is left alone
     random_tape(4); track[0].assign(100, 1); add_clip(0, 0, 100);
     tape.place = 0; tape_lift(false); tape.place = 300; tape_drop(); places_set = 0;

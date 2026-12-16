@@ -44,6 +44,8 @@ A message with an orange or red dot at the foot of the tape screen says why, for
 
 ## Good to know
 
+- With tape automation, its level view steps aside while the count or copied box is up.
+
 - Each copy is the unit's own drop with its red bar, so a copy keeps the original's clips and gaps.
 - Copying the loop splits a clip that runs across the loop's in or out, as the unit's own lift does.
 - The copy is the audio as it lies on the tape: no mixer, no master effect.

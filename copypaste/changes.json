@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 2,
+      "date": "2026-12-16",
+      "items": [
+        "With tape automation, its level view steps aside while the copy count or the copied box is on screen."
+      ]
+    },
+    {
       "version": 1,
       "date": "2026-12-16",
       "items": [

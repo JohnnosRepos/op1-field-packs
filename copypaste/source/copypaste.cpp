@@ -28,8 +28,8 @@ extern "C" const unsigned op1f_ext_api OP1F_NAMED("op1f_ext_api") __attribute__(
 extern "C" const Op1fCard op1f_card_copy_paste OP1F_NAMED("op1f_card_copy_paste");
 #define CARD (&op1f_card_copy_paste)
 
-static const char VERSION_SHOWN[] = "1";
-enum { VERSION = 1 };
+static const char VERSION_SHOWN[] = "2";
+enum { VERSION = 2 };
 enum { FRAME_LEVEL_4 = 40, INPUT_LEVEL_4 = 40, MODE_TAPE = 2 };
 // The keys, as the firmware counts them. Lift 10 and drop 11: the tape screen's own key handler takes them by these
 // numbers (its switch on the key's number, OS 1.7.3).
@@ -305,6 +305,17 @@ extern "C" int __attribute__((weak)) op1f_undo_join(int on) asm("op1f_undo_join"
 #else
 extern "C" int op1f_undo_join(int on);   // the test stands in for 8 tracks
 #endif
+// tape automation (14 or later) paints its level view over the tape screen half a second into a hold of the tape key,
+// after every pack has drawn. While a box of ours is up, ours asks it to leave that view out for the frame (its
+// op1f_tape_auto_draw, OP1F_TAPE_AUTO_PAGE: its marks, knobs and sound go on as before). Our file's name sorts before
+// "tape automation.pack", so the asking comes before its paint. Weak: without tape automation its address is 0.
+#ifndef CP_HOST_TEST
+extern "C" unsigned __attribute__((weak)) op1f_tape_auto_draw(unsigned what, unsigned frame) asm("op1f_tape_auto_draw");
+#else
+extern "C" unsigned op1f_tape_auto_draw(unsigned what, unsigned frame);   // the test stands in for tape automation
+#endif
+enum { TAPE_AUTO_PAGE = 1 };
+static void tape_auto_aside(u32 frame) { if (&op1f_tape_auto_draw) op1f_tape_auto_draw((unsigned)TAPE_AUTO_PAGE, (unsigned)frame); }
 static volatile u32 join_8;
 static void merge_start() {
     merge_begun = 0; merge_joined = 0; merge_split = 0; hook_calls = 0;
@@ -873,7 +884,7 @@ extern "C" void copypaste_frame(const Op1fFrame* now) {
 #endif
     undo_check();
     report();
-    if (now->canvas && drop_held && now->mode == (u32)MODE_TAPE) paint_count(now->canvas, drop_copies, drop_mix != 0u);
-    else if (now->canvas && copied_until && now->mode == (u32)MODE_TAPE && (i32)(copied_until - now->ms) > 0) paint_copied(now->canvas, copied_text);
+    if (now->canvas && drop_held && now->mode == (u32)MODE_TAPE) { tape_auto_aside(now->frame); paint_count(now->canvas, drop_copies, drop_mix != 0u); }
+    else if (now->canvas && copied_until && now->mode == (u32)MODE_TAPE && (i32)(copied_until - now->ms) > 0) { tape_auto_aside(now->frame); paint_copied(now->canvas, copied_text); }
     else if (now->canvas && msg && now->mode == (u32)MODE_TAPE && (i32)(msg_until - now->ms) > 0) paint_note(now->canvas);
 }
