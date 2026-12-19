@@ -10,6 +10,8 @@ An arpeggiator in two layers, for synth sounds. Hold a chord and Anchor Arp play
 
 What changed since Anchor Arp V1.0. Settings saved by V1.0 load as they were, and open in simple mode.
 
+> **Prefer V1.0?** It's still available: download [anchorarp.pack V1.0](https://raw.githubusercontent.com/JohnnosRepos/op1-field-packs/595546397acf6efa0d0481509a2c97f13f196f07/anchorarp/anchorarp.pack) and read [its manual](https://github.com/JohnnosRepos/op1-field-packs/blob/595546397acf6efa0d0481509a2c97f13f196f07/anchorarp/manual.md). In disk mode, copy it into the unit's `packs` folder in place of `anchorarp.pack`, then restart. It replaces V2.0, since both have the same name, and starts from its own defaults, not your V2.0 settings. The install page always offers the latest version, so updating there brings V2.0 back.
+
 - MORPH on MAIN's orange knob: calm to wild in one turn, tuned per preset, with its own view that flashes each note on a stave.
 - Simple and advanced modes (MAIN, shift + click ochre). Simple keeps hidden settings; a * on PRESET shows them, and its click puts them back.
 - Pages renamed MAIN, BASS, MELODY, VARIATION and AUTOMAGIC; VARIATION adds roll, climb, accent, wander, groove and stack; CHORD HITS on MAIN.
