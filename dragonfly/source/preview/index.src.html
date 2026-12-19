@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragonfly preview</title>
+<meta name="claude:search" content="A playable browser preview of Dragonfly, an arpeggio synth engine for the OP-1 Field that pairs with the Anchor Arp sequencer. Turn four coloured knobs with a shift row, step through 72 presets, play a touch keyboard or run a built-in anchor-and-movement arpeggio. Looks like a small grey synth panel with a black screen showing a swamp, reeds and a dragonfly.">
+<style>
+/* VOICE: a small instrument on the desk, quiet and exact.
+   IDEA: the OP-1 Field itself: aluminium panel, black OLED screen, four coloured knobs.
+   PICTURE: the screen, as Dragonfly's T1 page will look, with the swamp scene reacting to notes.
+   COLOUR and TYPE: aluminium grey and black glass; the knobs' blue, tan, white, red; Inter.
+   LAYOUT: screen and knobs as one panel up top, the arp and keyboard under it, notes last. */
+:root{color-scheme:light dark;--bg:light-dark(#d9dbdc,#17191b);--panel:light-dark(#eceeee,#26292c);--ink:light-dark(#141516,#e9eaeb);--mute:light-dark(#5d6266,#9aa0a5);--line:light-dark(#c3c6c8,#3a3e42);--k1:#3d7fd0;--k2:#b8925f;--k3:#d8d8d2;--k4:#e8203c;--hi:#ff6a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 4px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.dev{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.4vw,22px);box-shadow:0 1px 0 #fff4 inset,0 18px 40px -24px #0006}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,2vw,22px);align-items:center}
+.screen{background:#000;border-radius:10px;aspect-ratio:480/224;width:100%;display:block;touch-action:none}
+.knobs{display:grid;grid-template-columns:repeat(2,74px);gap:14px 16px}
+.kn{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.knob{width:62px;height:62px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;outline:none;box-shadow:0 3px 0 #0003,0 0 0 4px var(--panel),0 0 0 5px var(--line)}
+.knob:focus-visible{box-shadow:0 0 0 4px var(--panel),0 0 0 7px var(--hi)}
+.knob i{position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#0008;transform-origin:2px 25px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#1d2023);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.go{background:var(--hi);border-color:var(--hi);color:#fff;font-weight:600}
+.sel{min-height:44px;font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#1d2023);color:var(--ink);padding:0 10px}
+label.t{font-size:13px;color:var(--mute);display:grid;gap:2px}
+input[type=range]{width:130px;accent-color:var(--hi)}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.knobs{grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center}}
+</style>
+<div class="wrap">
+  <h1>Dragonfly</h1>
+  <p class="sub">An arpeggio synth engine for the OP-1 Field, made to pair with Anchor Arp. This page runs the engine's own code, so what you hear is what the unit will play.</p>
+
+  <div class="dev">
+    <div class="top">
+      <canvas class="screen" id="scr" width="960" height="448" aria-label="Dragonfly's page"></canvas>
+      <div class="knobs" id="knobs"></div>
+    </div>
+    <div class="row">
+      <button class="btn go" id="start">Start sound</button>
+      <button class="btn" id="shift" aria-pressed="false">Shift</button>
+      <button class="btn" id="prev" aria-label="Previous preset">&#8592;</button>
+      <button class="btn" id="next" aria-label="Next preset">&#8594;</button>
+      <button class="btn" id="centre">Back to the preset</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.arp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;margin-top:14px}
+.keys{position:relative;height:150px;margin-top:16px;user-select:none;touch-action:none}
+.keys b{position:absolute;top:0;height:100%;border:1px solid var(--line);border-radius:0 0 8px 8px;background:light-dark(#fff,#e9e9e6)}
+.keys b.k{height:60%;background:#1b1c1e;border-color:#000;z-index:1}
+.keys b.on{background:var(--k1)}
+h2{font-size:22px;margin:28px 0 4px;line-height:1.2}
+.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+</style>
+<div class="wrap" style="padding-top:0">
+  <h2>Anchor Arp, as it will play Dragonfly</h2>
+  <p class="note">A stand-in for Anchor Arp: sparse anchor notes on the chord's root and a movement arpeggio between, with seeded ratchets and octave jumps. With the link on, Dragonfly hears which note is which.</p>
+  <div class="arp">
+    <button class="btn" id="arp" aria-pressed="false">Arp: stopped</button>
+    <button class="btn" id="link" aria-pressed="true">Link: on</button>
+    <label class="t">Chord<select class="sel" id="chord"></select></label>
+    <label class="t">Tempo <span id="bpmv">120</span> bpm<input type="range" id="bpm" min="70" max="170" value="120"></label>
+    <label class="t">Rate<select class="sel" id="rate"><option value="4">1/16</option><option value="2">1/8</option><option value="3">1/8 triplet</option></select></label>
+    <label class="t">Volume<input type="range" id="vol" min="0" max="100" value="70"></label>
+  </div>
+  <div class="keys" id="keys" aria-label="Keyboard"></div>
+  <p class="note">Play the keys here or on your computer (A W S E D F T G Y H U J K O L P). Click or tap a knob, then use the arrow keys; drag up or down to turn it; double-tap to put it back to the preset.</p>
+</div>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;margin-top:6px}
+.notes p{margin:4px 0 0;max-width:60ch}.notes h3{margin:0;font-size:17px}
+</style>
+<div class="wrap" style="padding-top:0">
+  <h2>What the knobs do</h2>
+  <div class="notes">
+    <div><h3>Preset · Tone · Snap · Colour</h3><p>Preset steps through the presets, shown by number and name on the screen. The other knobs start in the middle, which is the preset as it was made. Tone moves the cutoff and Snap the filter envelope. Colour changes with the preset: detune, pulse width, FM depth, sync, spread, wobble, drive or fold.</p></div>
+    <div><h3>Shift: Split · Sweep · Accent · Level</h3><p>Split makes anchor notes rounder and longer and movement notes brighter and shorter. Sweep opens the filter over four loops of Anchor Arp and closes it over the next four. Accent puts a squelch on ratchets and octave jumps.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">Preview only: the unit's own envelope, effects and LFOs aren't here, and the tempo wobble and sweep follow this page's clock.</p>
+</div>
+
+<script type="text/plain" id="hostsrc">
+// The host: six voices of the wasm engine, a stand-in for the unit's envelope, and the Anchor Arp stand-in.
+class Host {
+  constructor(ex, mem, rate) {
+    this.ex = ex; this.mem = mem; this.rate = rate;
+    this.values = new Int32Array(mem.buffer, ex.df_values(), 8);
+    this.out = new Int32Array(mem.buffer, ex.df_out(), 128);
+    this.voices = []; for (let i = 0; i < 6; i++) this.voices.push({note: -1, gate: 0, env: 0, ev: 4, role: 0, vel: 100, age: 0, by: ''});
+    this.buf = new Float32Array(256); this.have = 0; this.pos = 0; this.ratio = 88200 / rate; this.fir = [0, 0, 0];
+    this.bpm = 120; this.vol = 0.7; this.link = true; this.arpOn = false; this.chord = [48, 51, 55, 58]; this.rateDiv = 4;
+    this.clock = 0; this.stepLeft = 0; this.step = 0; this.loops = 0; this.pending = []; this.seed = 7; this.msgs = [];
+    this.t = 0; this.held = new Set();
+  }
+  period() { return Math.round(60 / this.bpm / 96 * 44100 * 262144) >>> 0; }
+  noteOn(note, vel, role, by) {
+    let v = this.voices.find(x => x.note === note && x.gate && x.by === by);
+    if (!v) v = this.voices.find(x => x.env <= 0.0001);
+    if (!v) { v = this.voices.reduce((a, b) => (a.age < b.age ? a : b)); }
+    v.note = note; v.gate = 1; v.ev |= 1; v.role = role; v.vel = vel; v.age = this.t++; v.by = by;
+    this.msgs.push({t: 'note', note, role, by});
+  }
+  noteOff(note, by) { for (const v of this.voices) if (v.note === note && v.gate && v.by === by) { v.gate = 0; v.ev |= 2; } }
+  // a seeded hash: the same variation every loop, as Anchor Arp's seed
+  dice(pos, k) { let h = (this.seed * 2654435761 + pos * 40503 + k * 9973) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return h >>> 0; }
+  arpStep() {
+    const s = this.step, ch = this.chord.slice().sort((a, b) => a - b), anchors = [0, 6, 10];
+    const fpstep = 88200 * 60 / this.bpm / this.rateDiv;
+    const L = fpstep;
+    if (anchors.includes(s)) {
+      const root = ch[0] - 12 + ((s === 10 && (this.loops & 1)) ? 12 : 0);
+      this.pending.push({at: 0, on: true, note: root, vel: 100, role: 1}, {at: Math.round(L * 1.6), on: false, note: root});
+    } else {
+      let i = (s * 2 + (this.loops >> 1)) % (ch.length + 1);
+      let note = i === ch.length ? ch[0] + 12 : ch[i];
+      let role = 1 | 2;
+      const r = this.dice(s, 1) % 100;
+      if (r < 10) return;                                  // a muted step
+      if (this.dice(s, 2) % 100 < 18) { note += 12; role |= 16; }
+      const reps = this.dice(s, 3) % 100 < 16 ? (this.dice(s, 4) & 1 ? 3 : 2) : 1;
+      if (reps > 1) role |= 8;
+      const part = L / reps;
+      for (let j = 0; j < reps; j++) {
+        const rl = role | (j ? 4 : 0), vel = j ? 70 : 87;
+        this.pending.push({at: Math.round(j * part), on: true, note, vel, role: rl}, {at: Math.round(j * part + part * 0.6), on: false, note});
+      }
+    }
+  }
+  sweep() { // a triangle over eight loops: four up, four down
+    const per = 16, ph = ((this.loops & 7) * per + this.step + (1 - this.stepLeft / (88200 * 60 / this.bpm / this.rateDiv))) / (8 * per);
+    const tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+    return Math.max(0, Math.min(32767, Math.round(tri * 32767)));
+  }
+  block() { // 128 frames at 88.2 kHz into this.buf
+    if (this.arpOn) {
+      for (const p of this.pending) p.at -= 128;
+      this.stepLeft -= 128;
+      while (this.stepLeft <= 0) {
+        this.stepLeft += 88200 * 60 / this.bpm / this.rateDiv;
+        this.step++; if (this.step >= 16) { this.step = 0; this.loops = (this.loops + 1) & 7; }
+        this.msgs.push({t: 'step', step: this.step, loops: this.loops});
+        const base = this.stepLeft - 88200 * 60 / this.bpm / this.rateDiv;
+        const n0 = this.pending.length; this.arpStep();
+        for (let i = n0; i < this.pending.length; i++) this.pending[i].at += Math.round(base);
+      }
+      this.pending.sort((a, b) => a.at - b.at);
+      while (this.pending.length && this.pending[0].at < 0) {
+        const p = this.pending.shift();
+        if (p.on) { this.noteOff(p.note, 'arp'); this.noteOn(p.note, p.vel, this.link ? p.role : 0, 'arp'); } else this.noteOff(p.note, 'arp');
+      }
+    }
+    const per = this.period(), sw = this.link ? this.sweep() : 0;
+    const acc = new Float32Array(128);
+    for (let vi = 0; vi < 6; vi++) {
+      const v = this.voices[vi];
+      if (v.note < 0) continue;
+      if (!v.gate && v.env <= 0.0001 && !(v.ev & 1)) { v.ev = 0; continue; }
+      this.ex.df_render(vi, this.ex.df_note_step(v.note), (v.vel << 24) >>> 0, v.ev, per, v.role, sw);
+      v.ev = 0;
+      const o = this.out;
+      for (let k = 0; k < 128; k++) {
+        if (v.gate) v.env += (1 - v.env) * 0.02; else v.env *= 0.99962;   // ~1 ms attack, ~60 ms release
+        acc[k] += (o[k] / 2147483648) * v.env;
+      }
+    }
+    for (let k = 0; k < 128; k++) this.buf[k] = acc[k];
+  }
+  fill(out) { // resample 88.2 kHz to the context's rate, after a gentle low-pass
+    if (!this.b) { this.b = new Float32Array(129); this.n = 0; }
+    for (let i = 0; i < out.length; i++) {
+      while (this.pos + 1 >= this.n) {
+        const last = this.n ? this.b[this.n - 1] : 0;
+        this.block();
+        this.b[0] = last;
+        for (let k = 0; k < 128; k++) { const x = this.buf[k], y = (x + 2 * this.fir[0] + this.fir[1]) * 0.25; this.fir[1] = this.fir[0]; this.fir[0] = x; this.b[k + 1] = y; }
+        if (this.n) this.pos -= this.n - 1;
+        this.n = 129;
+      }
+      const i0 = Math.floor(this.pos), f = this.pos - i0;
+      out[i] = (this.b[i0] * (1 - f) + this.b[i0 + 1] * f) * this.vol * 1.6;
+      this.pos += this.ratio;
+    }
+  }
+  set(m) {
+    if (m.t === 'values') for (let i = 0; i < 8; i++) this.values[i] = m.v[i];
+    else if (m.t === 'on') this.noteOn(m.note, 100, 0, 'key');
+    else if (m.t === 'off') this.noteOff(m.note, 'key');
+    else if (m.t === 'arp') { this.arpOn = m.on; if (!m.on) { this.pending = []; for (const v of this.voices) if (v.by === 'arp') { v.gate = 0; v.ev |= 2; } } else { this.step = -1; this.stepLeft = 0; this.loops = 0; } }
+    else if (m.t === 'cfg') Object.assign(this, m.c);
+  }
+}
+</script>
+<script type="text/plain" id="worklet">
+class DfProc extends AudioWorkletProcessor {
+  constructor(o) {
+    super(); this.q = [];
+    WebAssembly.instantiate(o.processorOptions.wasm).then(r => {
+      const ex = r.instance.exports;
+      this.h = new Host(ex, ex.memory, sampleRate);
+      for (const m of this.q) this.h.set(m); this.q = [];
+    });
+    this.port.onmessage = e => { if (this.h) this.h.set(e.data); else this.q.push(e.data); };
+  }
+  process(inp, outs) {
+    const o = outs[0];
+    if (!this.h) return true;
+    this.h.fill(o[0]); for (let c = 1; c < o.length; c++) o[c].set(o[0]);
+    if (this.h.msgs.length) { this.port.postMessage(this.h.msgs); this.h.msgs = []; }
+    return true;
+  }
+}
+registerProcessor('dragonfly', DfProc);
+</script>
+<script>
+{
+const WASM = "%%WASM%%";
+const bytes = Uint8Array.from(atob(WASM), c => c.charCodeAt(0));
+const $ = id => document.getElementById(id);
+const scr = $('scr'), g = scr.getContext('2d');
+const KC = ['#72a2cc', '#caa87e', '#dcdcd4', '#e8203c'];
+const COLOURS = ['detune', 'width', 'fm', 'sync', 'spread', 'wobble', 'drive', 'fold'];
+const GROUPS = ['classic', 'pioneers', 'modern'];
+let ex, names = [], groups = [], colours = [], node = null, host = null, shift = false;
+const values = [0, 50, 50, 50, 50, 50, 50, 50];
+const ui = {flies: {x: 300, y: 120, tx: 300, ty: 120}, ripples: [], step: 0, loops: 0, lastNote: 0, glow: 0};
+
+function send(m) { if (node) node.port.postMessage(m); else if (host) host.set(m); }
+function push() { send({t: 'values', v: values.slice()}); draw(); }
+
+// ---- the knobs
+const kdiv = $('knobs'), knobs = [];
+for (let k = 0; k < 4; k++) {
+  const w = document.createElement('div'); w.className = 'kn';
+  w.innerHTML = `<div class="knob" tabindex="0" role="slider" style="background:radial-gradient(circle at 35% 30%,#fff6,transparent 55%),${['var(--k1)','var(--k2)','var(--k3)','var(--k4)'][k]}"><i></i></div><span></span>`;
+  kdiv.appendChild(w); knobs.push(w);
+  const el = w.firstChild; let y0 = 0, acc = 0, last = 0;
+  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); y0 = e.clientY; acc = 0; el.focus(); });
+  el.addEventListener('pointermove', e => { if (!el.hasPointerCapture(e.pointerId)) return; acc += y0 - e.clientY; y0 = e.clientY; const st = slot(k) === 0 ? 14 : 4; while (Math.abs(acc) >= st) { turn(k, Math.sign(acc)); acc -= Math.sign(acc) * st; } });
+  el.addEventListener('pointerup', e => { const now = performance.now(); if (now - last < 320) reset(k); last = now; });
+  el.addEventListener('wheel', e => { e.preventDefault(); turn(k, e.deltaY < 0 ? 1 : -1); }, {passive: false});
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { turn(k, 1); e.preventDefault(); } if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { turn(k, -1); e.preventDefault(); } });
+}
+function slot(k) { return (shift ? 4 : 0) + k; }
+function turn(k, d) {
+  const s = slot(k);
+  if (s === 0) { pick(values[0] + d); return; }
+  values[s] = Math.max(0, Math.min(100, values[s] + d)); push(); label();
+}
+function reset(k) { const s = slot(k); if (s) { values[s] = 50; push(); label(); } }
+function pick(i) { // a new preset: the other knobs back to the middle, as on the unit
+  const n = names.length || 1;
+  values[0] = Math.max(0, Math.min(n - 1, i));
+  for (let s = 1; s < 8; s++) values[s] = 50;
+  push(); label();
+}
+function titles() { return shift ? ['split', 'sweep', 'accent', 'level'] : ['preset', 'tone', 'snap', COLOURS[colours[values[0]]] || 'colour']; }
+function shown(s) {
+  if (s === 0) return String(values[0] + 1);
+  if (!ex) return '';
+  if (s >= 4) { const base = ex.df_preset_field(values[0], s - 4), v = s === 7 ? base + (values[s] - 50) : base + 2 * (values[s] - 50); return String(Math.max(0, Math.min(100, v))); }
+  const d = values[s] - 50; return d === 0 ? '0' : (d > 0 ? '+' : '') + d;
+}
+function label() {
+  const t = titles();
+  knobs.forEach((w, k) => {
+    const s = slot(k), v = s === 0 ? (values[0] / Math.max(1, names.length - 1)) : values[s] / 100;
+    w.firstChild.firstChild.style.transform = `rotate(${-135 + 270 * v}deg)`;
+    w.lastChild.textContent = t[k];
+    w.firstChild.setAttribute('aria-label', t[k]); w.firstChild.setAttribute('aria-valuetext', s === 0 ? names[values[0]] : shown(s));
+  });
+}
+$('shift').onclick = () => { shift = !shift; $('shift').setAttribute('aria-pressed', shift); label(); draw(); };
+$('prev').onclick = () => pick(values[0] - 1);
+$('next').onclick = () => pick(values[0] + 1);
+$('centre').onclick = () => pick(values[0]);
+
+// ---- the screen: Dragonfly's T1 page in the OP-1's style
+function reeds(x0, h, sway, col) {
+  g.strokeStyle = col; g.lineWidth = 3; g.lineCap = 'round';
+  for (let i = 0; i < 11; i++) { const x = x0 + i * 13 + ((i * 7) % 5), hh = h * (0.55 + ((i * 37) % 40) / 90); g.beginPath(); g.moveTo(x, 420); g.quadraticCurveTo(x + sway * 0.5, 420 - hh * 0.6, x + sway, 420 - hh); g.stroke(); }
+}
+function draw() {
+  const W = 960, now = performance.now();
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, 448);
+  const t = titles();
+  for (let k = 0; k < 4; k++) {
+    const mid = 120 + 240 * k;
+    g.textAlign = 'center'; g.fillStyle = KC[k]; g.font = '600 26px Inter, sans-serif'; g.fillText(t[k].toUpperCase(), mid, 40);
+    g.fillStyle = '#fff'; g.font = '600 50px Inter, sans-serif'; g.fillText(shown(slot(k)), mid, 98);
+  }
+  // the scene: water, reeds, the dragonfly
+  const sway = Math.sin(now / 900) * 8;
+  g.fillStyle = '#0b1a26'; g.fillRect(0, 380, W, 68);
+  for (const r of ui.ripples) { const a = (now - r.t) / 1400; if (a > 1) continue; g.strokeStyle = `rgba(114,162,204,${1 - a})`; g.lineWidth = 3; g.beginPath(); g.ellipse(r.x, 404, 30 + a * 150, 6 + a * 18, 0, 0, Math.PI * 2); g.stroke(); }
+  ui.ripples = ui.ripples.filter(r => now - r.t < 1400);
+  reeds(40, 130, sway, '#4f7a3a'); reeds(780, 150, sway * 1.2, '#4f7a3a'); reeds(820, 100, sway, '#b8e070');
+  const f = ui.flies; f.x += (f.tx - f.x) * 0.12; f.y += (f.ty - f.y) * 0.12;
+  const fl = Math.sin(now / 22) * 0.5 + 0.5;
+  g.save(); g.translate(f.x, f.y);
+  g.fillStyle = '#8c74d8';   // as the unit draws it: long thin wings, a red tail
+  const op = 6 + fl * 8;
+  for (const [ax, ay, rx, d] of [[-42, -6, 40, 0], [42, -6, 40, 0], [-36, 10, 34, 2], [36, 10, 34, 2]]) { g.beginPath(); g.ellipse(ax, ay, rx, Math.max(2, op - d), 0, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#ff6a2a'; g.beginPath(); g.ellipse(0, -12, 8, 8, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#e8203c'; g.beginPath(); g.ellipse(0, 2, 6, 12, 0, 0, Math.PI * 2); g.fill(); g.fillRect(-3, 12, 6, 68);
+  g.restore();
+  // the preset's name, its group, and the link
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '600 46px Inter, sans-serif';
+  g.fillText(names[values[0]] || 'dragonfly', W / 2, 200);
+  g.fillStyle = '#8c8c8c'; g.font = '400 24px Inter, sans-serif';
+  g.fillText(GROUPS[groups[values[0]]] || '', W / 2, 236);
+  g.textAlign = 'left'; g.fillStyle = ui.arp && ui.link ? '#b8e070' : '#555'; g.font = '400 22px Inter, sans-serif';
+  g.fillText(ui.arp ? (ui.link ? 'anchor arp linked' : 'anchor arp, no link') : '', 24, 434);
+  if (ui.arp) { for (let i = 0; i < 16; i++) { g.fillStyle = i === ui.step ? '#ff6a2a' : (i % 4 ? '#2a2a2a' : '#4a4a4a'); g.fillRect(560 + i * 24, 424, 16, 8); } }
+}
+(function loop() { draw(); requestAnimationFrame(loop); })();
+
+// ---- notes coming back from the engine's host: the scene reacts
+function onMsgs(list) {
+  for (const m of list) {
+    if (m.t === 'step') { ui.step = m.step; ui.loops = m.loops; }
+    if (m.t === 'note') {
+      const x = 80 + ((m.note - 24) / 60) * 800;
+      if (m.role & 2 || (m.by === 'key' && m.note >= 60)) { ui.flies.tx = Math.max(60, Math.min(900, x)); ui.flies.ty = 150 + ((m.note * 37) % 140); }
+      else ui.ripples.push({x: Math.max(60, Math.min(900, x)), t: performance.now()});
+    }
+  }
+}
+
+// ---- sound
+async function start() {
+  if (node || host) return;
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = $('hostsrc').textContent;
+  try {
+    const url = URL.createObjectURL(new Blob([src + $('worklet').textContent], {type: 'text/javascript'}));
+    await ctx.audioWorklet.addModule(url);
+    node = new AudioWorkletNode(ctx, 'dragonfly', {outputChannelCount: [2], processorOptions: {wasm: bytes.buffer.slice(0)}});
+    node.port.onmessage = e => onMsgs(e.data);
+    node.connect(ctx.destination);
+  } catch (err) { // no worklet: the same host on the page's thread
+    const r = await WebAssembly.instantiate(bytes); const H = new Function(src + '; return Host;')();
+    host = new H(r.instance.exports, r.instance.exports.memory, ctx.sampleRate);
+    const sp = ctx.createScriptProcessor(2048, 0, 2);
+    sp.onaudioprocess = e => { const a = e.outputBuffer.getChannelData(0); host.fill(a); e.outputBuffer.getChannelData(1).set(a); if (host.msgs.length) { onMsgs(host.msgs); host.msgs = []; } };
+    sp.connect(ctx.destination);
+  }
+  await ctx.resume();
+  $('start').textContent = 'Sound on'; $('start').disabled = true;
+  push(); cfg();
+}
+$('start').onclick = start;
+
+// ---- the arp and the keyboard
+const CHORDS = [['C minor 7', [48, 51, 55, 58]], ['A minor', [45, 48, 52, 57]], ['F major 7', [41, 45, 48, 52]], ['G sus4', [43, 48, 50, 55]], ['D minor 9', [38, 41, 45, 48, 52]], ['E minor', [40, 43, 47, 52]], ['Bb major', [46, 50, 53, 58]]];
+$('chord').innerHTML = CHORDS.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
+function cfg() { send({t: 'cfg', c: {bpm: +$('bpm').value, vol: $('vol').value / 100, link: $('link').getAttribute('aria-pressed') === 'true', chord: CHORDS[+$('chord').value][1], rateDiv: +$('rate').value}}); $('bpmv').textContent = $('bpm').value; }
+['bpm', 'vol', 'chord', 'rate'].forEach(id => $(id).addEventListener('input', cfg));
+$('link').onclick = () => { const on = $('link').getAttribute('aria-pressed') !== 'true'; $('link').setAttribute('aria-pressed', on); $('link').textContent = 'Link: ' + (on ? 'on' : 'off'); ui.link = on; cfg(); };
+ui.link = true;
+$('arp').onclick = async () => { await start(); ui.arp = !ui.arp; $('arp').setAttribute('aria-pressed', ui.arp); $('arp').textContent = 'Arp: ' + (ui.arp ? 'playing' : 'stopped'); send({t: 'arp', on: ui.arp}); };
+
+const kb = $('keys'), WHITE = [0, 2, 4, 5, 7, 9, 11], keyEls = {};
+function buildKeys() {
+  kb.innerHTML = ''; const octs = innerWidth < 600 ? 1 : 2, n = 7 * octs + 1, w = 100 / n;
+  let wi = 0;
+  for (let i = 0; i <= 12 * octs; i++) {
+    const note = 48 + i, pc = i % 12, white = WHITE.includes(pc), b = document.createElement('b');
+    if (white) { b.style.left = (wi * w) + '%'; b.style.width = w + '%'; wi++; } else { b.className = 'k'; b.style.left = (wi * w - w * 0.3) + '%'; b.style.width = (w * 0.6) + '%'; }
+    b.dataset.n = note; kb.appendChild(b); keyEls[note] = b;
+  }
+}
+buildKeys(); addEventListener('resize', buildKeys);
+const down = new Map();
+kb.addEventListener('pointerdown', async e => { const n = +e.target.dataset.n; if (!n) return; await start(); kb.setPointerCapture(e.pointerId); down.set(e.pointerId, n); on(n); });
+kb.addEventListener('pointerup', e => { const n = down.get(e.pointerId); if (n) off(n); down.delete(e.pointerId); });
+kb.addEventListener('pointercancel', e => { const n = down.get(e.pointerId); if (n) off(n); down.delete(e.pointerId); });
+function on(n) { send({t: 'on', note: n}); keyEls[n] && keyEls[n].classList.add('on'); onMsgs([{t: 'note', note: n, role: 0, by: 'key'}]); }
+function off(n) { send({t: 'off', note: n}); keyEls[n] && keyEls[n].classList.remove('on'); }
+const KEYMAP = 'awsedftgyhujkolp;';
+const held = new Set();
+addEventListener('keydown', async e => { if (e.repeat || e.target.closest('select,input,.knob')) return; const i = KEYMAP.indexOf(e.key.toLowerCase()); if (i < 0) return; await start(); const n = 48 + i; if (held.has(n)) return; held.add(n); on(n); });
+addEventListener('keyup', e => { const i = KEYMAP.indexOf(e.key.toLowerCase()); if (i < 0) return; const n = 48 + i; held.delete(n); off(n); });
+
+// ---- the preset names, straight from the engine
+WebAssembly.instantiate(bytes).then(r => {
+  ex = r.instance.exports; const mem = new Uint8Array(ex.memory.buffer);
+  for (let i = 0; i < ex.df_preset_count(); i++) { let p = ex.df_preset_name(i), s = ''; while (mem[p]) s += String.fromCharCode(mem[p++]); names.push(s); groups.push(ex.df_preset_group(i)); colours.push(ex.df_preset_colour(i)); }
+  label(); draw();
+});
+label();
+}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ FONT = sys.argv[1] if len(sys.argv) > 1 else "/usr/share/fonts/opentype/inter/In
 out = ["// Written by tools/gen_font.py from Inter Regular (rsms.me/inter, SIL Open Font Licence 1.1); do not edit by hand.",
        "// Each size: printable ASCII 32..126; a glyph's cover rows (0..255), its box from the baseline, and its advance in",
        "// sixteenths of a pixel.", "#pragma once", "namespace aa {",
-       "struct Glyph { unsigned short at; unsigned char w, h; signed char x, y; unsigned char adv16; };",
+       "struct Glyph { unsigned short at; unsigned char w, h; signed char x, y; unsigned short adv16; };",
        "struct Font { const Glyph* glyphs; const unsigned char* data; int size, ascent; };"]
 names = []
 for size in SIZES:
@@ -26,7 +26,7 @@ for size in SIZES:
             img = Image.new("L", (w, h), 0)
             ImageDraw.Draw(img).text((-l, -t), ch, font=f, fill=255, anchor="ls")
             data.extend(img.tobytes())
-        glyphs.append((at, w, h, l, t, min(255, round(adv * 16))))
+        glyphs.append((at, w, h, l, t, min(65535, round(adv * 16))))
     n = f"kInter{size}"
     names.append(n)
     out.append(f"const unsigned char {n}Data[{max(1,len(data))}] = {{")

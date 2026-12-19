@@ -1,0 +1,323 @@
+june bass	1.0116	0.9851
+one o one	1.0151	0.9308
+acid line	1.0606	0.8840
+fat mini	1.0199	1.0300
+patch cord bass	1.0168	0.9958
+jove sweep	0.9855	0.9964
+pro bass	0.9945	0.9689
+moog sub	1.0470	0.9901
+rubber bass	1.0134	0.9985
+night drive	1.0134	0.9985
+techno rumble	1.0606	0.8840
+tempo wobble	1.0461	1.0107
+dark minimal	0.8911	0.9993
+reese drift	1.0468	1.0109
+pump saw	1.0156	0.9996
+fold bass	0.9886	1.0158
+acid fold	0.9874	0.8993
+fold scan bass	1.0385	0.8729
+wobble table	0.9800	0.8496
+sub pulse	1.0470	0.9901
+grind bass	1.0311	1.0115
+fm bass	0.9950	1.0083
+prophecy sync	0.9925	1.0187
+obie brass	1.0197	0.9012
+hollow fifth	0.9945	0.9993
+jove eight sync	0.9912	0.9907
+ms twenty	1.0203	1.0086
+mono lead	1.0228	1.0290
+sine lead	1.0249	0.8186
+pocket calc	1.0219	0.9288
+lemon magic	1.0256	0.9847
+home computer	0.9897	0.9918
+sweet dreamer	0.9636	1.0080
+wave two	1.0142	0.9753
+supersaw	0.9905	1.0029
+synthwave	1.0203	1.0086
+chip square	0.9941	1.0215
+chip twelve	0.9941	1.0215
+sync lead	0.9690	0.9794
+screamer	1.0182	1.0637
+wave lead	1.0219	0.9288
+hoover	0.9637	0.9556
+jove pluck	0.9924	1.0088
+chorus pluck	1.0049	0.9949
+harp pluck	1.0041	0.9955
+pizzicato	1.0118	0.9822
+string pluck	0.9738	0.9831
+euphoria pluck	0.9963	1.0109
+future pluck	0.9848	1.0111
+deep stab	0.9986	0.9992
+serene pluck	0.9848	1.0111
+hyper pluck	0.9943	0.9902
+metal stab	1.0012	1.0061
+sync table	0.9892	1.0110
+basic scan	0.9972	1.0040
+kalimba	1.0189	0.9318
+pop square	0.9943	0.9902
+silk pluck	0.9963	1.0109
+retro arp	0.9971	1.0046
+tick arp	1.0023	1.0241
+autobahnish	0.9950	1.0063
+equinox arp	0.7040	0.9822
+mandarin seq	1.0122	0.9866
+berlin school	1.0122	0.9866
+midnight disco	1.0140	0.9851
+trans europe	0.7311	1.0108
+kosmische	0.9526	0.9773
+italo arp	0.7311	1.0108
+pulse arp	1.0049	0.9949
+vapor arp	0.9526	0.9773
+vowel arp	1.0024	1.0048
+trance arp	0.9939	0.9858
+bubble arp	1.0023	1.0241
+gate arp	1.0201	1.0129
+wave seq	1.0201	1.0129
+silk fiddle	1.0000	0.9540
+cs dream	0.9524	1.0166
+stringer	0.9545	1.0134
+jove brass	0.9830	0.9599
+sem swell	0.9915	0.9730
+warm pad	0.9894	0.9980
+string machine	1.0105	1.0585
+oxygenic	0.9440	0.9950
+blade brass	0.9524	1.0166
+sweep pad	1.1057	1.0082
+afterglow	0.9972	1.0188
+table scan	0.9878	0.8648
+pigment bloom	1.0049	0.9930
+chord pad	0.9814	1.0406
+nasal reed	1.0311	0.9970
+evolve pad	0.9767	0.9907
+dark drone	1.0086	0.9807
+tine piano	1.0003	1.0523
+clav	0.9929	0.9959
+wurly	0.9978	0.9868
+harpsichord	0.9931	0.9771
+farfisa	1.0377	1.0133
+vibes	0.9926	1.0178
+glass keys	1.0334	0.9741
+morph keys	0.9886	0.9755
+nineties organ	0.9752	0.7810
+organ table	0.9547	1.0426
+pipe organ	1.0428	1.0297
+synth piano	0.9992	1.0142
+tubular	0.9858	0.9027
+music box	0.9916	1.0658
+electric grand	0.9975	1.0012
+wood mallet	1.0183	1.0035
+future bell	0.9921	0.9985
+harmonic drift	0.9898	1.0112
+soft horn	1.0113	0.9895
+trap bell	0.9592	1.0100
+dub chord	1.0070	1.0037
+gamelan	1.0664	0.9180
+zither pluck	1.0074	1.0008
+two six zap	1.0038	1.0133
+sample hold	1.0145	1.0012
+ring modular	1.0091	0.9937
+jove cross mod	0.9982	1.0115
+laser zap	1.0091	0.9937
+finger bass	1.0256	1.0025
+reed lead	0.9992	1.0096
+noise sweep	0.9623	1.0014
+radio waves	0.9979	1.0067
+serene growl	0.9837	1.0220
+rising zip	0.9949	0.9781
+house chord	1.0075	1.0072
+riser	0.9956	1.0011
+robot voice	1.0076	1.0249
+velvet pad	0.9974	1.0251
+silk strings	1.0420	1.0225
+aurora pad	0.9880	0.9739
+choir haze	1.0040	1.0243
+deep ocean	0.9921	0.9497
+warm blanket	1.0071	0.9913
+slow bloom	0.9947	1.0000
+halo pad	1.0000	1.0226
+dream strings	1.0257	0.9852
+glacier	1.0169	0.9932
+power brass	1.0197	0.9012
+gated stab	0.9848	1.0111
+ep eighty	1.0299	1.0084
+dx bass	0.9950	1.0083
+new wave lead	1.0256	0.9847
+neon arp	0.9986	0.9992
+fm marimba	1.0183	1.0035
+neon strings	1.0144	0.9928
+octave bass	0.9945	0.9689
+orch hit	0.9979	1.0067
+prophecy brass	0.9830	0.9599
+prophecy pad	1.0092	0.9787
+prophecy bass	0.9945	0.9689
+prophecy keys	1.0021	1.0165
+prophecy arp	0.7040	0.9822
+two six bass	1.0063	0.9972
+two six lead	1.0142	0.9753
+two six ring	0.9891	0.9961
+two six noise	1.0301	0.9949
+two six drip	0.9875	0.9931
+jove strings	1.0420	1.0225
+jove bass	1.0063	0.9972
+jove arp	0.9971	1.0046
+jove lead	0.9637	0.9556
+jove bells	0.9943	0.9836
+june pad	1.0017	1.0000
+june strings	0.9910	0.9640
+june pluck	0.9955	1.0031
+june organ	1.1853	0.9464
+june arp	0.7311	1.0108
+rave stab	0.9979	1.0067
+garage bass	0.9950	1.0083
+jungle reese	1.0116	0.9851
+starlit pad	0.9992	0.9944
+dreamhouse	0.9930	1.0481
+big beat acid	1.0385	0.8729
+eurodance lead	1.0256	0.9847
+trip hop pad	0.9794	1.0000
+rave strings	0.9910	0.9640
+goa arp	0.9052	0.9628
+electro buzz	1.0311	1.0115
+fidget bass	1.0083	0.9989
+dutch lead	0.9869	1.0262
+minimal blip	1.0129	0.9923
+big room stab	1.0112	0.9646
+uplift pad	1.0056	0.9853
+eskibeat	1.0150	1.0024
+early wob	1.0403	0.9458
+rnb pluck	0.9848	1.0111
+electroclash	1.0142	0.9753
+anchor pulse	1.0122	0.9866
+ratchet acid	0.9984	0.9833
+jump glass	1.0012	1.0061
+deep anchor	0.9945	0.9689
+twin layer	0.9916	0.9567
+swamp seq	0.9496	0.9621
+octave hop	0.6173	0.9985
+fm ratchet	1.0114	0.9809
+sync stepper	0.8293	0.9961
+dragonfly arp	0.9916	0.9567
+brass section	0.9669	0.9299
+three osc bass	0.9945	0.9689
+chorus pwm pad	0.8986	0.9827
+tine piano ep	1.0299	1.0084
+cinema brass	0.8951	0.9238
+anthem saw	1.0219	0.9288
+analog strings	0.9524	1.0166
+sync scream	1.0168	0.9215
+warm sub	0.9958	0.9562
+unison pad	0.9830	0.9599
+breath pad	0.9399	0.9672
+hollow lead	1.0013	1.0000
+bell poly	0.9837	1.0358
+velvet keys	0.9992	1.0142
+silk pluck arp	0.9939	0.9858
+drift lead	1.0228	1.0290
+hyper saw	1.0219	0.9288
+triad lead	1.0228	1.0290
+band pluck	0.9901	0.9893
+air pad	1.0253	0.9890
+swell brass	0.8401	0.8905
+velo keys	0.9992	1.0142
+breathy flute	1.0271	0.9834
+stereo pluck	0.9971	1.0046
+prophecy lead	0.9869	1.0262
+prophecy horns	1.1235	1.0149
+prophecy string	0.9108	1.0073
+prophecy mod	1.0029	0.9657
+prophecy sweep	0.9907	1.0148
+prophecy low	0.9945	0.9689
+seven ep	1.0299	1.0084
+seven tine	0.9908	1.0061
+seven bell	1.0013	0.9843
+seven bass	0.9816	0.9847
+seven marimba	0.9383	1.0007
+seven brass	0.9733	1.0357
+seven clav	1.0008	1.0055
+seven harp	0.9858	0.9893
+seven organ	0.9677	0.9967
+mini bass	1.0168	0.9958
+mini lead	1.0228	1.0290
+mini funk	1.0168	0.9958
+mini whistle	0.9929	1.0165
+mini sub	0.9958	0.9562
+mini squelch	1.0134	0.9985
+mini brass	0.9669	0.9299
+mini thump	0.9894	0.9964
+mini wah	0.9477	1.0305
+obie jump	1.0142	0.9753
+obie pad	1.0144	0.9928
+obie strings	0.9910	0.9640
+obie bass	1.0063	0.9972
+obie sweep	0.8951	0.9238
+obie stab	1.0003	1.0172
+obie sync	1.0013	1.0000
+obie lead	1.0142	0.9753
+obie notch	0.9883	1.0148
+vector pad	0.7011	1.0088
+vector choir	0.8980	0.9520
+vector glass	0.9630	1.0121
+vector spin	1.0073	1.0088
+vector bells	1.0113	0.9493
+vector organ	0.9670	0.9937
+vector seq	0.9824	1.0092
+vector drift	0.9830	0.9599
+vector air	0.9778	1.0172
+root drone	0.9922	1.0175
+black nebula	0.9921	0.9497
+shimmer veil	1.0070	1.0070
+far choir	1.0208	1.0095
+tidal swell	0.9975	1.0172
+deep space	1.0015	1.0791
+tape haze	1.2000	1.0000
+earth hum	0.9890	1.0549
+ice crystals	1.0061	1.0193
+frozen bell	0.9995	0.9888
+rain glass	1.0117	0.9856
+night wind	0.8974	1.0321
+dusty keys	0.9931	1.0844
+soft lead	0.9600	1.0223
+cs brass	0.9388	0.9850
+cs strings	1.0094	0.9651
+cs ribbon	1.0288	0.9028
+cs ring bell	1.0058	0.9764
+cs bass	0.9653	0.9968
+cs keys	0.9937	1.0141
+cs sweep pad	0.9835	0.9578
+ms bass	1.0052	1.0068
+ms scream	0.9894	0.8743
+ms hp pluck	1.0051	1.0426
+ms noise zap	1.0077	0.9929
+ms buzz arp	0.7106	1.0064
+ms pad	1.0430	1.0524
+sh pwm bass	0.9667	1.0337
+sh seq	0.9958	0.9888
+sh pwm lead	0.9713	1.0354
+sh saw lead	0.9736	1.2386
+sh zap	0.9937	1.0240
+cz bass	0.9727	1.0548
+cz reso lead	1.0635	0.8660
+cz bells	0.9963	0.9677
+cz brass	1.0444	1.0256
+cz pad	0.9921	1.1018
+cz organ	1.0009	1.0448
+cz piano	0.9937	0.9698
+six strings	1.0352	1.0773
+six pwm pad	1.0041	0.9883
+six brass	0.9990	0.9891
+six chord	1.0090	1.0037
+six bass	1.0000	1.0255
+six arp	1.0083	0.9964
+six keys	0.9367	1.0400
+pump supersaw	1.0013	0.9787
+pump house	0.9212	0.9701
+future chord	0.9958	0.9613
+ducked sub	0.9982	1.0252
+trance gate	1.0153	0.9641
+filter pump	1.0305	0.9212
+pump strings	1.0142	0.9523
+pump organ	1.0351	0.9980
+staccato bows	0.9897	0.9940
+tremolo strings	0.9982	1.0100
+cello lead	0.9667	1.0050
+marcato strings	0.9387	1.0485

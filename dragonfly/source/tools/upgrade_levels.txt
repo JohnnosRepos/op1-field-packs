@@ -1,0 +1,152 @@
+acid line	18
+afterglow	23
+air pad	20
+analog strings	27
+anchor pulse	22
+anthem saw	24
+autobahnish	66
+band pluck	67
+bell poly	26
+berlin school	39
+big room stab	45
+blade brass	22
+brass section	29
+breath pad	23
+breathy flute	45
+chorus pluck	165
+chorus pwm pad	18
+cinema brass	18
+clav	166
+cs dream	24
+dark drone	18
+deep ocean	22
+deep stab	47
+dragonfly arp	37
+dream strings	25
+dreamhouse	117
+drift lead	19
+equinox arp	58
+euphoria pluck	36
+eurodance lead	22
+fat mini	17
+gate arp	49
+goa arp	47
+halo pad	25
+harp pluck	106
+harpsichord	147
+hollow lead	76
+hoover	20
+hyper saw	21
+italo arp	62
+jove arp	70
+jove bass	30
+jove brass	24
+jove lead	24
+jove pluck	59
+jove strings	26
+june arp	41
+june pad	25
+june pluck	48
+june strings	26
+laser zap	25
+mandarin seq	26
+midnight disco	29
+mini bass	32
+mini brass	36
+mini funk	36
+mini lead	20
+mini squelch	30
+mini sub	34
+mini thump	53
+mini wah	18
+mini whistle	23
+mono lead	20
+moog sub	18
+music box	37
+neon strings	25
+new wave lead	32
+noise sweep	31
+obie bass	32
+obie brass	23
+obie jump	27
+obie lead	20
+obie notch	23
+obie pad	27
+obie stab	60
+obie strings	23
+obie sweep	21
+obie sync	22
+octave bass	44
+octave hop	38
+one o one	25
+oxygenic	38
+pigment bloom	22
+pizzicato	147
+pop square	77
+power brass	29
+pro bass	29
+prophecy arp	60
+prophecy horns	26
+prophecy lead	24
+prophecy low	27
+prophecy mod	32
+prophecy pad	29
+prophecy string	26
+prophecy sweep	27
+rave strings	26
+riser	27
+rising zip	28
+sem swell	30
+seven bass	24
+seven bell	24
+seven brass	14
+seven clav	41
+seven ep	25
+seven harp	29
+seven marimba	43
+seven organ	15
+seven tine	35
+silk pluck	44
+silk pluck arp	65
+sine lead	14
+slow bloom	26
+stereo pluck	71
+string machine	26
+string pluck	69
+stringer	27
+supersaw	39
+swamp seq	45
+sweep pad	31
+swell brass	27
+synth piano	48
+synthwave	32
+techno rumble	17
+three osc bass	22
+tick arp	58
+tine piano	34
+tine piano ep	27
+trance arp	75
+trans europe	77
+triad lead	21
+two six drip	235
+two six lead	24
+unison pad	20
+uplift pad	23
+vapor arp	43
+vector air	27
+vector bells	44
+vector choir	65
+vector drift	29
+vector glass	37
+vector organ	31
+vector pad	65
+vector seq	30
+vector spin	34
+velo keys	37
+velvet keys	41
+velvet pad	23
+vibes	29
+warm blanket	22
+warm pad	21
+warm sub	24
+wurly	27

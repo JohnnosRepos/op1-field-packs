@@ -1,0 +1,328 @@
+{
+  "about": "Dragonfly suite: synth, duo and fx (1.0). Three parts in one pack: the synth Dragonfly, its effect dragonfly fx and its lean engine for Anchor Arp dragonfly duo. Dragonfly is a synth engine made for arpeggios, and for Anchor Arp above all, in the unit's own list of engines (shift and T1 on a synth sound). Two or three oscillators (or three or five detuned saws, spread wide in stereo if the preset says so, an FM pair, a synced pair, a ring modulator, or a pair of wavetable oscillators scanning 8 banks), a sub, noise, a pitch envelope, sample and hold, a wavefolder, a warm saturation before a resonant filter that blends low-pass, band-pass and high-pass, attacks on the filter envelope and the level, velocity on the level and the cutoff, a second LFO for delayed vibrato and filter movement, and a drive, in whole numbers. The blue knob picks one of 277 presets within a genre (shift and the blue knob pick one of twenty-nine genres), its name on the page; the other knobs tweak it from the middle, the same on every preset: brightness, timbre, morph, and with shift genre, time (the envelopes' length), movement (its LFO and drift), width (mono to twice as wide, the bass kept in the middle; dragonfly fx follows it); on the anchor arp genre the same knobs are cutoff, resonance, sweep, accent and pan (mono in the middle, ping-pong right of it, a random spread left of it). Stereo. With Anchor Arp 9 it reads the role of each of its notes and where its loop stands (anchorarp_link, a weak import). 160 bytes a voice, cleared by its reset. Four sounds of its own in a folder dragonfly. T1 shows its page, the base's blank page, painted in the OP-1's own style with a small swamp; text in Inter (SIL Open Font Licence). It changes no place of the firmware and needs the base. Its own effect, dragonfly fx, in the unit's effect lists: a train of four wagons (drive, chorus, a ping-pong delay in time with the tempo, reverb), chorus, delay, reverb and mix (the whole train drier or bigger, shaped for the preset) on the four knobs, and with shift the chorus's speed, the echo's time, the drive and tone (the whole train darker or brighter); Dragonfly's preset knob sets all of it to suit the preset on a sound that has picked it. Its lean mode for Anchor Arp, dragonfly duo, in the unit's list of engines: two of Dragonfly's arp, pluck, bass and bell sounds in one engine at about half the processor's work, Anchor Arp's bass notes playing BASS's sound and its melody notes MELODY's, with a dice on the grey knob (a click rolls a fresh pair of sounds that suit each other, now and then a linked one), morph on the orange knob (Dragonfly's morph of both sounds, carrying their brightness too) and, with shift, split, balance, slide (now and then a note glides from the one before, acid style; MORPH carries the punch) and pan, each with its display in the header, on a page drawn as a flooded swamp at night: MORPH a creeper arch through the trees, the shift row's knobs vines that glow as they move, DUO and MORPH in vine-bordered boxes; Anchor Arp 15 can pick the two sounds from its own page (dragonfly_duo_link). Works best with dragonfly fx as the sound's effect: shift + T3, pick dragonfly fx, then save the sound (a later update may load it for you). After installing, restart twice before the browser shows the sounds.",
+  "name": "dragonfly",
+  "version": 12,
+  "interface": 1,
+  "build": "build_dragonfly",
+  "sources": [
+    "mine/dragonfly/dragonfly.cpp",
+    "mine/dragonfly/dragonfly_card.s"
+  ],
+  "works_with": [
+    {
+      "name": "anchorarp",
+      "interface": 1,
+      "needed": false
+    }
+  ],
+  "serves": [],
+  "exports": [
+    "dragonfly_duo_link"
+  ],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "dragonfly_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "dragonfly_input",
+    "folders": [
+      {
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "dragonfly",
+        "stereo": true,
+        "cycles": 40000,
+        "voice_bytes": 160,
+        "voice_align": 32,
+        "render": "dragonfly_render",
+        "reset": "dragonfly_reset",
+        "shown": "dragonfly_shown",
+        "params": [
+          {
+            "name": "preset",
+            "low": 0,
+            "high": 128,
+            "start": 0
+          },
+          {
+            "name": "brightness",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "timbre",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "morph",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "split",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "time",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "movement",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "width",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          }
+        ],
+        "more": [
+          {
+            "name": "more preset",
+            "low": 0,
+            "high": 511,
+            "start": 511
+          }
+        ],
+        "sounds": [
+          {
+            "name": "jove pluck",
+            "file": "jove_pluck.json"
+          },
+          {
+            "name": "acid line",
+            "file": "acid_line.json"
+          },
+          {
+            "name": "midnight disco",
+            "file": "midnight_disco.json"
+          },
+          {
+            "name": "supersaw",
+            "file": "supersaw.json"
+          }
+        ]
+      },
+      {
+        "kind": "effect",
+        "name": "dragonfly fx",
+        "rides": "delay",
+        "mono": false,
+        "tails": true,
+        "cycles": 84000,
+        "state_bytes": 327680,
+        "state_align": 32,
+        "process": "dragonfly_fx_process",
+        "reset": "dragonfly_fx_reset",
+        "shown": "dragonfly_fx_shown",
+        "params": [
+          {
+            "name": "drive",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          },
+          {
+            "name": "chorus",
+            "low": 0,
+            "high": 100,
+            "start": 20
+          },
+          {
+            "name": "delay",
+            "low": 0,
+            "high": 100,
+            "start": 20
+          },
+          {
+            "name": "reverb",
+            "low": 0,
+            "high": 100,
+            "start": 25
+          }
+        ],
+        "more": [
+          {
+            "name": "drive tone",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "chorus speed",
+            "low": 0,
+            "high": 100,
+            "start": 30
+          },
+          {
+            "name": "delay repeats",
+            "low": 0,
+            "high": 100,
+            "start": 40
+          },
+          {
+            "name": "reverb size",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "delay time",
+            "low": 0,
+            "high": 7,
+            "start": 4
+          },
+          {
+            "name": "preset",
+            "low": -1,
+            "high": 511,
+            "start": -1
+          },
+          {
+            "name": "width",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "mix",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "tone",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          }
+        ]
+      },
+      {
+        "kind": "memory",
+        "name": "spare",
+        "bytes": 4,
+        "align": 4
+      },
+      {
+        "kind": "engine",
+        "name": "dragonfly duo",
+        "stereo": true,
+        "cycles": 30000,
+        "voice_bytes": 128,
+        "voice_align": 32,
+        "render": "dragonfly_duo_render",
+        "reset": "dragonfly_duo_reset",
+        "shown": "dragonfly_duo_shown",
+        "params": [
+          {
+            "name": "bass",
+            "low": 0,
+            "high": 105,
+            "start": 0
+          },
+          {
+            "name": "melody",
+            "low": 0,
+            "high": 105,
+            "start": 7
+          },
+          {
+            "name": "brightness",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "balance",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "split",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "time",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "punch",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "pan",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          }
+        ],
+        "more": [
+          {
+            "name": "morph",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "slide",
+            "low": 0,
+            "high": 100,
+            "start": 0
+          }
+        ],
+        "sounds": [
+          {
+            "name": "acid berlin",
+            "file": "duo_acid_berlin.json"
+          },
+          {
+            "name": "reese pluck",
+            "file": "duo_reese_pluck.json"
+          },
+          {
+            "name": "dub minimal",
+            "file": "duo_dub_minimal.json"
+          },
+          {
+            "name": "upright bells",
+            "file": "duo_upright_bells.json"
+          }
+        ]
+      },
+      {
+        "kind": "memory",
+        "name": "swamp",
+        "bytes": 310016,
+        "align": 32
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

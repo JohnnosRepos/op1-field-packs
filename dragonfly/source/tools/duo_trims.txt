@@ -1,0 +1,89 @@
+acid line	64
+night drive	64
+dark minimal	63
+ratchet acid	64
+one o one	64
+jove sweep	63
+tempo wobble	64
+reese drift	64
+pump saw	64
+finger bass	64
+dx bass	64
+jungle reese	64
+electro buzz	64
+eskibeat	64
+early wob	64
+cs bass	64
+sh pwm bass	62
+six bass	64
+upright bass	64
+slap bass	63
+chip square	64
+sh saw lead	63
+sh pwm lead	60
+supersaw	68
+home computer	64
+hollow fifth	66
+jove eight sync	64
+cs keys	63
+six keys	64
+house chord	64
+berlin school	62
+trance arp	66
+gate arp	64
+swamp seq	63
+octave hop	63
+fm ratchet	64
+sync stepper	64
+dragonfly arp	65
+autobahnish	65
+equinox arp	61
+italo arp	64
+bubble arp	64
+goa arp	64
+stereo pluck	70
+ms buzz arp	64
+sh seq	63
+six arp	64
+jove pluck	66
+string pluck	65
+future pluck	64
+hyper pluck	65
+silk pluck	68
+dub chord	64
+june pluck	62
+minimal blip	64
+big room stab	65
+six chord	64
+staccato bows	64
+koto	64
+music box	64
+harmonic drift	64
+gamelan	64
+jove bells	63
+prophecy mod	62
+frozen bell	64
+steel drum	64
+xylophone	64
+glockenspiel	65
+night drive	64
+chip square	64
+sh saw lead	63
+sh pwm lead	60
+supersaw	68
+home computer	64
+hollow fifth	66
+jove eight sync	64
+cs keys	63
+six keys	64
+house chord	64
+glass marimba	64
+acid pluck	65
+choir mist	66
+brass sync	64
+hollow pipe	66
+tape keys	64
+sub sparkle	64
+chip grit	65
+detune stab	65
+bell bass	64

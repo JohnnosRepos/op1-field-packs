@@ -1,0 +1,1469 @@
+# the auto-tuner's nudges (tools/shine.py): preset, field (fx.<name> for dragonfly fx), value
+acid fold	env	70
+acid fold	sub	30
+acid line	env	74
+afterglow	cut	70
+afterglow	fx.chorus	41
+afterglow	fx.delay	9
+afterglow	fx.repeats	22
+afterglow	fx.reverb	36
+afterglow	fx.size	63
+afterglow	release	82
+air pad	cut	48
+air pad	drift	5
+air pad	fx.repeats	22
+air pad	fx.reverb	38
+air pad	fx.size	59
+air pad	l2cut	0
+air pad	release	72
+analog strings	fx.chorus	88
+analog strings	fx.reverb	28
+analog strings	fx.size	61
+analog strings	release	68
+anchor pulse	adec	24
+anchor pulse	env	68
+aurora pad	cut	94
+aurora pad	drift	0
+aurora pad	fx.chorus	100
+aurora pad	fx.delay	0
+aurora pad	fx.reverb	44
+aurora pad	fx.size	70
+aurora pad	release	81
+autobahnish	adec	54
+autobahnish	fx.chorus	28
+autobahnish	fx.reverb	32
+autobahnish	fx.size	53
+autobahnish	release	49
+band pluck	adec	68
+band pluck	asus	0
+band pluck	cut	67
+band pluck	drift	10
+band pluck	env	44
+band pluck	fdec	50
+band pluck	fx.chorus	58
+band pluck	fx.delay	12
+band pluck	fx.reverb	14
+band pluck	fx.size	51
+band pluck	release	59
+basic scan	adec	57
+basic scan	asus	12
+basic scan	drift	4
+basic scan	env	48
+basic scan	fdec	52
+basic scan	fx.chorus	42
+bell poly	drift	0
+bell poly	fmi	20
+bell poly	fx.chorus	62
+bell poly	fx.delay	8
+bell poly	fx.repeats	10
+bell poly	fx.reverb	40
+bell poly	fx.size	64
+bell poly	release	62
+berlin school	adec	36
+berlin school	cut	68
+berlin school	fx.chorus	52
+big beat acid	env	78
+big room stab	adec	62
+big room stab	env	58
+big room stab	fdec	48
+big room stab	fx.repeats	39
+big room stab	fx.reverb	28
+big room stab	fx.size	49
+big room stab	release	51
+black nebula	cut	66
+black nebula	fx.chorus	94
+black nebula	fx.reverb	83
+blade brass	aatk	56
+blade brass	cut	80
+blade brass	fx.chorus	36
+blade brass	fx.delay	0
+blade brass	fx.reverb	36
+brass section	aatk	30
+brass section	asus	98
+brass section	cut	80
+brass section	drift	20
+brass section	fdec	74
+brass section	fx.chorus	60
+brass section	fx.repeats	30
+brass section	fx.reverb	30
+brass section	fx.size	53
+brass section	release	58
+breath pad	aatk	35
+breath pad	cut	58
+breath pad	drift	34
+breath pad	fatk	30
+breath pad	fx.chorus	90
+breath pad	fx.delay	5
+breath pad	fx.repeats	10
+breath pad	fx.reverb	22
+breath pad	fx.size	61
+breath pad	release	68
+breathy flute	fx.chorus	40
+bubble arp	adec	58
+bubble arp	drift	0
+bubble arp	fmi	44
+bubble arp	fx.chorus	48
+bubble arp	fx.reverb	24
+bubble arp	fx.size	53
+bubble arp	release	49
+cello lead	cut	72
+cello lead	fx.chorus	50
+chip square	aatk	40
+chip square	cut	130
+chip square	drift	0
+chip square	fx.chorus	44
+chip square	fx.repeats	30
+chip square	fx.reverb	16
+chip square	fx.size	47
+chip square	l2fade	50
+chip square	l2rate	55
+chip square	pwm	10
+chip square	release	58
+chip twelve	cut	130
+chip twelve	drift	18
+chip twelve	l2fade	50
+chip twelve	l2rate	55
+chip twelve	pwm	10
+choir haze	cut	86
+choir haze	drift	4
+choir haze	fx.chorus	74
+choir haze	fx.delay	7
+choir haze	fx.repeats	16
+choir haze	fx.reverb	36
+choir haze	fx.size	70
+choir haze	release	78
+chord pad	drift	55
+chord pad	fx.chorus	92
+chord pad	fx.speed	0
+chord pad	l2cut	34
+chorus pluck	adec	60
+chorus pluck	asus	2
+chorus pluck	env	42
+chorus pluck	fdec	48
+chorus pluck	fx.chorus	52
+chorus pwm pad	aatk	71
+chorus pwm pad	drift	65
+chorus pwm pad	fx.chorus	90
+chorus pwm pad	fx.delay	6
+chorus pwm pad	fx.repeats	22
+chorus pwm pad	fx.reverb	24
+chorus pwm pad	fx.size	59
+chorus pwm pad	fx.speed	0
+chorus pwm pad	l2cut	24
+chorus pwm pad	l2rate	25
+chorus pwm pad	release	72
+cinema brass	aatk	58
+cinema brass	cut	66
+cinema brass	drift	20
+cinema brass	fx.chorus	85
+cinema brass	fx.reverb	28
+cinema brass	fx.size	61
+cinema brass	release	68
+cinema brass	vcut	12
+clav	adec	70
+clav	cut	94
+clav	env	48
+clav	fx.chorus	70
+clav	fx.reverb	30
+clav	fx.size	51
+clav	release	77
+clav	vamp	78
+cs brass	cut	76
+cs brass	fx.chorus	70
+cs dream	fx.chorus	34
+cs dream	fx.delay	7
+cs dream	fx.reverb	37
+cs keys	env	52
+cs keys	fx.chorus	60
+cs ribbon	aatk	36
+cs ribbon	fx.chorus	30
+cs ring bell	cut	102
+cs ring bell	fx.chorus	43
+cs ring bell	fx.delay	18
+cs ring bell	fx.repeats	0
+cs ring bell	fx.reverb	33
+cs ring bell	fx.size	58
+cs ring bell	release	62
+cs strings	fx.chorus	80
+cs strings	fx.repeats	12
+cs strings	fx.reverb	33
+cs strings	fx.size	52
+cs strings	release	68
+cs sweep pad	fx.chorus	94
+cs sweep pad	fx.repeats	18
+cs sweep pad	fx.reverb	35
+cs sweep pad	fx.size	54
+cs sweep pad	release	72
+cz bells	adec	92
+cz bells	drift	23
+cz bells	fmi	33
+cz bells	fx.chorus	60
+cz bells	fx.delay	16
+cz bells	fx.repeats	0
+cz bells	fx.reverb	33
+cz bells	fx.size	58
+cz bells	release	62
+cz brass	aatk	30
+cz brass	asus	100
+cz brass	drift	17
+cz brass	fdec	72
+cz brass	fx.chorus	65
+cz organ	fmi	26
+cz organ	fx.chorus	60
+cz pad	aatk	64
+cz pad	drift	55
+cz pad	fx.chorus	86
+cz pad	fx.speed	0
+cz pad	l2cut	24
+cz piano	drift	0
+cz piano	fmi	58
+cz piano	fmi2	30
+cz piano	fx.chorus	70
+cz piano	vcut	62
+cz reso lead	aatk	36
+cz reso lead	cut	94
+cz reso lead	fx.chorus	50
+dark drone	cut	60
+dark drone	drift	26
+dark drone	fx.chorus	48
+dark drone	fx.delay	12
+dark drone	fx.reverb	36
+dark drone	fx.speed	0
+dark drone	l2cut	18
+dark drone	l2rate	25
+dark drone	wide	100
+dark minimal	fx.repeats	0
+dark minimal	fx.size	0
+dark minimal	release	29
+deep anchor	cut	62
+deep space	drift	85
+deep space	fx.speed	0
+deep space	l2cut	44
+deep stab	adec	59
+deep stab	asus	2
+deep stab	env	42
+deep stab	fdec	48
+deep stab	fx.chorus	58
+dragonfly arp	adec	20
+dragonfly arp	cut	78
+dragonfly arp	env	60
+dragonfly arp	fx.chorus	52
+dream strings	fx.chorus	76
+dream strings	fx.delay	5
+dream strings	fx.repeats	16
+dream strings	fx.reverb	36
+dream strings	fx.size	70
+dream strings	release	74
+dreamhouse	adec	75
+dreamhouse	cut	86
+dreamhouse	env	28
+dreamhouse	fx.chorus	58
+dreamhouse	fx.reverb	18
+dreamhouse	fx.size	53
+dreamhouse	release	67
+dub chord	cut	80
+dub chord	env	48
+dusty keys	fmi	40
+dusty keys	fx.chorus	60
+dutch lead	aatk	40
+dutch lead	cut	93
+dutch lead	drift	26
+dutch lead	fx.repeats	48
+dutch lead	fx.reverb	32
+dutch lead	fx.size	51
+dutch lead	l2fade	50
+dutch lead	l2rate	55
+dutch lead	l2vib	3
+dutch lead	release	58
+dx bass	fmi	54
+dx bass	vcut	24
+early wob	drift	0
+earth hum	cut	80
+earth hum	drift	75
+earth hum	fx.speed	0
+earth hum	l2cut	24
+earth hum	l2rate	25
+electric grand	drift	0
+electric grand	fx.chorus	76
+electroclash	drift	35
+electroclash	l2fade	50
+electroclash	l2rate	55
+electroclash	l2vib	12
+equinox arp	adec	21
+equinox arp	env	54
+equinox arp	fx.chorus	48
+eskibeat	cut	88
+euphoria pluck	env	68
+eurodance lead	aatk	36
+eurodance lead	fx.repeats	34
+eurodance lead	fx.reverb	28
+eurodance lead	fx.size	51
+eurodance lead	release	54
+evolve pad	cut	88
+evolve pad	drift	0
+evolve pad	fx.chorus	74
+evolve pad	fx.delay	7
+evolve pad	fx.repeats	16
+evolve pad	fx.reverb	36
+evolve pad	fx.size	70
+evolve pad	release	83
+far choir	cut	94
+far choir	drift	28
+far choir	fx.chorus	60
+far choir	fx.delay	10
+far choir	fx.reverb	36
+farfisa	drift	29
+farfisa	env	18
+farfisa	fx.chorus	64
+farfisa	vamp	60
+farfisa	vcut	12
+fat mini	env	46
+fidget bass	drift	0
+fidget bass	sub	30
+filter pump	cut	80
+filter pump	fx.chorus	50
+filter pump	fx.reverb	24
+filter pump	fx.size	52
+filter pump	release	54
+finger bass	fx.size	0
+finger bass	release	20
+fm bass	fmi	59
+fm bass	vcut	24
+fm marimba	fx.chorus	25
+fm marimba	fx.delay	19
+fm marimba	fx.reverb	37
+fm ratchet	adec	64
+fm ratchet	drift	0
+fm ratchet	fmi	38
+fm ratchet	fx.chorus	52
+fm ratchet	fx.reverb	29
+fm ratchet	fx.size	51
+fm ratchet	release	63
+fold bass	sub	70
+frozen bell	fmi	42
+frozen bell	fx.chorus	11
+frozen bell	fx.delay	16
+frozen bell	fx.reverb	34
+future bell	adec	91
+future bell	drift	0
+future bell	fmi	27
+future bell	fx.chorus	14
+future bell	fx.delay	20
+future bell	fx.reverb	41
+future chord	aatk	34
+future chord	drift	28
+future chord	fx.chorus	70
+future chord	fx.speed	19
+future chord	l2cut	12
+future pluck	adec	74
+future pluck	cut	78
+future pluck	env	62
+future pluck	fdec	47
+future pluck	fx.chorus	58
+future pluck	fx.reverb	21
+future pluck	fx.size	51
+future pluck	release	67
+gamelan	adec	92
+gamelan	drift	0
+gamelan	fmi	28
+gamelan	fx.chorus	46
+gamelan	fx.delay	16
+gamelan	fx.reverb	34
+gate arp	adec	66
+gate arp	fdec	33
+gate arp	fx.chorus	52
+gate arp	fx.reverb	22
+gate arp	fx.size	51
+gate arp	release	57
+gated stab	adec	60
+gated stab	fdec	47
+glacier	cut	97
+glacier	drift	0
+glacier	fx.chorus	80
+glacier	fx.repeats	16
+glacier	fx.reverb	36
+glacier	fx.size	70
+glacier	release	84
+glass keys	drift	0
+glass keys	fmi	49
+glass keys	fx.chorus	84
+glass keys	vamp	70
+glass keys	vcut	36
+goa arp	adec	16
+goa arp	cut	74
+goa arp	env	68
+goa arp	fx.chorus	46
+goa arp	fx.repeats	39
+goa arp	fx.reverb	36
+goa arp	fx.size	49
+goa arp	release	41
+halo pad	fx.chorus	34
+halo pad	fx.delay	0
+halo pad	fx.reverb	44
+halo pad	fx.size	70
+halo pad	release	80
+harmonic drift	drift	0
+harmonic drift	fmi	36
+harmonic drift	fx.chorus	11
+harmonic drift	fx.delay	10
+harmonic drift	fx.reverb	37
+harp pluck	adec	92
+harp pluck	env	40
+harp pluck	fdec	62
+harp pluck	fx.chorus	58
+harp pluck	fx.reverb	23
+harp pluck	fx.size	49
+harp pluck	release	67
+harp pluck	sub	30
+harpsichord	cut	114
+harpsichord	fx.chorus	64
+hollow fifth	aatk	40
+hollow fifth	asus	28
+hollow fifth	cut	82
+hollow fifth	drift	43
+hollow fifth	fdec	46
+hollow fifth	fx.chorus	40
+hollow fifth	l2fade	50
+hollow fifth	l2rate	55
+hollow fifth	pwm	10
+hollow lead	aatk	36
+hollow lead	cut	84
+hollow lead	fx.chorus	50
+hollow lead	fx.repeats	30
+hollow lead	fx.reverb	22
+hollow lead	fx.size	53
+hollow lead	release	58
+home computer	aatk	40
+home computer	asus	30
+home computer	drift	33
+home computer	fdec	48
+home computer	fx.chorus	50
+home computer	l2fade	50
+home computer	l2rate	55
+home computer	pwm	10
+hoover	aatk	36
+hoover	cut	86
+hoover	wide	40
+house chord	adec	60
+house chord	env	44
+house chord	fx.chorus	42
+house chord	fx.reverb	26
+house chord	fx.size	53
+house chord	release	44
+house chord	vamp	62
+hyper pluck	adec	72
+hyper pluck	cut	84
+hyper pluck	env	62
+hyper pluck	fdec	41
+hyper pluck	fx.chorus	62
+hyper pluck	fx.reverb	24
+hyper pluck	fx.size	53
+hyper pluck	release	63
+hyper pluck	wide	40
+hyper saw	aatk	36
+hyper saw	fx.repeats	30
+hyper saw	fx.reverb	22
+hyper saw	fx.size	53
+hyper saw	release	58
+ice crystals	cut	114
+ice crystals	drift	0
+ice crystals	fx.chorus	31
+ice crystals	fx.delay	10
+ice crystals	fx.reverb	37
+italo arp	adec	24
+italo arp	cut	80
+italo arp	env	52
+italo arp	fx.chorus	52
+jove arp	env	58
+jove arp	fx.chorus	14
+jove arp	fx.delay	10
+jove arp	fx.reverb	15
+jove bass	fx.chorus	52
+jove bass	fx.reverb	36
+jove bells	adec	92
+jove bells	fmi	32
+jove bells	fx.chorus	60
+jove bells	fx.delay	6
+jove bells	fx.repeats	10
+jove bells	fx.reverb	42
+jove bells	fx.size	64
+jove bells	release	62
+jove brass	aatk	56
+jove brass	asus	90
+jove brass	cut	76
+jove brass	drift	10
+jove brass	fatk	26
+jove brass	fdec	67
+jove brass	fx.chorus	100
+jove brass	fx.delay	5
+jove brass	fx.repeats	10
+jove brass	fx.reverb	24
+jove brass	fx.size	61
+jove brass	release	68
+jove cross mod	drift	60
+jove cross mod	fx.chorus	27
+jove cross mod	fx.delay	23
+jove cross mod	fx.reverb	35
+jove cross mod	fx.speed	0
+jove cross mod	l2cut	24
+jove cross mod	l2rate	25
+jove eight sync	aatk	40
+jove eight sync	asus	38
+jove eight sync	cut	100
+jove eight sync	drift	54
+jove eight sync	fdec	44
+jove eight sync	fx.chorus	44
+jove eight sync	fx.repeats	30
+jove eight sync	fx.reverb	34
+jove eight sync	fx.size	53
+jove eight sync	l2fade	50
+jove eight sync	l2rate	55
+jove eight sync	l2vib	12
+jove eight sync	release	58
+jove pluck	adec	65
+jove pluck	asus	4
+jove pluck	env	54
+jove pluck	fdec	50
+jove pluck	fx.chorus	72
+jove strings	fx.chorus	85
+jove strings	fx.delay	5
+jove strings	fx.repeats	16
+jove strings	fx.reverb	24
+jove strings	fx.size	53
+jove strings	release	68
+jove sweep	fx.chorus	52
+jove sweep	fx.reverb	36
+jove sweep	fx.size	23
+jove sweep	release	41
+jump glass	adec	68
+jump glass	cut	86
+jump glass	fx.chorus	52
+jump glass	fx.reverb	22
+jump glass	fx.size	51
+jump glass	release	67
+june arp	adec	16
+june arp	drift	60
+june arp	env	58
+june arp	fx.chorus	76
+june arp	fx.reverb	29
+june arp	fx.speed	7
+june arp	l2cut	24
+june arp	l2rate	25
+june bass	drift	60
+june bass	fx.chorus	52
+june bass	fx.reverb	24
+june bass	pwm	70
+june pad	aatk	71
+june pad	fx.chorus	85
+june pad	fx.delay	3
+june pad	fx.repeats	16
+june pad	fx.reverb	21
+june pad	fx.size	61
+june pad	release	72
+june pluck	adec	58
+june pluck	drift	59
+june pluck	env	48
+june pluck	fdec	46
+june pluck	fx.chorus	76
+june pluck	fx.reverb	21
+june pluck	fx.speed	34
+june pluck	l2cut	24
+june pluck	l2rate	25
+june strings	aatk	63
+june strings	drift	29
+june strings	fx.chorus	98
+june strings	fx.repeats	22
+june strings	fx.reverb	31
+june strings	fx.size	53
+june strings	release	72
+kalimba	adec	86
+kalimba	fmi2	20
+kalimba	fx.chorus	58
+kalimba	fx.repeats	5
+kalimba	fx.reverb	37
+kalimba	fx.size	52
+kalimba	release	39
+kosmische	adec	36
+kosmische	cut	98
+kosmische	env	34
+kosmische	fx.chorus	48
+laser zap	fx.chorus	18
+laser zap	fx.delay	11
+laser zap	fx.reverb	29
+lemon magic	asus	18
+lemon magic	drift	33
+lemon magic	fdec	34
+lemon magic	l2fade	50
+lemon magic	l2rate	55
+lemon magic	pwm	10
+mandarin seq	adec	31
+marcato strings	aatk	54
+marcato strings	fx.repeats	4
+marcato strings	fx.reverb	29
+marcato strings	fx.size	50
+marcato strings	release	54
+metal stab	adec	62
+metal stab	fdec	47
+midnight disco	adec	21
+midnight disco	cut	76
+midnight disco	env	58
+midnight disco	fx.chorus	52
+midnight disco	fx.reverb	22
+midnight disco	fx.size	43
+midnight disco	release	49
+mini bass	env	56
+mini brass	aatk	28
+mini brass	asus	100
+mini brass	cut	82
+mini brass	fdec	74
+mini brass	fx.chorus	20
+mini brass	fx.reverb	24
+mini funk	env	64
+mini lead	aatk	36
+mini lead	cut	84
+mini lead	drift	28
+mini lead	fx.chorus	40
+mini lead	fx.reverb	13
+mini sub	cut	58
+mini wah	aatk	36
+mini wah	cut	74
+mini wah	drift	28
+mini wah	fx.chorus	40
+mini wah	fx.reverb	13
+mini wah	l2cut	18
+mini whistle	aatk	38
+mini whistle	fx.chorus	40
+mini whistle	fx.reverb	16
+minimal blip	adec	60
+minimal blip	fx.chorus	42
+minimal blip	fx.reverb	24
+minimal blip	fx.size	51
+minimal blip	release	63
+morph keys	adec	68
+morph keys	drift	0
+morph keys	fx.chorus	70
+morph keys	fx.reverb	24
+morph keys	fx.size	47
+morph keys	release	73
+morph keys	vamp	60
+morph keys	vcut	24
+ms buzz arp	adec	24
+ms buzz arp	cut	68
+ms buzz arp	env	62
+ms buzz arp	fx.reverb	22
+ms buzz arp	fx.size	54
+ms buzz arp	release	57
+ms hp pluck	adec	78
+ms hp pluck	cut	66
+ms hp pluck	env	52
+ms hp pluck	fx.reverb	22
+ms hp pluck	fx.size	52
+ms hp pluck	release	58
+ms noise zap	drift	50
+ms noise zap	fx.chorus	32
+ms noise zap	fx.delay	32
+ms noise zap	fx.reverb	44
+ms noise zap	fx.speed	0
+ms noise zap	l2cut	24
+ms noise zap	l2rate	25
+ms pad	fx.chorus	26
+ms pad	fx.repeats	12
+ms pad	fx.reverb	56
+ms pad	fx.size	54
+ms pad	release	70
+ms scream	aatk	34
+ms twenty	drift	60
+ms twenty	fx.chorus	14
+ms twenty	fx.reverb	9
+ms twenty	l2fade	50
+ms twenty	l2rate	55
+ms twenty	l2vib	12
+music box	cut	114
+music box	drift	10
+music box	fx.chorus	62
+music box	fx.repeats	10
+music box	fx.reverb	52
+music box	fx.size	60
+music box	release	62
+nasal reed	fx.chorus	34
+neon strings	asus	100
+neon strings	fdec	82
+neon strings	fx.chorus	41
+neon strings	fx.delay	9
+neon strings	fx.reverb	45
+nineties organ	fmi	49
+nineties organ	fx.chorus	60
+noise sweep	drift	60
+noise sweep	fx.chorus	20
+noise sweep	fx.delay	41
+noise sweep	fx.reverb	48
+noise sweep	fx.speed	5
+noise sweep	l2cut	24
+noise sweep	l2rate	25
+obie bass	fx.chorus	46
+obie bass	fx.reverb	24
+obie brass	aatk	36
+obie brass	asus	79
+obie brass	cut	76
+obie brass	drift	10
+obie brass	fdec	62
+obie brass	fx.chorus	60
+obie jump	aatk	40
+obie jump	cut	76
+obie jump	fx.chorus	40
+obie jump	fx.repeats	30
+obie jump	fx.reverb	24
+obie jump	fx.size	47
+obie jump	release	58
+obie lead	fx.chorus	30
+obie lead	fx.reverb	23
+obie notch	aatk	61
+obie notch	fx.chorus	90
+obie notch	fx.delay	6
+obie notch	fx.repeats	16
+obie notch	fx.reverb	26
+obie notch	fx.size	61
+obie notch	release	72
+obie pad	aatk	71
+obie pad	cut	74
+obie pad	fx.repeats	16
+obie pad	fx.reverb	32
+obie pad	fx.size	61
+obie pad	release	72
+obie stab	adec	60
+obie stab	cut	74
+obie stab	drift	21
+obie stab	env	58
+obie stab	fdec	48
+obie stab	fx.chorus	58
+obie stab	fx.reverb	27
+obie strings	asus	100
+obie strings	fdec	82
+obie strings	fx.chorus	41
+obie strings	fx.delay	8
+obie strings	fx.reverb	36
+obie sweep	aatk	53
+obie sweep	cut	64
+obie sweep	fx.chorus	34
+obie sweep	fx.reverb	35
+obie sync	drift	70
+obie sync	l2fade	50
+obie sync	l2rate	55
+obie sync	l2vib	9
+octave hop	cut	82
+octave hop	env	52
+octave hop	fx.chorus	52
+orch hit	adec	62
+orch hit	drift	50
+orch hit	fdec	42
+orch hit	fx.chorus	27
+orch hit	fx.delay	25
+orch hit	fx.reverb	37
+orch hit	fx.speed	0
+orch hit	l2cut	24
+orch hit	l2rate	25
+organ table	cut	108
+organ table	fx.chorus	64
+organ table	fx.reverb	23
+oxygenic	aatk	66
+oxygenic	cut	82
+oxygenic	drift	19
+oxygenic	fx.chorus	100
+oxygenic	fx.delay	5
+oxygenic	fx.repeats	22
+oxygenic	fx.reverb	36
+oxygenic	fx.size	63
+oxygenic	release	66
+pigment bloom	aatk	72
+pigment bloom	cut	74
+pigment bloom	fx.chorus	34
+pigment bloom	fx.delay	7
+pigment bloom	fx.repeats	16
+pigment bloom	fx.reverb	36
+pigment bloom	fx.size	70
+pigment bloom	release	70
+pipe organ	aatk	32
+pipe organ	cut	112
+pipe organ	drift	0
+pipe organ	fx.chorus	60
+pizzicato	adec	70
+pizzicato	env	48
+pizzicato	fx.chorus	62
+pizzicato	fx.reverb	20
+pizzicato	fx.size	53
+pizzicato	release	59
+pizzicato	sub	30
+pocket calc	asus	26
+pocket calc	drift	33
+pocket calc	fdec	53
+pocket calc	l2fade	50
+pocket calc	l2rate	55
+pocket calc	pwm	10
+pop square	adec	64
+pop square	fdec	40
+power brass	aatk	34
+power brass	cut	74
+prophecy arp	adec	16
+prophecy arp	drift	60
+prophecy arp	env	54
+prophecy arp	fx.speed	0
+prophecy arp	l2cut	24
+prophecy arp	l2rate	25
+prophecy horns	aatk	58
+prophecy horns	asus	86
+prophecy horns	cut	80
+prophecy horns	env	38
+prophecy horns	fatk	38
+prophecy horns	fdec	62
+prophecy horns	fx.chorus	94
+prophecy horns	fx.delay	5
+prophecy horns	fx.repeats	22
+prophecy horns	fx.reverb	26
+prophecy horns	fx.size	57
+prophecy horns	release	72
+prophecy keys	drift	60
+prophecy keys	fmi	34
+prophecy keys	fx.chorus	64
+prophecy keys	fx.speed	15
+prophecy keys	l2cut	24
+prophecy keys	l2rate	25
+prophecy keys	vamp	60
+prophecy keys	vcut	36
+prophecy low	drift	65
+prophecy mod	adec	86
+prophecy mod	fmi	48
+prophecy mod	fx.chorus	66
+prophecy mod	fx.delay	8
+prophecy mod	fx.repeats	10
+prophecy mod	fx.reverb	38
+prophecy mod	fx.size	62
+prophecy mod	release	62
+prophecy pad	aatk	62
+prophecy pad	cut	74
+prophecy pad	fx.chorus	94
+prophecy pad	fx.delay	5
+prophecy pad	fx.repeats	16
+prophecy pad	fx.reverb	26
+prophecy pad	fx.size	65
+prophecy pad	release	72
+prophecy string	aatk	64
+prophecy string	cut	80
+prophecy string	fx.chorus	94
+prophecy string	fx.reverb	28
+prophecy string	fx.size	59
+prophecy string	release	68
+prophecy sweep	aatk	66
+prophecy sweep	drift	64
+prophecy sweep	fx.chorus	94
+prophecy sweep	fx.delay	5
+prophecy sweep	fx.repeats	10
+prophecy sweep	fx.reverb	20
+prophecy sweep	fx.size	59
+prophecy sweep	fx.speed	0
+prophecy sweep	l2cut	18
+prophecy sweep	l2rate	25
+prophecy sweep	release	68
+prophecy sync	aatk	40
+prophecy sync	cut	97
+prophecy sync	drift	51
+prophecy sync	fx.chorus	44
+prophecy sync	fx.repeats	30
+prophecy sync	fx.reverb	30
+prophecy sync	fx.size	51
+prophecy sync	l2fade	50
+prophecy sync	l2rate	55
+prophecy sync	l2vib	3
+prophecy sync	release	58
+pump house	aatk	0
+pump house	cut	84
+pump house	env	34
+pump house	fx.chorus	60
+pump house	vamp	36
+pump organ	cut	84
+pump organ	fdec	52
+pump organ	fx.chorus	60
+pump saw	drift	0
+pump strings	fdec	82
+pump strings	fx.chorus	80
+pump strings	fx.repeats	4
+pump strings	fx.reverb	32
+pump strings	fx.size	50
+pump strings	release	54
+pump supersaw	fx.delay	14
+pump supersaw	fx.reverb	35
+radio waves	drift	50
+radio waves	fx.chorus	10
+radio waves	fx.delay	35
+radio waves	fx.reverb	31
+radio waves	fx.speed	0
+radio waves	l2cut	24
+radio waves	l2rate	25
+rain glass	drift	55
+rain glass	fx.chorus	10
+rain glass	fx.delay	2
+rain glass	fx.reverb	28
+rain glass	fx.speed	0
+rain glass	l2cut	24
+rain glass	l2rate	25
+ratchet acid	env	78
+rave strings	aatk	61
+rave strings	asus	98
+rave strings	fdec	49
+rave strings	fx.chorus	34
+rave strings	fx.delay	7
+rave strings	fx.reverb	37
+reed lead	fx.chorus	52
+reese drift	sub	70
+retro arp	fx.chorus	14
+retro arp	fx.delay	14
+retro arp	fx.reverb	12
+ring modular	drift	60
+ring modular	fx.chorus	8
+ring modular	fx.delay	29
+ring modular	fx.reverb	25
+ring modular	fx.speed	0
+ring modular	l2cut	24
+ring modular	l2rate	25
+rising zip	fx.chorus	36
+rising zip	fx.reverb	25
+rnb pluck	adec	60
+rnb pluck	fx.chorus	28
+rnb pluck	fx.reverb	19
+root drone	cut	68
+root drone	drift	70
+root drone	fx.chorus	94
+root drone	fx.speed	0
+root drone	l2cut	42
+root drone	l2rate	25
+sample hold	drift	60
+sample hold	fx.chorus	10
+sample hold	fx.delay	27
+sample hold	fx.reverb	37
+sample hold	fx.speed	0
+sample hold	l2cut	24
+sample hold	l2rate	25
+screamer	aatk	40
+screamer	cut	100
+screamer	drift	35
+screamer	fx.chorus	60
+screamer	fx.reverb	11
+screamer	l2fade	50
+screamer	l2rate	55
+screamer	l2vib	12
+sem swell	drift	23
+sem swell	fx.chorus	100
+sem swell	fx.delay	4
+sem swell	fx.repeats	16
+sem swell	fx.reverb	36
+sem swell	fx.size	70
+sem swell	release	72
+serene growl	fx.chorus	31
+serene growl	fx.delay	10
+serene growl	fx.drive	25
+serene growl	fx.reverb	28
+serene pluck	adec	60
+serene pluck	fdec	46
+seven bass	fmi2	36
+seven bass	vcut	100
+seven bell	fx.repeats	16
+seven bell	fx.reverb	59
+seven bell	fx.size	64
+seven bell	release	62
+seven brass	drift	0
+seven brass	fdec	76
+seven brass	fmi	76
+seven brass	fmi2	40
+seven brass	fx.chorus	74
+seven brass	vcut	69
+seven clav	adec	74
+seven clav	fmi	34
+seven clav	fmi2	60
+seven clav	fx.chorus	64
+seven clav	vamp	64
+seven ep	drift	0
+seven ep	fmi	26
+seven ep	fx.chorus	78
+seven ep	vamp	84
+seven harp	adec	94
+seven harp	fmi	23
+seven harp	fmi2	30
+seven harp	fx.chorus	72
+seven marimba	adec	90
+seven marimba	fmi2	24
+seven marimba	fx.chorus	76
+seven marimba	fx.delay	5
+seven marimba	fx.repeats	10
+seven marimba	fx.reverb	40
+seven marimba	fx.size	56
+seven marimba	release	62
+seven organ	fmi	28
+seven tine	adec	92
+seven tine	drift	0
+seven tine	fmi	14
+seven tine	fmi2	24
+seven tine	vcut	100
+sh pwm bass	fx.size	0
+sh pwm bass	release	20
+sh pwm lead	aatk	26
+sh saw lead	aatk	34
+sh saw lead	cut	72
+sh seq	adec	62
+sh seq	cut	72
+sh seq	fdec	31
+sh seq	fx.reverb	22
+sh seq	fx.size	54
+sh seq	release	57
+sh zap	drift	60
+sh zap	fx.chorus	32
+sh zap	fx.delay	38
+sh zap	fx.reverb	44
+sh zap	fx.speed	0
+sh zap	l2cut	24
+sh zap	l2rate	25
+shimmer veil	cut	108
+shimmer veil	drift	24
+shimmer veil	fx.chorus	30
+shimmer veil	fx.delay	5
+shimmer veil	fx.reverb	46
+silk fiddle	fx.chorus	36
+silk pluck	drift	0
+silk pluck	env	52
+silk pluck arp	env	64
+silk pluck arp	fx.chorus	3
+silk pluck arp	fx.delay	2
+silk pluck arp	fx.reverb	5
+silk strings	fx.chorus	34
+silk strings	fx.delay	7
+silk strings	fx.reverb	37
+sine lead	aatk	40
+sine lead	fx.chorus	50
+sine lead	fx.reverb	24
+sine lead	fx.size	43
+sine lead	release	66
+six arp	adec	56
+six arp	cut	78
+six arp	fdec	27
+six arp	fx.chorus	27
+six arp	fx.delay	12
+six arp	fx.reverb	12
+six arp	fx.size	56
+six arp	release	53
+six brass	aatk	32
+six brass	cut	92
+six brass	drift	60
+six brass	fx.chorus	19
+six brass	fx.reverb	10
+six brass	l2fade	50
+six brass	l2rate	55
+six brass	l2vib	12
+six chord	env	50
+six keys	cut	82
+six keys	env	44
+six keys	fx.chorus	80
+six keys	fx.reverb	29
+six keys	vamp	64
+six pwm pad	aatk	70
+six pwm pad	cut	80
+six pwm pad	drift	28
+six pwm pad	fx.chorus	80
+six pwm pad	fx.speed	14
+six pwm pad	l2cut	6
+six pwm pad	l2rate	25
+six strings	aatk	60
+six strings	drift	65
+six strings	fx.chorus	100
+six strings	fx.reverb	32
+six strings	fx.size	48
+six strings	fx.speed	10
+six strings	l2cut	44
+six strings	release	64
+slow bloom	fx.chorus	100
+slow bloom	fx.repeats	16
+slow bloom	fx.reverb	44
+slow bloom	fx.size	70
+slow bloom	release	84
+soft horn	aatk	28
+soft horn	cut	76
+soft horn	drift	0
+soft horn	fatk	20
+soft horn	fx.chorus	74
+soft horn	fx.reverb	30
+soft horn	fx.size	54
+soft horn	release	62
+soft lead	fx.chorus	50
+staccato bows	adec	62
+staccato bows	fdec	39
+starlit pad	aatk	72
+starlit pad	drift	55
+starlit pad	fx.chorus	96
+starlit pad	fx.speed	0
+starlit pad	l2cut	44
+stereo pluck	adec	50
+stereo pluck	cut	76
+stereo pluck	env	62
+stereo pluck	fx.chorus	0
+stereo pluck	fx.delay	11
+stereo pluck	fx.repeats	19
+stereo pluck	fx.reverb	10
+stereo pluck	fx.size	51
+stereo pluck	release	45
+string machine	cut	76
+string machine	fx.chorus	80
+string machine	fx.reverb	26
+string machine	fx.size	62
+string machine	release	62
+string pluck	adec	64
+string pluck	drift	10
+string pluck	fdec	48
+string pluck	fx.chorus	58
+stringer	aatk	58
+stringer	fx.chorus	53
+stringer	fx.delay	0
+stringer	fx.reverb	44
+stringer	fx.size	70
+stringer	release	64
+sub pulse	cut	60
+supersaw	aatk	40
+supersaw	fx.repeats	34
+supersaw	fx.reverb	32
+supersaw	fx.size	51
+supersaw	release	54
+swamp seq	adec	20
+swamp seq	cut	74
+swamp seq	env	66
+swamp seq	fx.chorus	52
+swamp seq	fx.reverb	22
+swamp seq	fx.size	51
+swamp seq	release	57
+sweep pad	cut	66
+sweep pad	fx.chorus	100
+sweep pad	fx.delay	0
+sweep pad	fx.reverb	44
+sweep pad	fx.size	70
+sweep pad	l2cut	18
+sweep pad	l2rate	20
+sweep pad	release	77
+sweet dreamer	aatk	36
+sweet dreamer	cut	80
+sweet dreamer	drift	49
+sweet dreamer	fx.chorus	54
+sweet dreamer	fx.repeats	22
+sweet dreamer	fx.reverb	32
+sweet dreamer	fx.size	49
+sweet dreamer	l2fade	50
+sweet dreamer	l2rate	55
+sweet dreamer	l2vib	6
+sweet dreamer	release	54
+swell brass	aatk	54
+swell brass	asus	100
+swell brass	cut	68
+swell brass	drift	20
+swell brass	fdec	72
+swell brass	fx.chorus	81
+swell brass	fx.delay	8
+swell brass	fx.repeats	16
+swell brass	fx.reverb	25
+swell brass	fx.size	53
+swell brass	release	68
+swell brass	vcut	12
+sync lead	aatk	40
+sync lead	drift	26
+sync lead	fx.chorus	38
+sync lead	fx.repeats	40
+sync lead	fx.reverb	28
+sync lead	fx.size	43
+sync lead	l2cut	12
+sync lead	l2fade	50
+sync lead	l2rate	55
+sync lead	l2vib	3
+sync lead	release	54
+sync scream	aatk	40
+sync scream	drift	41
+sync scream	fx.chorus	40
+sync scream	fx.repeats	30
+sync scream	fx.reverb	22
+sync scream	fx.size	53
+sync scream	l2fade	50
+sync scream	l2rate	55
+sync scream	l2vib	3
+sync scream	release	58
+sync stepper	adec	18
+sync stepper	cut	90
+sync stepper	drift	35
+sync stepper	env	42
+sync stepper	fdec	46
+sync stepper	fx.chorus	42
+sync stepper	fx.reverb	18
+sync stepper	fx.size	51
+sync stepper	fx.speed	0
+sync stepper	l2cut	24
+sync stepper	l2rate	25
+sync stepper	release	53
+sync table	asus	54
+sync table	drift	35
+sync table	fdec	50
+synth piano	adec	88
+synth piano	env	62
+synth piano	fdec	58
+synth piano	vamp	88
+synth piano	vcut	100
+synthwave	aatk	40
+synthwave	cut	82
+synthwave	fx.chorus	44
+synthwave	fx.repeats	22
+synthwave	fx.reverb	24
+synthwave	fx.size	49
+synthwave	release	54
+table scan	aatk	70
+table scan	fx.chorus	98
+table scan	fx.delay	0
+table scan	fx.reverb	44
+table scan	fx.size	70
+table scan	release	62
+tape haze	cut	78
+tape haze	fx.chorus	94
+tape haze	fx.delay	4
+tape haze	fx.reverb	32
+tape haze	l2cut	24
+tempo wobble	drift	0
+three osc bass	env	52
+tick arp	adec	52
+tick arp	fdec	34
+tidal swell	cut	60
+tidal swell	fx.chorus	94
+tidal swell	wide	40
+tine piano	adec	97
+tine piano	fmi	28
+tine piano	fmi2	32
+tine piano	fx.chorus	80
+tine piano	fx.reverb	26
+tine piano	fx.size	51
+tine piano	release	73
+tine piano	vamp	88
+tine piano	vcut	67
+tine piano ep	vamp	81
+trance arp	adec	54
+trance arp	cut	80
+trance arp	env	58
+trance arp	fx.chorus	10
+trance arp	fx.delay	10
+trance arp	fx.repeats	31
+trance arp	fx.reverb	8
+trance arp	fx.size	51
+trance arp	release	53
+trance arp	wide	40
+trance gate	aatk	34
+trance gate	cut	93
+trance gate	fx.chorus	26
+trance gate	wide	65
+trans europe	adec	16
+trans europe	env	52
+trap bell	adec	92
+trap bell	drift	0
+trap bell	fmi	18
+trap bell	fx.chorus	62
+trap bell	fx.repeats	4
+trap bell	fx.reverb	53
+trap bell	fx.size	60
+trap bell	release	62
+tremolo strings	fdec	82
+tremolo strings	fx.repeats	4
+tremolo strings	fx.reverb	29
+tremolo strings	fx.size	50
+tremolo strings	release	56
+trip hop pad	aatk	72
+trip hop pad	cut	70
+trip hop pad	drift	26
+trip hop pad	fx.chorus	93
+trip hop pad	fx.delay	0
+trip hop pad	fx.reverb	44
+trip hop pad	fx.size	70
+trip hop pad	fx.speed	0
+trip hop pad	l2cut	24
+trip hop pad	l2rate	25
+trip hop pad	release	66
+tubular	adec	97
+tubular	cut	102
+tubular	fx.chorus	41
+tubular	fx.delay	16
+tubular	fx.reverb	34
+two six drip	adec	60
+two six drip	drift	60
+two six drip	fdec	40
+two six drip	fx.chorus	16
+two six drip	fx.reverb	42
+two six drip	fx.size	49
+two six drip	fx.speed	0
+two six drip	l2cut	24
+two six drip	l2rate	25
+two six drip	release	63
+two six noise	drift	60
+two six noise	fx.chorus	40
+two six noise	fx.delay	15
+two six noise	fx.reverb	38
+two six noise	fx.speed	0
+two six noise	l2cut	24
+two six noise	l2rate	25
+two six ring	adec	74
+two six ring	cut	93
+two six ring	drift	59
+two six ring	fdec	57
+two six ring	fx.chorus	40
+two six ring	fx.repeats	20
+two six ring	fx.reverb	57
+two six ring	fx.size	60
+two six ring	fx.speed	2
+two six ring	l2cut	24
+two six ring	l2rate	25
+two six ring	release	62
+two six zap	drift	60
+two six zap	fx.chorus	36
+two six zap	fx.delay	38
+two six zap	fx.reverb	50
+two six zap	fx.speed	5
+two six zap	l2cut	24
+two six zap	l2rate	25
+unison pad	fx.chorus	41
+unison pad	fx.delay	8
+unison pad	fx.reverb	41
+uplift pad	aatk	68
+uplift pad	fx.chorus	41
+uplift pad	fx.delay	9
+uplift pad	fx.repeats	22
+uplift pad	fx.reverb	36
+uplift pad	fx.size	63
+uplift pad	release	79
+vapor arp	adec	31
+vapor arp	env	36
+vector air	drift	7
+vector air	fx.chorus	94
+vector air	fx.delay	10
+vector air	fx.repeats	20
+vector air	fx.reverb	34
+vector air	fx.size	65
+vector air	release	68
+vector bells	adec	93
+vector bells	cut	100
+vector bells	drift	0
+vector bells	fx.chorus	61
+vector bells	fx.delay	10
+vector bells	fx.repeats	20
+vector bells	fx.reverb	50
+vector bells	fx.size	60
+vector bells	release	62
+vector choir	cut	74
+vector choir	fx.chorus	69
+vector choir	fx.delay	2
+vector choir	fx.repeats	20
+vector choir	fx.reverb	42
+vector choir	fx.size	65
+vector choir	release	68
+vector drift	fx.chorus	25
+vector drift	fx.delay	3
+vector drift	fx.reverb	34
+vector glass	aatk	61
+vector glass	cut	86
+vector glass	drift	0
+vector glass	fx.chorus	94
+vector glass	fx.delay	8
+vector glass	fx.repeats	20
+vector glass	fx.reverb	34
+vector glass	fx.size	65
+vector glass	release	68
+vector organ	cut	90
+vector organ	fx.chorus	54
+vector organ	fx.repeats	38
+vector organ	fx.reverb	42
+vector organ	fx.size	49
+vector organ	release	36
+vector pad	cut	70
+vector pad	fx.chorus	80
+vector pad	fx.delay	10
+vector pad	fx.repeats	32
+vector pad	fx.reverb	34
+vector pad	fx.size	63
+vector pad	release	72
+vector seq	adec	96
+vector seq	drift	0
+vector seq	env	28
+vector seq	fx.chorus	42
+vector seq	fx.repeats	37
+vector seq	fx.reverb	38
+vector seq	fx.size	47
+vector seq	release	41
+vector spin	cut	82
+vector spin	drift	0
+vector spin	fx.chorus	94
+vector spin	fx.delay	10
+vector spin	fx.repeats	26
+vector spin	fx.reverb	34
+vector spin	fx.size	57
+vector spin	release	68
+velo keys	cut	86
+velo keys	env	62
+velo keys	fx.chorus	80
+velo keys	fx.repeats	22
+velo keys	fx.reverb	28
+velo keys	fx.size	53
+velo keys	release	61
+velo keys	vamp	89
+velvet keys	env	44
+velvet keys	vamp	88
+velvet pad	fx.chorus	41
+velvet pad	fx.delay	9
+velvet pad	fx.repeats	22
+velvet pad	fx.reverb	36
+velvet pad	fx.size	63
+velvet pad	release	76
+vibes	adec	97
+vibes	fmi2	6
+vibes	fx.chorus	80
+vibes	fx.reverb	44
+vibes	fx.size	57
+vibes	release	49
+vibes	vamp	59
+vibes	vcut	100
+vowel arp	adec	31
+vowel arp	cut	94
+vowel arp	env	28
+vowel arp	fx.chorus	46
+vowel arp	fx.repeats	45
+vowel arp	fx.reverb	37
+vowel arp	fx.size	41
+vowel arp	release	41
+warm blanket	cut	70
+warm blanket	drift	29
+warm blanket	fx.chorus	74
+warm blanket	fx.delay	7
+warm blanket	fx.repeats	22
+warm blanket	fx.reverb	36
+warm blanket	fx.size	63
+warm blanket	release	72
+warm pad	fx.chorus	41
+warm pad	fx.delay	9
+warm pad	fx.repeats	22
+warm pad	fx.reverb	36
+warm pad	fx.size	63
+warm pad	release	69
+wave two	drift	50
+wave two	l2fade	50
+wave two	l2rate	55
+wave two	l2vib	12
+wobble table	cut	78
+wobble table	drift	0
+wood mallet	fmi2	26
+wood mallet	fx.chorus	62
+wurly	adec	94
+wurly	cut	112
+wurly	drift	10
+wurly	fdec	52
+wurly	fmi	46
+wurly	fmi2	42
+wurly	fx.chorus	80
+wurly	fx.reverb	34
+wurly	fx.size	51
+wurly	release	73
+wurly	vamp	76
+wurly	vcut	100
+zither pluck	env	62
+zither pluck	fx.chorus	60

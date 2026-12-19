@@ -1,0 +1,370 @@
+dark minimal	13	-5
+pocket calc	77	-25
+lemon magic	120	-35
+jove pluck	-4	-3
+chorus pluck	-17	-87
+string pluck	0	-7
+future pluck	4	-12
+deep stab	0	16
+serene pluck	12	14
+retro arp	52	31
+equinox arp	127	-36
+trans europe	127	-65
+italo arp	127	-36
+pulse arp	-5	-42
+trance arp	5	0
+warm pad	7	-11
+sweep pad	-5	-9
+afterglow	41	-1
+pigment bloom	23	-3
+harpsichord	9	-83
+farfisa	-5	-9
+synth piano	3	-7
+jove cross mod	3	-8
+bubbles	2	-13
+digital rain	-9	-5
+silk strings	-5	-10
+gated stab	-13	4
+new wave lead	27	27
+neon arp	-1	22
+neon strings	-6	-10
+prophecy arp	127	-47
+two six ring	5	-44
+two six drip	0	-88
+jove strings	-4	-9
+jove arp	50	25
+june pluck	-1	22
+june arp	127	-24
+jungle reese	10	-4
+dreamhouse	3	-78
+trip hop pad	3	-14
+goa arp	127	-36
+minimal blip	8	8
+rnb pluck	-3	-10
+jump glass	4	1
+twin layer	27	-4
+swamp seq	12	-1
+octave hop	127	-1
+dragonfly arp	18	-4
+warm sub	7	6
+silk pluck arp	7	-8
+band pluck	1	26
+air pad	10	0
+stereo pluck	1	2
+mini sub	0	12
+mini thump	3	4
+obie pad	21	-3
+obie strings	-3	3
+obie sweep	-5	-4
+obie stab	0	17
+vector pad	127	-41
+vector choir	92	-43
+vector bells	1	-17
+vector air	-8	4
+home computer	-2	1
+ring modular	69	-23
+seven bass	4	-15
+root drone	-2	-12
+black nebula	9	-8
+tidal swell	15	-3
+earth hum	2	-11
+ice crystals	3	-14
+rain glass	8	-19
+june bass	1	-2
+one o one	4	0
+acid line	0	1
+fat mini	1	0
+patch cord bass	8	-3
+jove sweep	0	0
+pro bass	2	0
+moog sub	0	5
+rubber bass	4	-8
+night drive	2	6
+techno rumble	-8	2
+tempo wobble	0	0
+reese drift	0	0
+pump saw	3	0
+fold bass	0	8
+acid fold	2	1
+fold scan bass	7	14
+wobble table	2	5
+sub pulse	4	2
+grind bass	4	-2
+fm bass	9	-7
+prophecy sync	1	0
+obie brass	1	0
+hollow fifth	6	20
+jove eight sync	1	16
+ms twenty	1	2
+mono lead	0	-3
+sine lead	3	2
+sweet dreamer	4	1
+wave two	-7	15
+supersaw	4	-22
+synthwave	2	0
+chip square	-4	13
+chip twelve	19	16
+sync lead	1	2
+screamer	0	0
+wave lead	7	-12
+hoover	4	0
+harp pluck	2	-38
+pizzicato	25	-12
+euphoria pluck	-1	6
+hyper pluck	10	-7
+metal stab	6	-14
+sync table	8	-11
+basic scan	-4	6
+kalimba	-3	-9
+pop square	-4	-10
+silk pluck	0	0
+tick arp	-1	14
+autobahnish	17	13
+mandarin seq	0	-6
+berlin school	0	5
+midnight disco	0	12
+kosmische	127	-20
+vapor arp	107	0
+vowel arp	5	-28
+bubble arp	2	-13
+gate arp	-6	-10
+wave seq	-1	10
+poly glass	-2	-16
+cs dream	1	-4
+stringer	0	3
+jove brass	-2	-2
+sem swell	3	0
+string machine	-2	-8
+oxygenic	1	-1
+blade brass	0	0
+table scan	0	1
+glass pad	1	-6
+vowel pad	13	-4
+evolve pad	3	29
+dark drone	7	0
+tine piano	3	-5
+clav	-10	-50
+wurly	0	-2
+vibes	0	-8
+glass keys	0	-4
+morph keys	8	0
+nineties organ	2	4
+organ table	0	-9
+pipe organ	2	-5
+tubular	0	5
+music box	0	-4
+fm bell	0	0
+wood mallet	3	-13
+future bell	0	0
+harmonic drift	6	-10
+crystal shimmer	1	11
+trap bell	1	-8
+glass scan	51	0
+gamelan	-2	-4
+chime table	13	8
+two six zap	6	-11
+sample hold	0	-3
+laser zap	2	-1
+alien	0	10
+noise sweep	-9	0
+radio waves	3	-4
+serene growl	0	0
+rising zip	2	-4
+riser	5	2
+robot voice	0	0
+velvet pad	4	-3
+aurora pad	-10	-4
+choir haze	11	-20
+deep ocean	3	6
+warm blanket	1	1
+slow bloom	0	-4
+halo pad	10	11
+dream strings	1	-1
+glacier	-3	0
+power brass	1	1
+ep eighty	10	-8
+dx bass	11	-9
+fm marimba	4	-17
+octave bass	5	-8
+orch hit	9	-13
+prophecy brass	-3	-2
+prophecy pad	-4	-5
+prophecy bass	2	-5
+prophecy keys	1	-9
+two six bass	14	-7
+two six lead	0	-2
+two six noise	0	15
+jove bass	2	-1
+jove lead	5	1
+jove bells	0	-8
+june pad	15	-1
+june strings	2	1
+june organ	-4	0
+rave stab	9	-11
+garage bass	8	-12
+gate pad	6	-2
+big beat acid	2	2
+eurodance lead	7	-7
+rave strings	0	1
+electro buzz	0	0
+fidget bass	4	-3
+dutch lead	0	0
+big room stab	1	0
+uplift pad	20	3
+eskibeat	-3	-2
+early wob	2	0
+electroclash	-4	-3
+anchor pulse	20	-9
+ratchet acid	9	-3
+deep anchor	5	3
+fm ratchet	3	-10
+sync stepper	8	-4
+brass section	2	-1
+three osc bass	2	-2
+chorus pwm pad	1	2
+tine piano ep	10	-8
+cinema brass	0	0
+anthem saw	8	-9
+analog strings	0	-3
+sync scream	0	4
+unison pad	6	-2
+breath pad	-4	-10
+hollow lead	7	42
+bell poly	18	-9
+velvet keys	1	-1
+drift lead	0	-2
+hyper saw	6	0
+triad lead	0	-3
+swell brass	1	4
+velo keys	0	2
+breathy flute	-4	6
+prophecy lead	0	8
+prophecy horns	-6	-4
+prophecy string	1	-2
+prophecy mod	0	-7
+prophecy sweep	5	5
+prophecy low	3	3
+seven ep	2	-18
+seven tine	4	-31
+seven bell	16	-9
+seven marimba	4	-15
+seven brass	1	-3
+seven clav	0	-15
+seven harp	1	-9
+seven organ	1	-4
+mini bass	4	6
+mini lead	0	-3
+mini funk	-2	-5
+mini whistle	0	0
+mini squelch	-7	-6
+mini brass	0	-10
+mini wah	1	-4
+obie jump	1	1
+obie bass	0	-1
+obie sync	6	0
+obie lead	-4	-3
+obie notch	-1	-2
+vector glass	0	-8
+vector spin	13	-10
+vector organ	1	-5
+vector seq	4	4
+vector drift	5	-4
+shimmer veil	11	1
+far choir	-7	-10
+deep space	0	-10
+tape haze	-2	-1
+frozen bell	0	-7
+night wind	0	11
+silk fiddle	0	-8
+chord pad	4	-8
+nasal reed	2	-7
+electric grand	0	-10
+soft horn	5	-5
+dub chord	1	14
+zither pluck	0	6
+finger bass	3	4
+reed lead	0	0
+house chord	0	5
+starlit pad	0	-7
+dusty keys	0	-4
+soft lead	2	-5
+cs brass	1	-13
+cs strings	2	0
+cs ribbon	0	4
+cs ring bell	0	21
+cs bass	5	-3
+cs keys	2	10
+cs sweep pad	8	-10
+ms bass	5	-3
+ms scream	13	6
+ms hp pluck	9	-19
+ms noise zap	30	-21
+ms buzz arp	127	-40
+ms pad	-9	-15
+sh pwm bass	8	6
+sh seq	-4	-12
+sh pwm lead	3	-16
+sh saw lead	1	-14
+sh zap	34	-12
+cz bass	7	-28
+cz reso lead	-4	6
+cz bells	0	-14
+cz brass	-6	-16
+cz pad	0	-20
+cz organ	0	-18
+cz piano	0	-20
+six strings	2	-16
+six pwm pad	0	-6
+six brass	0	-1
+six chord	1	6
+six bass	5	7
+six arp	0	13
+six keys	4	-17
+pump supersaw	13	-5
+pump house	8	2
+future chord	3	-1
+ducked sub	5	20
+trance gate	40	8
+filter pump	0	1
+pump strings	-14	-21
+pump organ	-2	0
+staccato bows	2	8
+tremolo strings	-10	-28
+cello lead	5	2
+marcato strings	-16	-24
+upright bass	-3	-13
+slap bass	2	-34
+drawbar organ	0	0
+accordion	3	-1
+harmonica	0	23
+clarinet	0	0
+tenor sax	11	-7
+muted trumpet	5	8
+funk guitar	-1	-8
+drive guitar	2	-3
+koto	2	-16
+steel drum	-1	-17
+xylophone	1	-15
+glockenspiel	1	-17
+pan flute	-5	8
+aah choir	10	-16
+ooh choir	88	-9
+male choir	29	-2
+solina choir	-7	-21
+vox humana	-16	-27
+universe voice	11	0
+breath choir	15	-9
+angel voices	6	-4
+aah stab	-3	9
+vocoder lead	4	-8
+talk box	0	2
+choir mist	-6	-18
+brass sync	5	-3
+hollow pipe	2	-5
+tape keys	0	11
+sub sparkle	15	-24
+chip grit	2	-1
+detune stab	127	-32
+glass marimba	0	0
+acid pluck	4	0
+bell bass	4	-1
