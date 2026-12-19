@@ -155,7 +155,7 @@ Ratchets, jumps and feel: four columns of four settings. Advanced mode.
 
 `T1` to `T4` pick the column the knobs turn, which is lit; the knobs turn its settings from the top, `blue` to `orange`. On this page a turn shows no tip: click a knob to see its tip (even with tips off).
 
-| Knob | vary (`T1`) | vary more (`T2`) | feel (`T3`) | feel more (`T4`) |
+| Knob | `T1` vary | `T2` vary more | `T3` feel | `T4` feel more |
 | --- | --- | --- | --- | --- |
 | `blue` | **RATCHET** | **RATCHET TYPE** | **ACCENT** | **ACCENT ON** |
 | `ochre` | **OCT JUMP** | **JUMP WAY** | **WANDER** | **REACH** |
