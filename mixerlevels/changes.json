@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "version": 1,
+      "date": "2026-12-19",
+      "items": [
+        "First release (0.1): new tapes start with tracks 1 to 4 at 70 on the mixer instead of 99.",
+        "A copy of a tape (shift + T3) keeps the original's levels; tapes saved before install copy at 70.",
+        "No screen and no settings. Tracks 5 to 8 of the 8 tracks pack are left as they are for now."
+      ]
+    }
+  ]
+}

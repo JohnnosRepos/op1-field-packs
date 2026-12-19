@@ -1,0 +1,42 @@
+{
+  "about": "Mixer Levels 0.1: a new tape starts with tracks 1 to 4 at 70 on the mixer instead of 99 (99 is unity gain and the mixer only cuts, so the unit's default leaves no room to bring a track up). A copy of a tape (shift and T3) keeps the original's four levels, which the unit would set back to 99: the pack keeps them with every tape as the member mixerlevels_levels. Pans, tracks 5 to 8 and every other load are left as the unit has them. It shows nothing. It changes no place of the firmware: it writes the unit's four level words and tells the unit the tape changed, as the mixer's knob does, after checking a CRC-32 of the code it relies on (OS 1.7.3). Needs the base.",
+  "name": "mixerlevels",
+  "version": 1,
+  "interface": 1,
+  "build": "build_mixerlevels",
+  "sources": [
+    "mine/mixerlevels/mixerlevels.cpp",
+    "mine/mixerlevels/mixerlevels_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 7,
+    "frame": "mixerlevels_frame",
+    "pick": null,
+    "pictures": false,
+    "input": null,
+    "folders": [],
+    "asks": [
+      {
+        "kind": "keeps",
+        "name": "mixerlevels",
+        "changed": "mixerlevels_changed",
+        "keys": [
+          {
+            "name": "mixerlevels_levels",
+            "files": [
+              "tape"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
