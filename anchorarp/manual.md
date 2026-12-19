@@ -4,7 +4,7 @@ An arpeggiator in two layers, for synth sounds. Hold a chord and Anchor Arp play
 
 ![Anchor Arp's MAIN page in the MORPH view](manual/main.png)
 
-> **Works best with dragonfly fx.** Dragonfly, dragonfly duo and Anchor Arp (on either of them) sound their best with dragonfly fx as the sound's effect: on the sound, hold `shift`, press `T3`, pick **dragonfly fx**, then save the sound so it stays. A future update will, we hope, load it for you.
+> **Works best with dfly fx.** Dragonfly, dragonfly duo and Anchor Arp (on either of them) sound their best with dfly fx as the sound's effect: on the sound, hold `shift`, press `T3`, pick **dfly fx**, then save the sound so it stays. A future update will, we hope, load it for you.
 
 ## New in V2.0
 
@@ -21,7 +21,7 @@ What changed since Anchor Arp V1.0. Settings saved by V1.0 load as they were, an
 - Each layer can play on its own synth or drum sound; on Dragonfly duo the bass and melody play its BASS and MELODY sounds.
 - Time signatures 3/4, 5/4, 6/8 and 7/8, QUANTISE for live chord changes, and ratchets that thin out at faster tempos.
 - 52 presets (five new), new views (morph, lights, city, fireworks) in place of the reeds, a layers strip, tips and a first-run guide.
-- Works best on Dragonfly or Dragonfly duo with dragonfly fx as the effect: shift + T3, pick dragonfly fx, save the sound. Hopefully automatic later.
+- Works best on Dragonfly or Dragonfly duo with dfly fx as the effect: shift + T3, pick dfly fx, save the sound. Hopefully automatic later.
 
 ## Install it and turn it on
 

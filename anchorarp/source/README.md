@@ -2,7 +2,7 @@
 
 The source of `anchorarp.pack`, an open-field card pack (base level 5, a held page from base 33).
 
-> **Works best with dragonfly fx.** Anchor Arp on Dragonfly or dragonfly duo sounds its best with dragonfly fx as the sound's effect: on the sound, hold shift, press T3, pick dragonfly fx, then save the sound. A later update may load it for you (see [open-field issue #365](https://github.com/LaP0573/open-field/issues/365)).
+> **Works best with dfly fx.** Anchor Arp on Dragonfly or dragonfly duo sounds its best with dfly fx as the sound's effect: on the sound, hold shift, press T3, pick dfly fx, then save the sound. A later update may load it for you (see [open-field issue #365](https://github.com/LaP0573/open-field/issues/365)).
 
 | File | What it is |
 | --- | --- |

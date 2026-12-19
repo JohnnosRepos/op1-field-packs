@@ -193,13 +193,34 @@ extern "C" void dragonfly_shown(unsigned where, unsigned how) { shown_where = wh
 
 // ---------------------------------------------------------------- dragonfly fx, the pack's effect (fx.h)
 
+// (19 Dec 2026, John: list Dragonfly suite, whose effect must run on fx train's wagons) dragonfly fx declares wagons
+// (recipe.json). On a host's wagon it plays at OP1F_PLACE_HOSTED + n, and the base hands such a run its four knobs and
+// only the starts of its more values: so the effect keeps each wagon's more values itself, here, and in the wagon's
+// kept text (member "m": two hex digits a value, every one but MFor, at most OP1F_HOSTED_KEPT_MOST bytes in all),
+// which the host saves with its train. On a wagon dragonfly fx is a plain effect: it follows no preset (MFor -1).
+enum { WAGONS = 64 };   // OP1F_PLACE_HOSTED + 0..63 (the base's places 32 to 95)
+static i32 wagon_more[WAGONS][dfx::MCount];   // the frame's to write; the audio thread reads it once wagon_ok is set
+static volatile u8 wagon_ok[WAGONS];          // 1: wagon_more holds the wagon's values (else the starts)
+static volatile u8 wagon_ran[WAGONS];         // 1: a run at that wagon was seen (the audio thread's)
+static volatile u8 wagon_fresh[WAGONS];       // 1: its kept text to be read again (reset's: a new instance)
+static char wagon_text[WAGONS][20];           // the text last read or written, to see the host hand another
+static const i32 kFxStarts[dfx::MCount] = {50, 30, 40, 50, 4, -1, 50, 50, 50};   // recipe.json's starts
+static bool is_wagon(u32 place) { return place >= (u32)OP1F_PLACE_HOSTED && place < (u32)OP1F_PLACE_HOSTED + (u32)WAGONS; }
+
 extern "C" void dragonfly_fx_process(const Op1fEffectBlock* now) OP1F_NAMED("dragonfly_fx_process");
 extern "C" void dragonfly_fx_process(const Op1fEffectBlock* now) {
     if (now->bytes < (u32)FX_BLOCK_LEVEL_8 || now->state == 0) return;
     i32 more[dfx::MCount] = {50, 30, 40, 50, 4, -1, 50, 50, 50};   // the starts, for a host that hands none
-    unsigned count = 0;
-    const int* m = op1f_more_of_effect(now, &count);
-    for (u32 i = 0; m && i < count && i < (u32)dfx::MCount; ++i) more[i] = m[i];
+    if (is_wagon(now->place)) {   // a wagon: its values as the effect keeps them (above)
+        const u32 n = now->place - (u32)OP1F_PLACE_HOSTED;
+        wagon_ran[n] = 1;
+        if (wagon_ok[n]) for (u32 i = 0; i < (u32)dfx::MCount; ++i) more[i] = wagon_more[n][i];
+        more[dfx::MFor] = -1;
+    } else {
+        unsigned count = 0;
+        const int* m = op1f_more_of_effect(now, &count);
+        for (u32 i = 0; m && i < count && i < (u32)dfx::MCount; ++i) more[i] = m[i];
+    }
     // MORPH (14 Dec 2026): the knobs and characters as it has them, along the path of the preset's kind (fx.h)
     i32 knobs[dfx::KCount];
     for (u32 i = 0; i < (u32)dfx::KCount; ++i) knobs[i] = now->values[i];
@@ -211,8 +232,80 @@ extern "C" void dragonfly_fx_process(const Op1fEffectBlock* now) {
 }
 extern "C" void dragonfly_fx_reset(unsigned place, void* state) OP1F_NAMED("dragonfly_fx_reset");
 extern "C" void dragonfly_fx_reset(unsigned place, void* state) {
-    (void)place;
+    if (is_wagon(place)) wagon_fresh[place - (u32)OP1F_PLACE_HOSTED] = 1;   // a new instance there: read its kept text again
     if (state) dfx::reset(*(dfx::State*)state);
+}
+
+// A wagon's kept text, "0123..." (two hex digits a value but MFor), into its values; false if it is not one.
+static bool wagon_parse(const char* t, i32* out) {
+    u32 i = 0, v = 0;
+    const char* q = t;
+    if (*q == '"') ++q;
+    for (u32 k = 0; k < (u32)dfx::MCount; ++k) {
+        if (k == (u32)dfx::MFor) { out[k] = -1; continue; }
+        v = 0;
+        for (u32 d = 0; d < 2u; ++d, ++i) {
+            const char c = q[i];
+            const u32 h = c >= '0' && c <= '9' ? (u32)(c - '0') : c >= 'a' && c <= 'f' ? (u32)(c - 'a' + 10) : 99u;
+            if (h > 15u) return false;
+            v = (v << 4) | h;
+        }
+        out[k] = (i32)(v > 100u ? 100u : v);
+    }
+    return true;
+}
+// The values as the text wagon_parse reads, quoted: a JSON string.
+static void wagon_write(const i32* in, char* t) {
+    static const char hex[] = "0123456789abcdef";
+    u32 i = 0;
+    t[i++] = '"';
+    for (u32 k = 0; k < (u32)dfx::MCount; ++k) {
+        if (k == (u32)dfx::MFor) continue;
+        const u32 v = (u32)df::clampi(in[k], 0, 100);
+        t[i++] = hex[v >> 4]; t[i++] = hex[v & 15u];
+    }
+    t[i++] = '"'; t[i] = 0;
+}
+static bool same_text(const char* a, const char* b) { for (u32 i = 0;; ++i) { if (a[i] != b[i]) return false; if (!a[i]) return true; } }
+static void copy_text(char* to, const char* from, u32 room) { u32 i = 0; for (; i + 1u < room && from[i]; ++i) to[i] = from[i]; to[i] = 0; }
+// Once a frame: each wagon seen running takes its kept text when it is new to it, or when the host handed another
+// (a train loaded); a wagon without one plays the starts.
+static void wagons_keep() {
+    for (u32 n = 0; n < (u32)WAGONS; ++n) {
+        if (!wagon_ran[n]) continue;
+        char t[24];
+        const int got = op1f_value_get(&op1f_card_dragonfly, (u32)OP1F_KEEP_HOSTED, n, "m", t, sizeof t);
+        if (got <= 0) t[0] = 0;
+        if (!wagon_fresh[n] && wagon_ok[n] && same_text(t, wagon_text[n])) continue;
+        wagon_fresh[n] = 0;
+        i32 v[dfx::MCount];
+        if (!(got > 0 && wagon_parse(t, v))) for (u32 k = 0; k < (u32)dfx::MCount; ++k) v[k] = kFxStarts[k];
+        wagon_ok[n] = 0;   // the audio thread takes the starts while the values change
+        for (u32 k = 0; k < (u32)dfx::MCount; ++k) wagon_more[n][k] = v[k];
+        wagon_ok[n] = 1;
+        copy_text(wagon_text[n], t, sizeof wagon_text[n]);
+    }
+}
+// dragonfly fx's more values at a place: a sound's or the master's from the base, a wagon's from its store above.
+static int fx_more_get(u32 where, u32 idx, int* out) {
+    if (!is_wagon(where)) return op1f_more_get(&op1f_card_dragonfly, FX_ASK, where, idx, out);
+    if (idx >= (u32)dfx::MCount) return -1;
+    const u32 n = where - (u32)OP1F_PLACE_HOSTED;
+    *out = idx == (u32)dfx::MFor ? -1 : wagon_ok[n] ? wagon_more[n][idx] : kFxStarts[idx];
+    return 0;
+}
+static void fx_more_set(u32 where, u32 idx, int value) {
+    if (!is_wagon(where)) { op1f_more_set(&op1f_card_dragonfly, FX_ASK, where, idx, value); return; }
+    if (idx >= (u32)dfx::MCount || idx == (u32)dfx::MFor) return;
+    const u32 n = where - (u32)OP1F_PLACE_HOSTED;
+    i32 v[dfx::MCount];
+    for (u32 k = 0; k < (u32)dfx::MCount; ++k) v[k] = wagon_ok[n] ? wagon_more[n][k] : kFxStarts[k];
+    v[idx] = df::clampi(value, 0, idx == (u32)dfx::MTime ? 7 : 100);
+    wagon_more[n][idx] = v[idx];
+    if (!wagon_ok[n]) { for (u32 k = 0; k < (u32)dfx::MCount; ++k) wagon_more[n][k] = v[k]; wagon_ok[n] = 1; }
+    char t[24];
+    wagon_write(v, t);
+    if (op1f_value_set(&op1f_card_dragonfly, (u32)OP1F_KEEP_HOSTED, n, "m", t) == 0) copy_text(wagon_text[n], t, sizeof wagon_text[n]);
 }
 static volatile u32 fx_where, fx_how;
 extern "C" void dragonfly_fx_shown(unsigned where, unsigned how) OP1F_NAMED("dragonfly_fx_shown");
@@ -369,7 +462,7 @@ extern "C" int dragonfly_input(const Op1fInput* e) {
     // to the middle). The frame function sets it.
     if (e->key >= (u32)KEY_BLUE_CLICK && e->key <= (u32)KEY_BLUE_CLICK + 3u && e->mine && (fx_how & (u32)OP1F_SHOWN_UP)) {
         if (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) {
-            const bool row2 = (e->what == (u32)OP1F_DOWN_SHIFT || e->shift != 0) != (shift_latched != 0);
+            const bool row2 = (e->what == (u32)OP1F_DOWN_SHIFT || e->shift != 0 || shift_down != 0) != (shift_latched != 0);   // (19 Dec 2026) shift_down too: see below
             fx_reset_asks = fx_reset_asks | (1u << ((row2 ? 4u : 0u) + (e->key - (u32)KEY_BLUE_CLICK)));
             shift_used = 1;
             return 1;
@@ -382,10 +475,14 @@ extern "C" int dragonfly_input(const Op1fInput* e) {
     // the row the knobs work on now: the shift row while shift is held or latched, not both
     const bool row2 = (e->shift != 0) != (shift_latched != 0);
     const i32 fsteps = e->turn >> 10, fstep = fsteps ? fsteps : (e->turn > 0 ? 1 : -1);
-    if (fx_how & (u32)OP1F_SHOWN_UP) {   // dragonfly fx's page: Dragonfly turns every knob itself, in the frame function
+    if (fx_how & (u32)OP1F_SHOWN_UP) {
+        // (19 Dec 2026, John, on an fx train wagon: "tone not at all and speed only showed 2 bars") the shift row by
+        // shift's own key as well as the turn's flag: the page draws the shift row by the frame's flag, so a turn
+        // whose flag came 0 worked the first row under the shift row's picture.
+        const bool frow2 = (e->shift != 0 || shift_down != 0) != (shift_latched != 0);   // dragonfly fx's page: Dragonfly turns every knob itself, in the frame function
         // (14 Dec 2026, John: CHORUS DELAY REVERB SPACE, and with shift DRIVE SPEED TIME SIZE; the four amounts stay
         // the effect's params 0..3 in their old order, so saved sounds open as they were)
-        const u32 slot = (row2 ? 4u : 0u) + e->key;
+        const u32 slot = (frow2 ? 4u : 0u) + e->key;
         fx_turns[slot] = fx_turns[slot] + (u32)fstep;
         fx_turned = fx_turned + 1u;
         return 1;
@@ -756,11 +853,11 @@ static void apply_fx_turns(u32 where) {
         const bool param = FX_PARAM[i] != 255u;
         const u32 idx = FX_MORE[i];
         if (param ? op1f_param_get(&op1f_card_dragonfly, FX_ASK, where, FX_PARAM[i], &cur) != 0
-                  : op1f_more_get(&op1f_card_dragonfly, FX_ASK, where, idx, &cur) != 0) continue;
+                  : fx_more_get(where, idx, &cur) != 0) continue;
         if (fx_set_last[i] >= 0 && cur - fx_set_last[i] <= 1 && fx_set_last[i] - cur <= 1) cur = fx_set_last[i];
         const int next = df::clampi(cur + d, 0, !param && idx == (u32)dfx::MTime ? 7 : 100);
         if (param) op1f_param_set(&op1f_card_dragonfly, FX_ASK, where, FX_PARAM[i], next);
-        else op1f_more_set(&op1f_card_dragonfly, FX_ASK, where, idx, next);
+        else fx_more_set(where, idx, next);
         fx_set_last[i] = next;
     }
 }
@@ -772,7 +869,7 @@ static void apply_fx_resets(u32 where) {
     if (!asks) return;
     fx_reset_asks = fx_reset_asks & ~asks;
     int pre = -1;
-    op1f_more_get(&op1f_card_dragonfly, FX_ASK, where, dfx::MFor, &pre);
+    fx_more_get(where, dfx::MFor, &pre);
     u8 knobs[4] = {0, 20, 20, 25}, more[dfx::MFor] = {50, 30, 40, 50, 4};   // recipe.json's starts
     if (pre >= 0) {
         const df::FxSet& x = df::kFx[df::preset_index(pre)];
@@ -784,7 +881,7 @@ static void apply_fx_resets(u32 where) {
         fx_set_last[i] = -1;
         if (FX_PARAM[i] != 255u) { op1f_param_set(&op1f_card_dragonfly, FX_ASK, where, FX_PARAM[i], knobs[FX_PARAM[i]]); continue; }
         const u32 idx = FX_MORE[i];
-        op1f_more_set(&op1f_card_dragonfly, FX_ASK, where, idx, idx < (u32)dfx::MFor ? (int)more[idx] : 50);
+        fx_more_set(where, idx, idx < (u32)dfx::MFor ? (int)more[idx] : 50);
     }
 }
 
@@ -1327,7 +1424,7 @@ static void header(void* c, u32 where, bool shift, u32 ms) {
                 op1f_paint_box(c, SCREEN_W - 101 + (i32)(i & 15u) * 6, 44 + (i32)(i >> 4) * 6, 4, 4, i == l->pos ? ORANGE : ((i & 3u) ? DIM : MID));
             gfx::text_right(c, aa::kInter10, SCREEN_W - 6, 59, "anchor arp", REED_HI);
         }
-        if (!st.fx_here) gfx::text(c, aa::kInter13, 6, 60, "load dragonfly fx", WHITE);   // (John 14 Dec: plainer, larger, lower)
+        if (!st.fx_here) gfx::text(c, aa::kInter13, 6, 60, "load dfly fx", WHITE);   // (John 14 Dec: plainer, larger, lower)
         return;
     }
     for (u32 k = 0; k < 4; ++k) {
@@ -1532,7 +1629,7 @@ static void paint(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, bool
         head = mix(head, (u32)v);
     }
     const AaLink* l = link();
-    st.fx_here = (op1f_riding(&op1f_card_dragonfly, FX_ASK) >> where) & 1u;   // this sound's effect is dragonfly fx
+    st.fx_here = where < 32u ? (op1f_riding(&op1f_card_dragonfly, FX_ASK) >> where) & 1u : 0u;   // this sound's effect is dragonfly fx
     head = mix(head, link_live(l, ms) ? (l->pos + 1u) | (l->steps << 8) : 0u);   // the corner's loop
     head = mix(head, shift_latched | (st.fx_here << 1));
     if (!shift) {   // the filter scope moves while the filter envelope falls
@@ -1626,10 +1723,10 @@ static void paint_fx(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, b
     const bool all = !pgx.valid[pic];
     i32 amt[4], chr[dfx::MCount];
     for (u32 i = 0; i < 4u; ++i) { int v = 0; op1f_param_heard(&op1f_card_dragonfly, FX_ASK, where, i, &v); amt[i] = df::clampi(v, 0, 100); }
-    for (u32 i = 0; i < (u32)dfx::MCount; ++i) { int v = 0; op1f_more_heard(&op1f_card_dragonfly, FX_ASK, where, i, &v); chr[i] = v; }
+    for (u32 i = 0; i < (u32)dfx::MCount; ++i) { int v = 0; if (is_wagon(where)) fx_more_get(where, i, &v); else op1f_more_heard(&op1f_card_dragonfly, FX_ASK, where, i, &v); chr[i] = v; }
     u32 head = mix(shift ? 7u : 3u, how & (u32)OP1F_SHOWN_OFF);
     for (u32 i = 0; i < 4u; ++i) head = mix(mix(head, (u32)amt[i]), (u32)chr[i]);
-    head = mix(mix(head, (u32)chr[dfx::MTime]), (u32)chr[dfx::MMorph]);
+    head = mix(mix(mix(head, (u32)chr[dfx::MTime]), (u32)chr[dfx::MMorph]), (u32)chr[dfx::MTilt]);   // (19 Dec 2026, John: "tone does not move at all") TONE too: its ring was redrawn only when another value moved
     if (all || pgx.head[pic] != head) {
         op1f_paint_box(c, 0, 0, SCREEN_W, HEAD_H, BLACK);
         for (u32 k = 0; k < 4u; ++k) {
@@ -1637,7 +1734,7 @@ static void paint_fx(void* c, u32 where, u32 how, bool shift, u32 ms, u32 pic, b
             gfx::text_centre(c, aa::kInter10, mid, 13, FX_TITLES[(shift ? 4u : 0u) + k], KNOB[k]);
             if (shift && k == 1u) {   // the echo's time: a ring like the others (one light a step), its note length inside
                 const i32 tm = df::clampi(chr[dfx::MTime], 0, 7);
-                led_fill(c, mid, 40, (tm * 1463) >> 10, WHITE);
+                led_fill(c, mid, 40, (tm * 14629) >> 10, WHITE);   // (19 Dec 2026, John: "time stops at 2 clicks") 0..100 as the ring takes it: 7 steps fill it
                 gfx::text_centre(c, aa::kInter10, mid, 45, dfx::kDivName[tm], WHITE);
             } else {   // the knob's value: an amount or a more value (FX_PARAM / FX_MORE)
                 const u32 sl = (shift ? 4u : 0u) + k;
@@ -1765,7 +1862,7 @@ static const HelpBox kHelp[5] = {
     {"", {"", "", "", "", ""}},
     {"Dragonfly " DF_VERSION, {"Knobs: preset, brightness, timbre, morph.", "Shift: genre, time, movement, width.",
         "Click blue: the preset in or out of", "favourites. Click another knob: it goes", "back to the middle (the preset as made)."}},
-    {"dragonfly fx " DF_VERSION, {"Knobs: chorus, delay, reverb, mix.", "Shift: chorus speed, echo time, drive, tone.",
+    {"dfly fx " DF_VERSION, {"Knobs: chorus, delay, reverb, mix.", "Shift: chorus speed, echo time, drive, tone.",
         "Click a knob: back to the preset's value.", "Dragonfly's preset sets it all on a sound", "that has picked one."}},
     {"", {"", "", "", "", ""}},   // (the drum mode's, until 19 Dec 2026)
     {"dragonfly duo " DF_VERSION, {"Knobs: bass, melody, dice (click), morph.", "Shift: split, balance, slide, pan.",
@@ -2130,6 +2227,7 @@ extern "C" void dragonfly_frame(const Op1fFrame* now) {
     preset_memory(now);
     if (how & (u32)OP1F_SHOWN_UP) { apply_fav_clicks(where, now->ms); apply_resets(where); apply_preset_turns(where); apply_row_turns(where); }
     follow_presets();
+    wagons_keep();
     if (fhow & (u32)OP1F_SHOWN_UP) { apply_fx_resets(fwhere); apply_fx_turns(fwhere); }
     follow_duo();
     follow_notes(now->ms);

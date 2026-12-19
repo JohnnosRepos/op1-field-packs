@@ -81,6 +81,21 @@ static int& more_of(unsigned ask, unsigned i) { return ask == 3 ? g_dmore[i < 2 
 int op1f_more_get(const Op1fCard*, unsigned ask, unsigned, unsigned i, int* out) { *out = more_of(ask, i); return 0; }
 int op1f_more_heard(const Op1fCard*, unsigned ask, unsigned, unsigned i, int* out) { *out = more_of(ask, i); return 0; }
 int op1f_more_set(const Op1fCard*, unsigned ask, unsigned, unsigned i, int v) { more_of(ask, i) = v; return 0; }
+// (19 Dec 2026) a wagon's kept text (OP1F_KEEP_HOSTED), one member "m" a wagon, as the base keeps it for the host
+static char g_kept[64][48]; static int g_kept_sets;
+static unsigned slen(const char* t) { unsigned n = 0; while (t[n]) ++n; return n; }
+int op1f_value_get(const Op1fCard*, unsigned where, unsigned which, const char*, char* out, unsigned room) {
+    if (where != 16u || which >= 64u || !g_kept[which][0]) return -2;
+    const unsigned n = slen(g_kept[which]); if (n + 1u > room) return -3;
+    for (unsigned i = 0; i <= n; ++i) out[i] = g_kept[which][i];
+    return (int)n;
+}
+int op1f_value_set(const Op1fCard*, unsigned where, unsigned which, const char*, const char* text) {
+    if (where != 16u || which >= 64u) return -1;
+    const unsigned n = text ? slen(text) : 0u; if (n + 7u > 44u) return -3;   // {"m":...} within OP1F_HOSTED_KEPT_MOST
+    for (unsigned i = 0; i <= n; ++i) g_kept[which][i] = text ? text[i] : 0;
+    ++g_kept_sets; return 0;
+}
 static void put(int x, int y, unsigned c, int w = 256) {
     if (x < 0 || y < 0 || x >= 480 || y >= 224) return;
     if (w >= 256) { g_px[y][x] = (unsigned short)c; return; }
@@ -454,4 +469,96 @@ extern "C" __attribute__((visibility("default"))) int probe_knob_load() {
     for (int i = 0; i < 3; ++i) { fr.ms += 33; dragonfly_frame(&fr); }
     if ((int)preset_at(0, false) != 7) bad |= 8;
     return bad;
+}
+
+// (19 Dec 2026) dragonfly fx on a wagon (base 44): its more values kept per wagon, in the wagon's kept text
+extern "C" __attribute__((visibility("default"))) int probe_wagons() {
+    int bad = 0;
+    const u32 w = 3u, place = (u32)OP1F_PLACE_HOSTED + w;
+    for (u32 i = 0; i < 8u; ++i) g_more[i] = 77;   // the sound's own (place 0) values: a wagon must not touch them
+    wagon_ran[w] = 1; wagons_keep();
+    if (!wagon_ok[w] || wagon_more[w][dfx::MMorph] != 50 || wagon_more[w][dfx::MTime] != 4) bad |= 1;   // no text: the starts
+    int v = 0; fx_more_get(place, dfx::MFor, &v); if (v != -1) bad |= 2;   // no preset on a wagon
+    fx_more_set(place, dfx::MMorph, 70);
+    if (wagon_more[w][dfx::MMorph] != 70 || g_kept_sets != 1) bad |= 4;
+    i32 back[dfx::MCount]; if (!wagon_parse(g_kept[w], back) || back[dfx::MMorph] != 70 || back[dfx::MTime] != 4) bad |= 8;
+    if (slen(g_kept[w]) + 7u > 44u) bad |= 16;   // fits the wagon's 44 bytes
+    i32 other[dfx::MCount] = {10, 20, 30, 40, 6, -1, 60, 90, 25};   // the host hands another wagon's text (a train loaded)
+    wagon_write(other, g_kept[w]); wagons_keep();
+    if (wagon_more[w][dfx::MMorph] != 90 || wagon_more[w][dfx::MTilt] != 25 || wagon_more[w][dfx::MTime] != 6) bad |= 32;
+    dragonfly_fx_shown(place, OP1F_SHOWN_UP);   // its page on a wagon: a turn of MIX (slot 3) moves the wagon's own value
+    fx_turns[3] += 2u; ++fx_turned; apply_fx_turns(place);
+    if (wagon_more[w][dfx::MMorph] <= 90 || g_more[dfx::MMorph] != 77) bad |= 64;
+    fx_reset_asks = 1u << 3; apply_fx_resets(place);   // its click: back to the start
+    if (wagon_more[w][dfx::MMorph] != 50) bad |= 128;
+    dragonfly_fx_reset(place, 0); g_kept[w][0] = 0; wagons_keep();   // a new instance there, its text gone: the starts
+    if (wagon_more[w][dfx::MMorph] != 50 || wagon_more[w][dfx::MTilt] != 50) bad |= 256;
+    for (u32 i = 0; i < 8u; ++i) if (g_more[i] != 77) bad |= 512;
+    dragonfly_fx_shown(0, 0);
+    return bad;
+}
+// (19 Dec 2026, John: on a wagon "tone not at all and speed only showed 2 bars") every shift-row knob on a wagon's page,
+// turned all the way down and all the way up, with shift known by its key (the turn's own flag 0) and by the flag:
+// each covers its whole range; the first row and the sound's own values stay put.
+extern "C" __attribute__((visibility("default"))) int probe_wagon_shift() {
+    int bad = 0;
+    const u32 w = 5u, place = (u32)OP1F_PLACE_HOSTED + w;
+    g_kept[w][0] = 0; wagon_ran[w] = 1; dragonfly_fx_reset(place, 0); wagons_keep();
+    for (u32 i = 0; i < 8u; ++i) g_more[i] = 77;
+    dragonfly_fx_shown(place, OP1F_SHOWN_UP);
+    static const int idx[4] = {dfx::MSpeed, dfx::MTime, -1, dfx::MTilt};   // SPEED TIME DRIVE(param 0) TONE
+    for (int how = 0; how < 2; ++how) {
+        const int morph0 = wagon_more[w][dfx::MMorph];
+        Op1fInput sh = {}; sh.bytes = 40; sh.key = KEY_SHIFT; sh.mine = 1;
+        if (how == 0) { sh.what = OP1F_DOWN; dragonfly_input(&sh); }
+        for (int k = 0; k < 4; ++k) for (int dir = -1; dir <= 1; dir += 2) {
+            for (int t = 0; t < 60; ++t) {
+                Op1fInput in = {}; in.bytes = 40; in.what = OP1F_TURN; in.mine = 1; in.key = (unsigned)k; in.turn = dir * 4 * 1024;
+                in.shift = how == 1 ? 1u : 0u;
+                dragonfly_input(&in); apply_fx_turns(place);
+            }
+            int v = 0;
+            if (idx[k] < 0) op1f_param_get(&op1f_card_dragonfly, FX_ASK, place, 0, &v); else fx_more_get(place, (u32)idx[k], &v);
+            const int want = dir < 0 ? 0 : (idx[k] == dfx::MTime ? 7 : 100);
+            if (v != want) bad |= 1 << (how * 8 + k * 2 + (dir > 0));
+        }
+        if (wagon_more[w][dfx::MMorph] != morph0) bad |= 1 << 20;   // MIX, the first row's, untouched
+        if (how == 0) { sh.what = OP1F_UP; dragonfly_input(&sh); }
+    }
+    i32 back[dfx::MCount]; if (!wagon_parse(g_kept[w], back) || back[dfx::MTilt] != 100 || back[dfx::MSpeed] != 100) bad |= 1 << 21;
+    wagons_keep(); if (wagon_more[w][dfx::MTilt] != 100) bad |= 1 << 22;   // the next frame keeps it
+    for (u32 i = 0; i < 8u; ++i) if (g_more[i] != 77) bad |= 1 << 23;
+    dragonfly_fx_shown(0, 0);
+    return bad;
+}
+// (19 Dec 2026, John: "tone does not move at all") the shift row's TONE ring redrawn when TONE alone moves: the
+// header's pixels differ after a turn of TONE and nothing else.
+extern "C" __attribute__((visibility("default"))) int probe_tone_redraw() {
+    const u32 w = 3u, place = (u32)OP1F_PLACE_HOSTED + w;
+    static Op1fFrameHeld fh;   // base 33's frame: the picture held from frame to frame, as on the unit
+    fh.frame.bytes = 48; fh.frame.page = &op1f_card_dragonfly; fh.frame.canvas = g_px; fh.frame.shift = 1; fh.picture = 0; fh.held = 0;
+    i32 v[dfx::MCount] = {60, 45, 40, 70, 5, -1, 50, 35, 20};
+    wagon_write(v, g_kept[w]); wagon_ran[w] = 1; dragonfly_fx_reset(place, 0);
+    dragonfly_shown(0, 0); dragonfly_duo_shown(0, 0); dragonfly_fx_shown(place, OP1F_SHOWN_UP);
+    for (unsigned t = 0; t < 3; ++t) { fh.frame.ms = 9000 + t * 33; dragonfly_frame(&fh.frame); fh.held = 1; }
+    static unsigned short before[64][480];
+    for (int y = 0; y < 64; ++y) for (int x = 0; x < 480; ++x) before[y][x] = g_px[y][x];
+    fx_more_set(place, dfx::MTilt, 90);
+    fh.frame.ms += 33; dragonfly_frame(&fh.frame);
+    int diff = 0;
+    for (int y = 0; y < 64; ++y) for (int x = 360; x < 480; ++x) if (before[y][x] != g_px[y][x]) ++diff;
+    dragonfly_fx_shown(0, 0);
+    return diff ? 0 : 1;
+}
+// (19 Dec 2026) dragonfly fx's page on fx train's wagon 3: (0) its own values, (1) the shift row
+extern "C" __attribute__((visibility("default"))) unsigned short* wagon_shot(int shift) {
+    const u32 w = 3u, place = (u32)OP1F_PLACE_HOSTED + w;
+    fr.bytes = 40; fr.page = &op1f_card_dragonfly; fr.canvas = g_px; fr.shift = shift ? 1 : 0;
+    i32 v[dfx::MCount] = {60, 45, 40, 70, 5, -1, 50, 35, 65};
+    wagon_write(v, g_kept[w]); wagon_ran[w] = 1;
+    g_fx[0] = 10; g_fx[1] = 55; g_fx[2] = 30; g_fx[3] = 40;
+    dragonfly_shown(0, 0); dragonfly_duo_shown(0, 0); dragonfly_fx_shown(place, OP1F_SHOWN_UP);
+    for (unsigned t = 0; t < 3; ++t) { fr.ms = 5000 + t * 33; dragonfly_frame(&fr); }
+    fr.shift = 0;
+    return &g_px[0][0];
 }

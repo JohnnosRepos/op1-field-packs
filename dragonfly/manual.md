@@ -3,12 +3,12 @@
 Dragonfly suite 1.0 is a pack for the OP-1 Field: three instruments in one file, made for arpeggios.
 
 - **Dragonfly**: a synth engine with 277 presets in 29 genres.
-- **dragonfly fx**: an effect, a train of four wagons (drive, chorus, delay, reverb) that Dragonfly sets to suit each preset.
+- **dfly fx**: an effect, a train of four wagons (drive, chorus, delay, reverb) that Dragonfly sets to suit each preset.
 - **dragonfly duo**: a lean engine for Anchor Arp that plays two of Dragonfly's sounds at once, one for the bass notes and one for the melody notes, at about half the processor's work.
 
 > **Recommended: Anchor Arp.** Anchor Arp is a companion arpeggiator pack, installed from the same install page. It plays a chord you hold as a band would, a bass and a melody, and is deeply integrated with Dragonfly suite: it tells Dragonfly and dragonfly duo which notes are bass, melody, ratchets and jumps, and where its loop stands, so their sounds move with the pattern. Dragonfly suite plays fine without it, but we recommend both together. See [Anchor Arp's manual](../anchorarp/manual.md).
 
-> **Recommended: dragonfly fx, loaded by hand.** dragonfly fx is integrated with the suite too: Dragonfly sets its four wagons to suit each preset. The unit doesn't load it for you yet, so add it to each sound yourself: on the sound, hold `shift`, press `T3`, pick **dragonfly fx**, then save the sound so it stays. We hope a future update will load it automatically.
+> **Recommended: dfly fx, loaded by hand.** dfly fx is integrated with the suite too: Dragonfly sets its four wagons to suit each preset. The unit doesn't load it for you yet, so add it to each sound yourself: on the sound, hold `shift`, press `T3`, pick **dfly fx**, then save the sound so it stays. We hope a future update will load it automatically.
 
 A **pack** is a file of custom firmware extensions that open-field loads at start. The **base** (`base.pack`) is the shared pack every other pack needs. An **engine** is what a synth sound plays (the unit's own are FM, string and so on). Dragonfly suite changes no place of the firmware: all three parts appear in the unit's own lists, beside the stock engines and effects.
 
@@ -39,7 +39,7 @@ After installing, restart the unit twice: the first start writes the sounds, and
 
 The header names the knobs in their colours and draws their values: a filter scope between **BRIGHTNESS** and **TIMBRE**, which shows the filter's response as LED columns and kicks up with each note. **MORPH** is the large dial in the middle, with the dragonfly as its pointer; either side of it, bars show what MORPH moves on this preset. At the foot, on the pond, are the preset's name (after a blue disc), a star if it is a favourite, its genre, and how many presets the genre holds.
 
-Anchor notes ripple the water and movement notes send the dragonfly flitting. If the sound's effect is not dragonfly fx, the page says **load dragonfly fx** at the lower left. If the unit switches the engine off for its cost, the page says **switched off**.
+Anchor notes ripple the water and movement notes send the dragonfly flitting. If the sound's effect is not dfly fx, the page says **load dfly fx** at the lower left. If the unit switches the engine off for its cost, the page says **switched off**.
 
 ### The knobs
 
@@ -59,7 +59,7 @@ Anchor notes ripple the water and movement notes send the dragonfly flitting. If
 - **MORPH**: one knob that moves several settings at once, set differently for each preset. Right goes towards brighter, harder, wider or longer; left towards darker, softer, tighter or shorter. Its dial lights from the middle, and the dragonfly turns with it, its wings cool to the left and warm to the right.
 - **TIME** (`shift` + ochre): the whole note shorter or longer (attack, fall and release together, about three times either way). The drawing shows the note's rise and fall.
 - **MOVEMENT** (`shift` + grey): how much the sound moves on its own. Left of the middle the preset's vibrato, filter LFO, pulse-width wander and analogue drift fade to none. Right of it they grow to three times, and a slow filter sweep, a little vibrato and a gentle tremolo join in. The drawing is a slow wave that deepens.
-- **WIDTH** (`shift` + orange): mono at the left end, the preset's own width in the middle, about twice as wide at the right. The bass stays in the middle at any width, and dragonfly fx follows it.
+- **WIDTH** (`shift` + orange): mono at the left end, the preset's own width in the middle, about twice as wide at the right. The bass stays in the middle at any width, and dfly fx follows it.
 
 #### The anchor arp genre's knobs
 
@@ -114,9 +114,11 @@ Anchor Arp tells Dragonfly which of its notes is which (anchor, movement, ratche
 
 Notes you play yourself play the preset as usual.
 
-## dragonfly fx, the effect
+## dfly fx, the effect
 
-dragonfly fx is in the unit's effect list: on a sound, hold `shift` and press `T3`, and pick it. It is a train of four wagons, in the order the sound passes through them: **drive**, **chorus**, a **ping-pong delay** in time with the tempo, and **reverb**. At its lowest a wagon is out of the train and the sound passes it untouched.
+> **Renamed.** In the first 1.0 download this effect was called **dragonfly fx**. Sounds saved with it play dry until you pick **dfly fx** on `T3` again and save the sound.
+
+dfly fx is in the unit's effect list: on a sound, hold `shift` and press `T3`, and pick it. It is a train of four wagons, in the order the sound passes through them: **drive**, **chorus**, a **ping-pong delay** in time with the tempo, and **reverb**. At its lowest a wagon is out of the train and the sound passes it untouched.
 
 | Knob | Turned | With `shift` |
 | --- | --- | --- |
@@ -132,11 +134,11 @@ dragonfly fx is in the unit's effect list: on a sound, hold `shift` and press `T
 
 The wagons along the foot of the page show the train at work: sparks for drive, a moving wave for chorus, echoes for delay, spreading rings for reverb.
 
-**Dragonfly's preset sets the train.** On a sound that plays Dragonfly with dragonfly fx, turning the preset knob sets all four wagons, their characters and the echo's time to suit the new preset (for example no reverb on the basses, a big room on the pads, a dotted echo on the plucks), and puts MIX and TONE back in the middle. Picking dragonfly fx on a Dragonfly sound takes the current preset's settings at once. Tweak the train as you like: saving the sound keeps your tweaks, and loading it again does not undo them. Only turning the preset again resets the train.
+**Dragonfly's preset sets the train.** On a sound that plays Dragonfly with dfly fx, turning the preset knob sets all four wagons, their characters and the echo's time to suit the new preset (for example no reverb on the basses, a big room on the pads, a dotted echo on the plucks), and puts MIX and TONE back in the middle. Picking dfly fx on a Dragonfly sound takes the current preset's settings at once. Tweak the train as you like: saving the sound keeps your tweaks, and loading it again does not undo them. Only turning the preset again resets the train.
 
-dragonfly fx also works on any other sound and on the master, as a plain effect train. Switched off, its echoes and reverb ring out rather than stopping dead.
+dfly fx also works on any other sound and on the master, as a plain effect train. It also works on an fx train wagon, each wagon with its own settings, saved with the train; there it follows no preset. Switched off, its echoes and reverb ring out rather than stopping dead.
 
-![dragonfly fx's page](manual/fx.png)
+![dfly fx's page](manual/fx.png)
 
 ## dragonfly duo, the lean engine for Anchor Arp
 
@@ -215,10 +217,10 @@ The sign hides while `shift` is held.
 
 ## The help key
 
-Press the unit's help key on any of the three pages for a box of what that page's knobs and clicks do, with the version (**Dragonfly 1.0**, **dragonfly fx 1.0** or **dragonfly duo 1.0**). Press it again to close the box.
+Press the unit's help key on any of the three pages for a box of what that page's knobs and clicks do, with the version (**Dragonfly 1.0**, **dfly fx 1.0** or **dragonfly duo 1.0**). Press it again to close the box.
 
 ## Without the pack
 
-Sounds saved with Dragonfly, dragonfly fx or dragonfly duo keep their settings. With open-field but without this pack, the sounds are silent and `T1` says `'dragonfly' is not on this unit` (or `'dragonfly duo'`). Put the pack back and they play again.
+Sounds saved with Dragonfly, dfly fx or dragonfly duo keep their settings. With open-field but without this pack, the sounds are silent and `T1` says `'dragonfly' is not on this unit` (or `'dragonfly duo'`). Put the pack back and they play again.
 
 > **At your own risk.** open-field changes your unit's firmware. Not made, endorsed or supported by Teenage Engineering.

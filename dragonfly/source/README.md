@@ -2,12 +2,12 @@
 
 The source of `dragonfly.pack`, an open-field card pack (base level 10: a synth engine, with its values as heard).
 
-> **Works best with dragonfly fx.** Dragonfly, dragonfly duo and Anchor Arp sound their best with dragonfly fx as the sound's effect: on the sound, hold shift, press T3, pick dragonfly fx, then save the sound. A later update may load it for you (see [open-field issue #365](https://github.com/LaP0573/open-field/issues/365)). After installing, restart the unit twice before the sound browser shows the dragonfly and dragonfly duo sounds (they need 20 free sound slots).
+> **Works best with dfly fx.** Dragonfly, dragonfly duo and Anchor Arp sound their best with dfly fx as the sound's effect: on the sound, hold shift, press T3, pick dfly fx, then save the sound. A later update may load it for you (see [open-field issue #365](https://github.com/LaP0573/open-field/issues/365)). After installing, restart the unit twice before the sound browser shows the dragonfly and dragonfly duo sounds (they need 20 free sound slots).
 
 | File | What it is |
 | --- | --- |
 | `synth.h` | The voice: oscillators, filter, envelopes, the knobs' meaning, Anchor Arp's roles. No unit code, so the host tests and the browser preview build it as it is. |
-| `fx.h`, `fx_tables.h`, `tools/gen_fx_tables.py`, `tests/fx_test.cpp` | dragonfly fx, the effect train: its sound work, its tables and its host test. |
+| `fx.h`, `fx_tables.h`, `tools/gen_fx_tables.py`, `tests/fx_test.cpp` | dfly fx, the effect train: its sound work, its tables and its host test. |
 | `presets.h`, `tools/gen_presets.py` | The 277 presets in 29 genres (359 entries, retired ones playing their twins), written by the script (edit the script, then run it). |
 | `wavetables.h`, `tools/gen_wavetables.py` | Wave mode's 8 banks of 8 frames at three band widths, written by the script. |
 | `tables.h`, `tools/gen_tables.py` | Note steps, filter words, sine, decays, the drive's curve. |

@@ -194,8 +194,8 @@ op1f_card_dragonfly_ask_0_sound_3:
 .type op1f_card_dragonfly_ask_1, STT_OBJECT
 op1f_card_dragonfly_ask_1:
     .long 196
-    .ascii "dragonfly fx"
-    .fill 4, 1, 0
+    .ascii "dfly fx"
+    .fill 9, 1, 0
     .long 2
     .long dragonfly_fx_shown
     .ascii "delay"
@@ -227,7 +227,7 @@ op1f_card_dragonfly_ask_1:
     .long 100
     .long 25
     .long 0
-    .long 0
+    .long 1
     .long 9
     .long op1f_card_dragonfly_ask_1_more
 .size op1f_card_dragonfly_ask_1, .-op1f_card_dragonfly_ask_1
