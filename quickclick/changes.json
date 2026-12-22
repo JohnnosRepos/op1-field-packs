@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 6,
+      "date": "2026-12-22",
+      "items": [
+        "The accent now plays on beat one of the recording after a count-in, and the count-in itself has no accent."
+      ]
+    },
+    {
       "version": 5,
       "date": "2026-12-22",
       "items": [

@@ -148,12 +148,14 @@ extern "C" int quickclick_input(const Op1fInput* e) {
 // nothing allocated, no line written, nothing in 64 bits.
 static const u32 CLICK_LEFT = 0x11902aa0u;     // the sound's two buffers, 64 samples each, the click adds into both
 static const u32 CLICK_RIGHT = 0x119029a0u;
+static const u32 CLICK_START = 0x848c71fcu;    // a byte, not 0 in the block in which a click begins (the routine reads it as its first argument)
+static const u32 COUNTING_IN = 0x84c680d4u;    // a byte, not 0 while the unit counts in: the routine that sets the two bytes below then takes its count-in path
 static const u32 FIRST_BEAT = 0x848c71fdu;     // a byte, not 0 while the beat is the first of a bar
 enum { CLICK_FRAMES = 64, BOOST_Q8 = 0 };      // the click itself is left as it is
 enum { CAP = 2048, LAG_BLOCKS = 5, STEP_Q8 = 384, LAYER_Q8 = 384 };   // the layer: the click 1.5 times as fast (a fifth up), 2 blocks after it, half as loud again
 static int snap[CLICK_FRAMES];
 static int cap[CAP + 4];                        // what the click added, block after block, from the first beat's start
-static u32 boost_now, was_on, cap_n, rp, blocks, playing, click_calls, boosts;
+static u32 boost_now, pending, was_on, cap_n, rp, blocks, playing, click_calls, boosts;
 static int sat_add(int a, int b) {
     const int r = (int)((u32)a + (u32)b);
     if (a > 0 && b > 0 && r < 0) return 0x7fffffff;
@@ -162,9 +164,10 @@ static int sat_add(int a, int b) {
 }
 extern "C" void quickclick_click_before(void) OP1F_NAMED("quickclick_click_before");
 extern "C" void quickclick_click_before(void) {
-    boost_now = byte(FIRST_BEAT) ? 1u : 0u;
+    boost_now = (byte(FIRST_BEAT) && !byte(COUNTING_IN)) ? 1u : 0u;      // no accent on the count-in
     ++click_calls;
-    if (!boost_now) { was_on = 0; playing = 0; return; }
+    if (byte(CLICK_START)) pending = boost_now;            // a click begins in this block: a first beat's copy starts with it, any other beat's does not
+    if (!boost_now) { was_on = 0; playing = 0; pending = 0; return; }
     const volatile int* l = (const volatile int*)CLICK_LEFT;
     for (u32 i = 0; i < (u32)CLICK_FRAMES; ++i) snap[i] = l[i];
 }
@@ -174,7 +177,8 @@ extern "C" void quickclick_click_after(void) {
     boost_now = 0;
     volatile int* l = (volatile int*)CLICK_LEFT;
     volatile int* r = (volatile int*)CLICK_RIGHT;
-    if (!was_on) { was_on = 1; cap_n = 0; rp = 0; blocks = 0; playing = 1; ++boosts; }   // the first block of a first beat
+    if (pending) { pending = 0; was_on = 1; cap_n = 0; rp = 0; blocks = 0; playing = 1; ++boosts; }   // the first block of a click on a first beat
+    if (!was_on) return;                                   // a first beat that began before the pack was there: left as it is
     const bool room = cap_n + CLICK_FRAMES <= (u32)CAP;
     for (u32 i = 0; i < (u32)CLICK_FRAMES; ++i) {
         const int d = (int)((u32)l[i] - (u32)snap[i]);     // what the click added to this sample
@@ -228,7 +232,7 @@ static void rounded(void* canvas, int x, int y, int w, int h, unsigned colour) {
     }
 }
 // The pack's version, shown dim at the right of every notice so it can be read on the unit (the recipe's version).
-static const char VERSION_TEXT[] = "v5";
+static const char VERSION_TEXT[] = "v6";
 static const unsigned DIM = OP1F_COLOUR(0x60, 0x62, 0x5c);
 static void notice(void* canvas, const char* t, unsigned colour) {
     const int tw = text_width(t), vw = text_width(VERSION_TEXT);
