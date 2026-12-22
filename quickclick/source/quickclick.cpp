@@ -26,15 +26,15 @@
 // The frame function paints a short notice (text in Inter, SIL Open Font Licence, font.h) and writes the log; the input
 // function writes neither.
 //
-// The accent (version 3, a tick since version 6): while the tape plays and the metronome is on, a sound stage at the master's out adds a short
-// tick, like the metronome's own click, on beat one of every bar (four beats, as the unit's metronome counts them), and on the loop's first
-// beat each time the tape's loop comes round. Its level follows the metronome's level, so off is silent too. The bar
-// line is found from the tape's place and the block's period: the place's phase in a bar falls back while the place
-// moves on by less than half a bar. The tape's words it reads (read only; Tape Suite names them):
-//   0x11905a18  the tape's place: frames (44,100 a second) times 64, signed
-//   0x84c62220  the tape loop's in, in frames
-//   0x11905a4d  a byte, not 0 while the tape loop is set
-
+// The accent (version 5): beat one of every bar is louder, through the unit's own click. The unit's metronome makes its
+// click in one routine of the firmware (two, for the metronome's two sounds) that adds the click into the sound's two
+// buffers once a block, and keeps a flag that says the beat is the first of a bar (four beats). Two small routines of
+// the pack stand at the first instructions of those two (hook.s): one keeps the 64 samples of the left buffer, the
+// firmware's routine runs as ever, and the other takes what the click added out again and mixes a copy of it, played 1.5 times as fast (a fifth higher), into both buffers, on a beat
+// one. The click so keeps its level, its sound and its place in the sound; nothing of it is played by the pack.
+// The patch table is made from profile.json; the routines run on the audio thread.
+// Words it reads (read only): the flag of the first beat of a bar, one byte, and the two buffers.
+//
 #include "build_r6e_card.h"
 #include "font.h"
 
@@ -70,9 +70,6 @@ static volatile u32 last_on, last_level, last_was;  // the last switch: on or of
 static volatile u32 refusals;           // presses that found the settings not as expected
 static volatile u32 armed;              // shift held when the orange knob went down on the tempo screen
 static volatile int remembered;         // the level to come back to, 0 for none yet
-static volatile u32 accent_level;       // written by the frame function: the metronome's level now, 0 when unknown
-static volatile u32 accent_kind;        // written by the frame function: the metronome's sound (0 or 1), 0 when unknown
-static volatile u32 accents;            // written by the stage: accents played since the start
 
 static inline u32 word(u32 at) { return *(volatile u32*)at; }
 static inline int number(u32 at) { return *(volatile int*)at; }
@@ -147,69 +144,58 @@ extern "C" int quickclick_input(const Op1fInput* e) {
 }
 
 
-// ---- the accent: a sound stage at the master's out, on the audio thread. It allocates nothing, writes no line and
-// calls nothing; no division but its own shift and subtract, nothing in 64 bits.
-static const u32 TAPE_PLACE = 0x11905a18u;
-static const u32 TAPE_LOOP_IN = 0x84c62220u;
-static const u32 TAPE_LOOP_SET = 0x11905a4du;
-enum { BLOCK_LEVEL_6 = 36, LOOP_NEAR64 = 1024 * 64 };   // a wrap that lands within 1024 frames of the loop's in
-static const short kSine[64] = {0, 3212, 6393, 9512, 12539, 15446, 18204, 20787, 23170, 25329, 27245, 28898, 30273, 31356,
-    32137, 32609, 32767, 32609, 32137, 31356, 30273, 28898, 27245, 25329, 23170, 20787, 18204, 15446, 12539, 9512, 6393,
-    3212, 0, -3212, -6393, -9512, -12539, -15446, -18204, -20787, -23170, -25329, -27245, -28898, -30273, -31356, -32137,
-    -32609, -32767, -32609, -32137, -31356, -30273, -28898, -27245, -25329, -23170, -20787, -18204, -15446, -12539, -9512,
-    -6393, -3212};
-static u32 umod(u32 a, u32 b) {                            // a mod b, b not 0: shift and subtract
-    u32 r = 0;
-    for (int i = 31; i >= 0; --i) {
-        r = (r << 1) | ((a >> i) & 1u);
-        if (r >= b) r -= b;
-    }
-    return r;
-}
+// ---- the accent: two routines on the audio thread, called by hook.s around the firmware's click routine. No division,
+// nothing allocated, no line written, nothing in 64 bits.
+static const u32 CLICK_LEFT = 0x11902aa0u;     // the sound's two buffers, 64 samples each, the click adds into both
+static const u32 CLICK_RIGHT = 0x119029a0u;
+static const u32 FIRST_BEAT = 0x848c71fdu;     // a byte, not 0 while the beat is the first of a bar
+enum { CLICK_FRAMES = 64, BOOST_Q8 = 0 };      // the click itself is left as it is
+enum { CAP = 2048, LAG_BLOCKS = 5, STEP_Q8 = 384, LAYER_Q8 = 384 };   // the layer: the click 1.5 times as fast (a fifth up), 2 blocks after it, half as loud again
+static int snap[CLICK_FRAMES];
+static int cap[CAP + 4];                        // what the click added, block after block, from the first beat's start
+static u32 boost_now, was_on, cap_n, rp, blocks, playing, click_calls, boosts;
 static int sat_add(int a, int b) {
     const int r = (int)((u32)a + (u32)b);
     if (a > 0 && b > 0 && r < 0) return 0x7fffffff;
     if (a < 0 && b < 0 && r >= 0) return (int)0x80000000u;
     return r;
 }
-static u32 had, last_place, last_phase;                    // the stage's alone
-static u32 ping_a, ping_env, ping_step, ping_fall;
-
-extern "C" void quickclick_accent(const Op1fBlock* b) OP1F_NAMED("quickclick_accent");
-extern "C" void quickclick_accent(const Op1fBlock* b) {
-    if (b->bytes < (u32)BLOCK_LEVEL_6) return;
-    const u32 level = accent_level;
-    const int raw = number(TAPE_PLACE);
-    const u32 bar = (b->period >> 5) * 3u;                 // four beats in frames times 64
-    if (!b->playing || level == 0 || bar == 0 || raw < 0) had = 0;
-    else {
-        const u32 place = (u32)raw, phase = umod(place, bar);
-        bool hit = false;
-        if (!had) hit = phase < 128u * 64u;                // the tape starts on a bar line
-        else {
-            const int moved = (int)(place - last_place);
-            if (moved >= 0 && (u32)moved < (bar >> 1)) hit = phase < last_phase;   // on past a bar line
-            else if (byte(TAPE_LOOP_SET)) {                // a jump: the loop came round to its first beat
-                const int in = number(TAPE_LOOP_IN);
-                const int off = raw - in * 64;
-                hit = in >= 0 && off > -LOOP_NEAR64 && off < LOOP_NEAR64;
-            }
-        }
-        if (hit) { ping_a = 0; ping_env = 32767u;
-                  if (accent_kind) { ping_step = 97391548u; ping_fall = 7; }   // the second sound: 1 kHz, shorter
-                  else { ping_step = 184070025u; ping_fall = 8; }             // the first: 1.9 kHz, a major third above 1.5
-                  accents = accents + 1u; }
-        had = 1; last_place = place; last_phase = phase;
+extern "C" void quickclick_click_before(void) OP1F_NAMED("quickclick_click_before");
+extern "C" void quickclick_click_before(void) {
+    boost_now = byte(FIRST_BEAT) ? 1u : 0u;
+    ++click_calls;
+    if (!boost_now) { was_on = 0; playing = 0; return; }
+    const volatile int* l = (const volatile int*)CLICK_LEFT;
+    for (u32 i = 0; i < (u32)CLICK_FRAMES; ++i) snap[i] = l[i];
+}
+extern "C" void quickclick_click_after(void) OP1F_NAMED("quickclick_click_after");
+extern "C" void quickclick_click_after(void) {
+    if (!boost_now) return;
+    boost_now = 0;
+    volatile int* l = (volatile int*)CLICK_LEFT;
+    volatile int* r = (volatile int*)CLICK_RIGHT;
+    if (!was_on) { was_on = 1; cap_n = 0; rp = 0; blocks = 0; playing = 1; ++boosts; }   // the first block of a first beat
+    const bool room = cap_n + CLICK_FRAMES <= (u32)CAP;
+    for (u32 i = 0; i < (u32)CLICK_FRAMES; ++i) {
+        const int d = (int)((u32)l[i] - (u32)snap[i]);     // what the click added to this sample
+        if (room) cap[cap_n + i] = d;
+        l[i] = snap[i];                                    // and taken out again: the low click is not heard on a first beat
+        r[i] = (int)((u32)r[i] - (u32)d);
     }
-    if (!ping_env) return;
-    const int gain = accent_kind ? (int)((level * 51u) >> 3) : (int)((level * 9u) >> 1);   // in step with the metronome; the second sound 3 dB louder: level 64 is 408 or 288
-    int* l = b->left; int* r = b->right;
-    for (u32 i = 0; i < b->frames; ++i) {
-        const int v = (((int)kSine[ping_a >> 26] * (int)ping_env) >> 10) * gain;   // one sine
-        l[i] = sat_add(l[i], v); r[i] = sat_add(r[i], v);
-        ping_a += ping_step;
-        ping_env -= (ping_env >> ping_fall) + 1u;          // a short tick: down by half in some 2 to 4 ms
-        if (ping_env > 32767u || ping_env < 16u) { ping_env = 0; break; }
+    if (cap_n + CLICK_FRAMES <= (u32)CAP) cap_n += CLICK_FRAMES;
+    ++blocks;
+    if (!playing || blocks <= (u32)LAG_BLOCKS) return;
+    for (u32 i = 0; i < (u32)CLICK_FRAMES; ++i) {
+        const u32 pos = rp >> 8;
+        if (pos + 1 >= cap_n) { playing = 0; break; }          // the copy has caught up with what the click has made so far: it ends here
+        const int a = cap[pos], b = cap[pos + 1];
+        const int v = a + (int)(((int)((u32)b - (u32)a) >> 8) * (int)(rp & 255u));
+        const u32 left = cap_n - pos;                           // how much of the click is still ahead of the copy
+        const int g = left >= 256u ? (int)LAYER_Q8 : (int)((LAYER_Q8 * left) >> 8);   // a fade-out as the copy nears it, so that it does not stop with a click
+        const int add = (v >> 8) * g;
+        l[i] = sat_add(l[i], add);
+        r[i] = sat_add(r[i], add);
+        rp += (u32)STEP_Q8;
     }
 }
 
@@ -242,7 +228,7 @@ static void rounded(void* canvas, int x, int y, int w, int h, unsigned colour) {
     }
 }
 // The pack's version, shown dim at the right of every notice so it can be read on the unit (the recipe's version).
-static const char VERSION_TEXT[] = "v4";
+static const char VERSION_TEXT[] = "v5";
 static const unsigned DIM = OP1F_COLOUR(0x60, 0x62, 0x5c);
 static void notice(void* canvas, const char* t, unsigned colour) {
     const int tw = text_width(t), vw = text_width(VERSION_TEXT);
@@ -256,18 +242,9 @@ static void notice(void* canvas, const char* t, unsigned colour) {
 }
 
 static struct {
-    u32 seen, refusals_seen, said_start, said_kind;
+    u32 seen, refusals_seen, said_start, said_boost;
     u32 until;                                             // the notice shows until this time, in ms
 } state;
-
-// The metronome's sound (the red knob's click on the tempo screen): taken to be the setting after the level, at +0x88,
-// read only and only when it looks like a setting of two values (step 1, least 0, most 1). Otherwise -1.
-static int kind_of(u32 t) {
-    const u32 k = t + 0x88u;
-    if (number(k + 0x0c) != 1 || number(k + 0x14) != 0 || number(k + 0x18) != 1) return -1;
-    const int v = number(k + 0x10);
-    return v == 0 || v == 1 ? v : -1;
-}
 
 static const char* text_for(u32 on) { return on ? "metronome on" : "metronome off"; }
 
@@ -294,12 +271,10 @@ extern "C" void quickclick_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     if (!state.said_start) {
         state.said_start = 1;
-        op1f_log(3, LOG_FILE, 1, tempo() ? "quickclick v4: ready, shift + metronome switches the metronome"
+        op1f_log(3, LOG_FILE, 1, tempo() ? "quickclick v5: ready, shift + metronome switches the metronome"
                                          : "quickclick: the tempo settings are not where OS 1.7.3 keeps them yet");
     }
-    { const u32 t = tempo(); accent_level = t ? (u32)number(t + METRONOME + 0x10) : 0u;
-      const int k = t ? kind_of(t) : -1; accent_kind = k > 0 ? 1u : 0u;
-      if (t && !state.said_kind) { state.said_kind = 1; op1f_log(3, LOG_FILE, 4, "quickclick v4: the metronome's sound %s", k < 0 ? "not found at +0x88, the first sound's tick" : k ? "is the second" : "is the first"); } }
+    if (!state.said_boost && boosts) { state.said_boost = 1; op1f_log(3, LOG_FILE, 4, "quickclick v5: the first beat's click boosted (%u clicks seen, %u boosted)", click_calls, boosts); }
     const u32 n = switches;
     if (n != state.seen) {
         state.seen = n;

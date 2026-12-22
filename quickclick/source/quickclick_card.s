@@ -21,7 +21,7 @@ op1f_card_quickclick_level:
 .global op1f_card_quickclick
 .type op1f_card_quickclick, STT_OBJECT
 op1f_card_quickclick:
-    .long 0x44524143, 64, 6, 4
+    .long 0x44524143, 64, 6, 5
     .ascii "quickclick"
     .fill 6, 1, 0
     .long quickclick_frame
@@ -30,24 +30,6 @@ op1f_card_quickclick:
     .long quickclick_input
     .long 0
     .long 0
-    .long op1f_card_quickclick_asks
-    .long 1
+    .long 0
+    .long 0
 .size op1f_card_quickclick, .-op1f_card_quickclick
-.global op1f_card_quickclick_asks
-.type op1f_card_quickclick_asks, STT_OBJECT
-op1f_card_quickclick_asks:
-    .long 3, 44, op1f_card_quickclick_ask_0
-.size op1f_card_quickclick_asks, .-op1f_card_quickclick_asks
-.global op1f_card_quickclick_ask_0
-.type op1f_card_quickclick_ask_0, STT_OBJECT
-op1f_card_quickclick_ask_0:
-    .long 44
-    .ascii "accent"
-    .fill 10, 1, 0
-    .long 0
-    .long 0
-    .long 3
-    .long 12000
-    .long 0
-    .long quickclick_accent
-.size op1f_card_quickclick_ask_0, .-op1f_card_quickclick_ask_0

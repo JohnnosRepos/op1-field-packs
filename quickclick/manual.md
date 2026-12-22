@@ -7,7 +7,7 @@ The OP-1's metronome off and back on with one press, from any screen.
 `shift` + `metronome`
 
 1. Hold `shift` and press the `metronome` key, on any screen. You stay on the screen you were on.
-2. A notice at the top says **metronome off** or **metronome on** for a moment. The pack's version (for example **v3**) shows dim at its right.
+2. A notice at the top says **metronome off** or **metronome on** for a moment. The pack's version (for example **v5**) shows dim at its right.
 3. Press it again to switch back.
 
 On the tempo screen, `shift` + a click of the `orange` knob does the same. The tempo screen shows the level itself, so no notice comes up there.
@@ -25,11 +25,11 @@ The level is set the same way the `orange` knob sets it, so the unit keeps it as
 
 ## Accent on beat one
 
-While the tape plays and the metronome is on, Quick Click adds a short tick, like the metronome's own click, on beat one of every bar, so the bar's start sounds a little louder. When the tape's loop is set, the tick also lands on the loop's first beat each time the loop comes round.
+While the metronome clicks, the first beat of every bar sounds a higher tone than the other beats, so the bar's start stands out.
 
-- It plays at the metronome's level, so switching the metronome off silences it too.
-- Its tick follows the metronome's sound, picked with the `red` knob's click on the tempo screen.
+- It is the unit's own click, so it follows the metronome's level and sound, and goes wherever the stock click goes. Switching the metronome off silences it too.
 - It counts bars of four beats, as the unit's metronome does.
+- The accent is made by two small changes of the unit's click routines (OS 1.7.3), which the pack checks before it applies them.
 
 ## Good to know
 

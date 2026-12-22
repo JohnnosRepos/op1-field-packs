@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 5,
+      "date": "2026-12-22",
+      "items": [
+        "Beat one is now accented through the unit's own click, as a higher tone, so it follows the metronome's level and sound.",
+        "The pack now makes two small changes to the unit's click routines (OS 1.7.3), where earlier versions made none."
+      ]
+    },
+    {
       "version": 4,
       "date": "2026-12-16",
       "items": [

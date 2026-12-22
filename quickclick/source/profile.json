@@ -1,0 +1,57 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-quickclick",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The two places where Quick Click changes OS 1.7.3+0 of the OP-1 Field: the first instructions of the two routines that make the metronome's click. No byte of the firmware is in this file: addresses and checksums only."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8f00ee44",
+   "length": 8,
+   "sum": "0x38e80c7a",
+   "group": "click",
+   "name": "The first instruction of the routine that makes the metronome's first click sound: it adds the click into the sound's two buffers once a block."
+  },
+  {
+   "address": "0x8f00ecf4",
+   "length": 8,
+   "sum": "0x9757235e",
+   "group": "click",
+   "name": "The first instruction of the routine that makes the metronome's second click sound: it adds the click into the sound's two buffers once a block."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "mine/quickclick/quickclick_table.s",
+   "part": "quickclick",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8f00ee44",
+     "form": "jump",
+     "target": "quickclick_click_a",
+     "room": "click_room_a",
+     "copies": 12,
+     "sum": "0x5a77bf35",
+     "does": "Ours keeps the left buffer, runs the firmware's routine once through a trampoline of twelve bytes with the caller's registers and stack, then adds as much again as the click added to both buffers when the beat is the first of a bar."
+    },
+    {
+     "address": "0x8f00ecf4",
+     "form": "jump",
+     "target": "quickclick_click_b",
+     "room": "click_room_b",
+     "copies": 8,
+     "does": "The same for the metronome's other sound, through a trampoline of eight bytes."
+    }
+   ]
+  }
+ ]
+}
