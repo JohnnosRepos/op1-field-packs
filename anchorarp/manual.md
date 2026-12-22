@@ -57,7 +57,6 @@ Simple mode keeps every setting it doesn't show; it only hides them. Anything yo
 - With a user slot loaded, the `*` compares with the slot as saved, and the click puts the slot back: "user 2 as saved".
 - Click **PRESET** with no `*` for [RANDOM](#random).
 
-![hop with a hidden change: hop*](manual/hidden.png)
 ![PRESET clicked: hop as made](manual/asmade.png)
 
 Settings simple mode shows (PRESET, HOLD, RATE, MORPH, PLAY, CHORD HITS, STEPS, the AUTOMAGIC page and the mixer) and the sounds never count towards the `*`.
@@ -88,7 +87,6 @@ Turn `orange` past the last page to reach the second row of tabs. These are not 
 | **timing** | advanced | [QUANTISE](#quantise), or AUTOMAGIC's [TIMING](#timing) while magic is on |
 | **save** | both | [The save box](#user-slots) |
 
-![The page picker](manual/picker.png)
 
 Every box closes with a click of `orange`, shown in a bar under it.
 
@@ -333,9 +331,6 @@ With no chord held, a C major chord stands in, so the pattern shows before you p
 
 ![The morph view](manual/morph.png)
 ![The lights view](manual/lights.png)
-![The city view](manual/city.png)
-![The fireworks view](manual/fireworks.png)
-![The lanes view](manual/lanes.png)
 
 ## The keys
 
