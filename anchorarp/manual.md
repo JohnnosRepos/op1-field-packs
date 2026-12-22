@@ -57,7 +57,7 @@ Simple mode keeps every setting it doesn't show; it only hides them. Anything yo
 - With a user slot loaded, the `*` compares with the slot as saved, and the click puts the slot back: "user 2 as saved".
 - Click **PRESET** with no `*` for [RANDOM](#random).
 
-![PRESET clicked: hop as made](manual/asmade.png)
+![hop* with a hidden change, then PRESET clicked: hop as made](manual/hop-asmade.png)
 
 Settings simple mode shows (PRESET, HOLD, RATE, MORPH, PLAY, CHORD HITS, STEPS, the AUTOMAGIC page and the mixer) and the sounds never count towards the `*`.
 
@@ -87,17 +87,25 @@ Turn `orange` past the last page to reach the second row of tabs. These are not 
 | **timing** | advanced | [QUANTISE](#quantise), or AUTOMAGIC's [TIMING](#timing) while magic is on |
 | **save** | both | [The save box](#user-slots) |
 
+![The page picker](manual/picker.png)
 
 Every box closes with a click of `orange`, shown in a bar under it.
 
 ## MAIN
 
-| Knob | MAIN | `shift` | `shift` + click |
-| --- | --- | --- | --- |
-| `blue` | **PRESET** | **PLAY** | the [MIXER](#the-mixer) |
-| `ochre` | **HOLD** | **CHORD HITS** | simple or advanced |
-| `grey` | **RATE** | **STEPS** | the next [view](#the-views) |
-| `orange` | **MORPH** | page | tips on or off |
+| Knob | MAIN | `shift` |
+| --- | --- | --- |
+| `blue` | **PRESET** | **PLAY** |
+| `ochre` | **HOLD** | **CHORD HITS** |
+| `grey` | **RATE** | **STEPS** |
+| `orange` | **MORPH** | page |
+
+| Knob | `shift` + click |
+| --- | --- |
+| `blue` | the [MIXER](#the-mixer) |
+| `ochre` | simple or advanced |
+| `grey` | the next [view](#the-views) |
+| `orange` | tips on or off |
 
 - **PRESET**: loads a ready-made pattern ([The presets](#the-presets)). Past the last preset come the four user slots. A click is RANDOM (or, in simple mode with a `*`, puts the hidden settings back).
 - **HOLD**: what the keys do ([Hold](#hold)). Grey while AUTOMAGIC is on: it then turns the hold the keys will use when magic goes off.
@@ -155,12 +163,19 @@ Ratchets, jumps and feel: four columns of four settings. Advanced mode.
 
 `T1` to `T4` pick the column the knobs turn, which is lit; the knobs turn its settings from the top, `blue` to `orange`. On this page a turn shows no tip: click a knob to see its tip (even with tips off).
 
-| Knob | `T1` vary | `T2` vary more | `T3` feel | `T4` feel more |
-| --- | --- | --- | --- | --- |
-| `blue` | **RATCHET** | **RATCHET TYPE** | **ACCENT** | **ACCENT ON** |
-| `ochre` | **OCT JUMP** | **JUMP WAY** | **WANDER** | **REACH** |
-| `grey` | **HUMANISE** | **CLIMB** | **GROOVE** | **LONGEST** |
-| `orange` | **ROLL** | | **STACK** | |
+| Knob | `T1` vary | `T2` vary more |
+| --- | --- | --- |
+| `blue` | **RATCHET** | **RATCHET TYPE** |
+| `ochre` | **OCT JUMP** | **JUMP WAY** |
+| `grey` | **HUMANISE** | **CLIMB** |
+| `orange` | **ROLL** | |
+
+| Knob | `T3` feel | `T4` feel more |
+| --- | --- | --- |
+| `blue` | **ACCENT** | **ACCENT ON** |
+| `ochre` | **WANDER** | **REACH** |
+| `grey` | **GROOVE** | **LONGEST** |
+| `orange` | **STACK** | |
 
 - **RATCHET**: how often a note gets a ratchet, 0% to 50%.
 - **RATCHET TYPE**: what a ratchet does, drawn as note bars: mute note, x2, x3, x4 (quick repeats), x2 arp, x3 arp (repeats that climb the chord), or a mix (mute or x2, x2 or x3, x3 or x4: each step picks one). Turn on for the same nine on the melody only, marked with a lilac M. A ratchet's hits never come closer than 60 ms, so at faster tempos a step plays fewer of them rather than a blur.
@@ -329,8 +344,7 @@ The scene under the header. Each click steps to the next: morph, lights, city, f
 
 With no chord held, a C major chord stands in, so the pattern shows before you play.
 
-![The morph view](manual/morph.png)
-![The lights view](manual/lights.png)
+![The five views: morph, lights, city, fireworks, lanes](manual/views.png)
 
 ## The keys
 
